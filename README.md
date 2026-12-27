@@ -8,3 +8,5 @@ A one-page public directory of pharmacies in the Cairns and Hinterland Hospital 
 - `index.html` — the built site (deployed as a static page)
 
 Details were compiled from search results of public directories and pharmacy websites in December 2026 and were not confirmed with each pharmacy.
+
+The map uses Leaflet (bundled in `vendor/`) with OpenStreetMap tiles. `geocode.py` looks up coordinates with OpenStreetMap Nominatim and writes `data/coords.json`; rerun it after adding pharmacies.

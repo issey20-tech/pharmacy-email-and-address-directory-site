@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cairns and Hinterland pharmacy directory</title>
-<meta name="claude:search" content="A searchable directory of pharmacies in the Cairns and Hinterland region of Far North Queensland, with each pharmacy's email, street address, postal address and phone. Search by name, suburb or postcode, filter by area, and copy an email, a postal address block or the whole list as CSV. A plain contact list, also known as a chemist address book or mailing list.">
+<meta name="claude:search" content="A searchable directory of pharmacies in the Cairns and Hinterland region of Far North Queensland, with each pharmacy's email, street address, postal address and phone. A map shows a pin for each pharmacy. Search by name, suburb or postcode, filter by area, and copy an email, a postal address block or the whole list as CSV. A plain contact list, also known as a chemist address book or mailing list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 /* Layout: a sticky filter bar over a single column of address-book rows; each row is name | contact | post. */
 :root{
@@ -37,7 +38,7 @@ h1{font:700 clamp(1.7rem,4vw,2.5rem)/1.1 var(--display);margin:0 0 10px;text-wra
 .lede{max-width:65ch;color:var(--muted);margin:0}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:.92rem;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 input[type=search],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
 input[type=search]{flex:1 1 240px}
@@ -62,6 +63,11 @@ li.row:first-child{border-top:0}
 .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 address{font-style:normal;font-size:.92rem;white-space:pre-line}
 a{color:var(--accent)}
+#map{height:440px;border:1px solid var(--line);border-radius:12px;margin-top:14px;background:var(--surface);z-index:0}
+.leaflet-popup-content{font:400 .88rem/1.45 var(--body);margin:12px 14px}
+.leaflet-popup-content b{font-weight:600}
+.mapnote{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+@media (max-width:760px){#map{height:320px}}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -86,6 +92,8 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
   <button id="copyCsv" type="button">Copy shown as CSV</button>
 </div></div>
 <div class="wrap">
+  <div id="map" role="region" aria-label="Map of pharmacies"></div>
+  <p class="mapnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
   <p class="count" id="count"></p>
   <div id="out"></div>
   <footer>
@@ -93,6 +101,7 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
   </footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/leaflet.js"></script>
 <script>
 const DATA = /*DATA*/[];
 const AREAS = ["Cairns city and north","Cairns south","Tablelands and Gulf","Douglas","Cassowary Coast","Hospital pharmacies"];
@@ -105,12 +114,25 @@ const streetLine = p => `${p.street}, ${p.suburb} QLD ${p.postcode}`;
 $("area").innerHTML = '<option value="">All areas</option>' + AREAS.filter(a => DATA.some(p => p.area === a)).map(a => `<option>${a}</option>`).join("");
 $("stats").innerHTML = `<span><b>${DATA.length}</b> pharmacies</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
 
-let shown = [];
+let shown = [], map = null; const pins = new Map();
+function initMap(){
+  if(!window.L){ $("map").innerHTML = '<p class="empty">The map could not load. The list below still works.</p>'; return; }
+  map = L.map("map", {scrollWheelZoom:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  DATA.forEach((p,i) => { if(!p.lat) return;
+    const m = L.circleMarker([p.lat,p.lng], {radius:7, color:"#fff", weight:2, fillColor: p.area==="Hospital pharmacies" ? "#b4442f" : "#0b6b5d", fillOpacity:1});
+    m.bindPopup(`<b>${esc(p.name)}</b><br>${esc(streetLine(p))}${p.phone?`<br>${esc(p.phone)}`:""}${p.email?`<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}<br><a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a>`);
+    m.bindTooltip(p.name); pins.set(i,m); });
+}
+function syncMap(){ if(!map) return; const pts=[];
+  pins.forEach((m,i) => { const on = shown.includes(DATA[i]); on ? m.addTo(map) : m.remove(); if(on) pts.push(m.getLatLng()); });
+  if(pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.08), {maxZoom:15}); }
 function render(){
   const q = $("q").value.trim().toLowerCase(), area = $("area").value, oe = $("onlyEmail").checked;
   shown = DATA.filter(p => (!area || p.area === area) && (!oe || p.email) &&
     (!q || [p.name,p.street,p.suburb,p.postcode,p.email,p.postal,p.phone].join(" ").toLowerCase().includes(q)));
   $("count").textContent = `Showing ${shown.length} of ${DATA.length}`;
+  syncMap();
   if(!shown.length){ $("out").innerHTML = '<ul class="list"><li class="empty">No pharmacy matches. Clear the search or pick All areas.</li></ul>'; return; }
   let html = "";
   for(const a of AREAS){
@@ -124,7 +146,7 @@ function render(){
           ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${esc(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>`
           : `<span class="none">No email published</span>`}</div>
           <div><span class="k">Street address</span><address>${esc(streetLine(p))}</address>
-            <a class="sub" href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+            <div class="line">${p.lat?`<button class="ghost" data-pin="${i}" type="button">Show on map</button>`:""}<a class="sub" href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div></div></div>
         <div class="cell"><div><span class="k">Postal address${p.postal?"":" (same as street)"}</span><address>${esc(postalBlock(p))}</address></div>
           <div><button class="ghost" data-copy="p${i}" type="button">Copy postal address</button></div></div>
       </li>`; }).join("") + "</ul>";
@@ -138,7 +160,9 @@ async function copy(text, msg){
     try{ document.execCommand("copy"); toast(msg); }catch(_){ toast("Copy was blocked. Select the text and copy it by hand."); } ta.remove(); }
 }
 const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-$("out").addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if(!b) return;
+$("out").addEventListener("click", e => { const pb = e.target.closest("[data-pin]");
+  if(pb && map){ const m = pins.get(+pb.dataset.pin); $("map").scrollIntoView({behavior:"smooth",block:"center"}); map.setView(m.getLatLng(),16); m.openPopup(); return; }
+  const b = e.target.closest("[data-copy]"); if(!b) return;
   const p = DATA[+b.dataset.copy.slice(1)];
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
 $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
@@ -146,6 +170,7 @@ $("copyCsv").addEventListener("click", () => { const rows=[["Name","Area","Email
   .concat(shown.map(p=>[p.name,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","onlyEmail"]) $(id).addEventListener("input", render);
+initMap();
 render();
 </script>
 </body>

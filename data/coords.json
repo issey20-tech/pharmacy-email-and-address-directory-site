@@ -1,0 +1,362 @@
+{
+ "Chemist Warehouse Cairns": {
+  "lat": -16.92533,
+  "lng": 145.77347,
+  "precision": "address"
+ },
+ "TerryWhite Chemmart Cairns Central": {
+  "lat": -16.92488,
+  "lng": 145.77201,
+  "precision": "street"
+ },
+ "Priceline Pharmacy Cairns Central": {
+  "lat": -16.92552,
+  "lng": 145.77209,
+  "precision": "address"
+ },
+ "TerryWhite Chemmart McLeod St": {
+  "lat": -16.92533,
+  "lng": 145.77347,
+  "precision": "address"
+ },
+ "Cairns Express Pharmacy": {
+  "lat": -16.9191,
+  "lng": 145.76816,
+  "precision": "address"
+ },
+ "Vitality Pharmacy Warehouse Orchid Plaza": {
+  "lat": -16.91618,
+  "lng": 145.77071,
+  "precision": "address"
+ },
+ "Alive Pharmacy Abbott Street": {
+  "lat": -16.91533,
+  "lng": 145.77182,
+  "precision": "address"
+ },
+ "Botanical Chemist Cairns": {
+  "lat": -16.91913,
+  "lng": 145.7806,
+  "precision": "address"
+ },
+ "Ramsay Pharmacy Cairns Medical Centre": {
+  "lat": -16.92474,
+  "lng": 145.77641,
+  "precision": "address"
+ },
+ "Ramsay Pharmacy Cairns": {
+  "lat": -16.92476,
+  "lng": 145.77814,
+  "precision": "address"
+ },
+ "Wildleaf Dispensary Cairns": {
+  "lat": -16.9066,
+  "lng": 145.75932,
+  "precision": "address"
+ },
+ "TerryWhite Chemmart North Cairns": {
+  "lat": -16.91049,
+  "lng": 145.76259,
+  "precision": "address"
+ },
+ "Cairns Medical Centre Pharmacy": {
+  "lat": -16.92429,
+  "lng": 145.76546,
+  "precision": "address"
+ },
+ "Alive Pharmacy Warehouse Westcourt": {
+  "lat": -16.93752,
+  "lng": 145.74812,
+  "precision": "address"
+ },
+ "Alive Pharmacy Warehouse DFO Cairns": {
+  "lat": -16.93396,
+  "lng": 145.75351,
+  "precision": "address"
+ },
+ "Optimal Pharmacy Plus Raintrees": {
+  "lat": -16.92547,
+  "lng": 145.74006,
+  "precision": "address"
+ },
+ "WholeLife Pharmacy & Healthfoods Pease St": {
+  "lat": -16.91452,
+  "lng": 145.74175,
+  "precision": "address"
+ },
+ "Stratford Village Pharmacy": {
+  "lat": -16.87538,
+  "lng": 145.73367,
+  "precision": "address"
+ },
+ "WholeLife Pharmacy & Healthfoods Redlynch": {
+  "lat": -16.89098,
+  "lng": 145.69968,
+  "precision": "address"
+ },
+ "Priceline Pharmacy Smithfield": {
+  "lat": -16.83675,
+  "lng": 145.69191,
+  "precision": "street"
+ },
+ "Alive Pharmacy Warehouse Smithfield": {
+  "lat": -16.83675,
+  "lng": 145.69191,
+  "precision": "street"
+ },
+ "Alive Pharmacy Warehouse Smithfield Doctors": {
+  "lat": -16.83326,
+  "lng": 145.69547,
+  "precision": "street"
+ },
+ "TerryWhite Chemmart Marlin Coast Smithfield": {
+  "lat": -16.82001,
+  "lng": 145.69421,
+  "precision": "street"
+ },
+ "Yorkeys Knob Pharmacy": {
+  "lat": -16.81614,
+  "lng": 145.72039,
+  "precision": "address"
+ },
+ "Trinity Beach Pharmacy": {
+  "lat": -16.79202,
+  "lng": 145.69226,
+  "precision": "address"
+ },
+ "Kewarra Beach Pharmacy": {
+  "lat": -16.78806,
+  "lng": 145.67923,
+  "precision": "address"
+ },
+ "TerryWhite Chemmart Clifton Beach": {
+  "lat": -16.76481,
+  "lng": 145.66917,
+  "precision": "street"
+ },
+ "Botanical Chemist Palm Cove": {
+  "lat": -16.74447,
+  "lng": 145.67066,
+  "precision": "address"
+ },
+ "Kuranda Pharmacy": {
+  "lat": -16.81867,
+  "lng": 145.63533,
+  "precision": "address"
+ },
+ "Infinity Pharmacy Earlville Upper": {
+  "lat": -16.94345,
+  "lng": 145.73985,
+  "precision": "address"
+ },
+ "Infinity Pharmacy Earlville Lower": {
+  "lat": -16.94345,
+  "lng": 145.73985,
+  "precision": "address"
+ },
+ "WholeLife Pharmacy & Healthfoods Barr St": {
+  "lat": -16.94542,
+  "lng": 145.73742,
+  "precision": "address"
+ },
+ "TerryWhite Chemmart Woree": {
+  "lat": -16.95584,
+  "lng": 145.74748,
+  "precision": "address"
+ },
+ "Alive Pharmacy Warehouse Mt Sheridan": {
+  "lat": -16.98857,
+  "lng": 145.74042,
+  "precision": "address"
+ },
+ "Mount Sheridan Pharmacy": {
+  "lat": -16.98312,
+  "lng": 145.74246,
+  "precision": "address"
+ },
+ "Chemist Warehouse Bentley Village": {
+  "lat": -17.00576,
+  "lng": 145.74228,
+  "precision": "street"
+ },
+ "TerryWhite Chemmart Edmonton": {
+  "lat": -17.01536,
+  "lng": 145.72215,
+  "precision": "address"
+ },
+ "Alive Pharmacy Warehouse Edmonton": {
+  "lat": -17.01928,
+  "lng": 145.74365,
+  "precision": "address"
+ },
+ "Discount Drug Store Gordonvale": {
+  "lat": -17.08496,
+  "lng": 145.77062,
+  "precision": "address"
+ },
+ "Gordonvale Community Pharmacy": {
+  "lat": -17.09181,
+  "lng": 145.79005,
+  "precision": "address"
+ },
+ "Babinda Pharmacy": {
+  "lat": -17.34487,
+  "lng": 145.91416,
+  "precision": "address"
+ },
+ "Yarrabah Pharmacy": {
+  "lat": -16.93161,
+  "lng": 145.87766,
+  "precision": "address"
+ },
+ "Cairns Hospital Pharmacy": {
+  "lat": -16.91224,
+  "lng": 145.76826,
+  "precision": "street"
+ },
+ "Atherton Hospital Pharmacy": {
+  "lat": -17.26642,
+  "lng": 145.48348,
+  "precision": "street"
+ },
+ "Mareeba Hospital Pharmacy": {
+  "lat": -16.98882,
+  "lng": 145.42363,
+  "precision": "address"
+ },
+ "Innisfail Hospital Pharmacy": {
+  "lat": -17.52025,
+  "lng": 146.0297,
+  "precision": "address"
+ },
+ "Mossman Multi-Purpose Health Service Pharmacy": {
+  "lat": -16.46386,
+  "lng": 145.36942,
+  "precision": "address"
+ },
+ "Priceline Pharmacy Mareeba": {
+  "lat": -17.00834,
+  "lng": 145.42482,
+  "precision": "address"
+ },
+ "Mareeba WholeLife Pharmacy & Healthfoods": {
+  "lat": -16.99839,
+  "lng": 145.42362,
+  "precision": "address"
+ },
+ "Amaroo Medical Pharmacy": {
+  "lat": -16.99634,
+  "lng": 145.44053,
+  "precision": "address"
+ },
+ "TerryWhite Chemmart Atherton": {
+  "lat": -17.26523,
+  "lng": 145.47619,
+  "precision": "address"
+ },
+ "Tablelands Discount Drug Store": {
+  "lat": -17.26254,
+  "lng": 145.47829,
+  "precision": "address"
+ },
+ "Atherton WholeLife Pharmacy & Healthfoods": {
+  "lat": -17.2675,
+  "lng": 145.47383,
+  "precision": "address"
+ },
+ "Yungaburra Pharmacy": {
+  "lat": -17.27006,
+  "lng": 145.58126,
+  "precision": "address"
+ },
+ "Malanda Pharmacy": {
+  "lat": -17.3525,
+  "lng": 145.59269,
+  "precision": "address"
+ },
+ "Herberton Pharmacy": {
+  "lat": -17.37778,
+  "lng": 145.37999,
+  "precision": "address"
+ },
+ "Ravenshoe Pharmacy": {
+  "lat": -17.60597,
+  "lng": 145.48231,
+  "precision": "address"
+ },
+ "Dimbulah Chemist": {
+  "lat": -17.14753,
+  "lng": 145.11316,
+  "precision": "address"
+ },
+ "LiveLife Pharmacy Port Douglas": {
+  "lat": -16.48372,
+  "lng": 145.46545,
+  "precision": "address"
+ },
+ "LiveLife Pharmacy Macrossan Street": {
+  "lat": -16.48175,
+  "lng": 145.46311,
+  "precision": "address"
+ },
+ "LiveLife Pharmacy The Habitat": {
+  "lat": -16.51494,
+  "lng": 145.46441,
+  "precision": "street"
+ },
+ "LiveLife Pharmacy Mossman": {
+  "lat": -16.46668,
+  "lng": 145.37246,
+  "precision": "address"
+ },
+ "LiveLife Anich's Mossman Pharmacy": {
+  "lat": -16.46084,
+  "lng": 145.3737,
+  "precision": "address"
+ },
+ "Chemist Warehouse Innisfail": {
+  "lat": -17.52413,
+  "lng": 146.02537,
+  "precision": "address"
+ },
+ "TerryWhite Chemmart Innisfail": {
+  "lat": -17.52413,
+  "lng": 146.02537,
+  "precision": "address"
+ },
+ "Rothnies Pharmacy": {
+  "lat": -17.52415,
+  "lng": 146.03102,
+  "precision": "address"
+ },
+ "Innisfail Soul Pattinson Chemist": {
+  "lat": -17.52396,
+  "lng": 146.0243,
+  "precision": "address"
+ },
+ "Torre's Pharmacy": {
+  "lat": -17.52452,
+  "lng": 146.02949,
+  "precision": "address"
+ },
+ "Alive Pharmacy Warehouse Innisfail": {
+  "lat": -17.5255,
+  "lng": 146.01196,
+  "precision": "street"
+ },
+ "LiveLife Pharmacy Mission Beach": {
+  "lat": -17.89932,
+  "lng": 146.0919,
+  "precision": "street"
+ },
+ "LiveLife Pharmacy Tully": {
+  "lat": -17.93407,
+  "lng": 145.92506,
+  "precision": "address"
+ },
+ "Tully Raycare Family Pharmacy": {
+  "lat": -17.93407,
+  "lng": 145.92506,
+  "precision": "address"
+ }
+}
