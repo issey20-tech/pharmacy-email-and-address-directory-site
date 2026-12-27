@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairns and Hinterland pharmacy directory</title>
+<meta name="claude:search" content="A searchable directory of pharmacies in the Cairns and Hinterland region of Far North Queensland, with each pharmacy's email, street address, postal address and phone. Search by name, suburb or postcode, filter by area, and copy an email, a postal address block or the whole list as CSV. A plain contact list, also known as a chemist address book or mailing list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Layout: a sticky filter bar over a single column of address-book rows; each row is name | contact | post. */
+:root{
+  --bg:#f3f6f4; --surface:#ffffff; --ink:#12211e; --muted:#5a6b66; --line:#d5dedb;
+  --accent:#0b6b5d; --accent-ink:#ffffff; --tint:#e2efeb; --warn:#8a5a00; --warn-bg:#fbf0d6;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1614; --surface:#16211e; --ink:#e6efec; --muted:#93a59f; --line:#2a3a36;
+    --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --warn:#f0c869; --warn-bg:#33290f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1614; --surface:#16211e; --ink:#e6efec; --muted:#93a59f; --line:#2a3a36;
+  --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --warn:#f0c869; --warn-bg:#33290f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 20px}
+h1{font:700 clamp(1.7rem,4vw,2.5rem)/1.1 var(--display);margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+.lede{max-width:65ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:.92rem;color:var(--muted)}
+.stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+input[type=search]{flex:1 1 240px}
+label.chk{display:flex;gap:7px;align-items:center;font-size:.92rem;white-space:nowrap}
+button{font:500 .9rem var(--body);cursor:pointer;border-radius:8px;padding:9px 13px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--accent);border-color:var(--line);padding:4px 9px;font-size:.8rem}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font-size:.88rem;color:var(--muted);margin:14px 0 8px;font-variant-numeric:tabular-nums}
+h2{font:700 1.15rem var(--display);margin:26px 0 8px;display:flex;gap:10px;align-items:baseline}
+h2 span{font:400 .85rem var(--body);color:var(--muted)}
+ul.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+li.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:8px 24px;padding:14px 18px;border-top:1px solid var(--line)}
+li.row:first-child{border-top:0}
+.name{font-weight:600;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.72rem;font-weight:500;padding:1px 7px;border-radius:99px;background:var(--tint);color:var(--accent);margin-left:6px;vertical-align:2px}
+.sub{font-size:.86rem;color:var(--muted)}
+.k{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.email{font:400 .88rem var(--mono);overflow-wrap:anywhere}
+.none{font-size:.82rem;color:var(--warn);background:var(--warn-bg);padding:1px 7px;border-radius:6px;display:inline-block}
+.cell{display:flex;flex-direction:column;gap:6px;min-width:0}
+.line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+address{font-style:normal;font-size:.92rem;white-space:pre-line}
+a{color:var(--accent)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (max-width:760px){li.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Cairns and Hinterland pharmacy directory</h1>
+  <p class="lede">Email, street address and postal address for pharmacies across the Cairns and Hinterland Hospital and Health Service area: Cairns, the Tablelands, Douglas, the Cassowary Coast and the Gulf savannah.</p>
+  <div class="stats" id="stats"></div>
+</header>
+</div>
+<div class="bar"><div class="wrap controls">
+  <input type="search" id="q" placeholder="Search name, suburb, postcode or email" aria-label="Search pharmacies">
+  <select id="area" aria-label="Area"></select>
+  <label class="chk"><input type="checkbox" id="onlyEmail"> Has email</label>
+  <button id="copyEmails" type="button">Copy shown emails</button>
+  <button id="copyCsv" type="button">Copy shown as CSV</button>
+</div></div>
+<div class="wrap">
+  <p class="count" id="count"></p>
+  <div id="out"></div>
+  <footer>
+    <p>Compiled __DATE__ from each pharmacy's own website, chain store-locator pages and public health directories. Where no email is listed, none was found published. Details change: confirm with the pharmacy before relying on them. Postal address is the PO Box where one is published, otherwise the street address.</p>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const DATA = /*DATA*/[];
+const AREAS = ["Cairns city and north","Cairns south","Tablelands and Gulf","Douglas","Cassowary Coast","Hospital pharmacies"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const postalBlock = p => [p.name, p.postal || p.street, `${(p.postal_suburb||p.suburb).toUpperCase()} QLD ${p.postal_postcode||p.postcode}`].join("\n");
+const streetLine = p => `${p.street}, ${p.suburb} QLD ${p.postcode}`;
+
+$("area").innerHTML = '<option value="">All areas</option>' + AREAS.filter(a => DATA.some(p => p.area === a)).map(a => `<option>${a}</option>`).join("");
+$("stats").innerHTML = `<span><b>${DATA.length}</b> pharmacies</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
+
+let shown = [];
+function render(){
+  const q = $("q").value.trim().toLowerCase(), area = $("area").value, oe = $("onlyEmail").checked;
+  shown = DATA.filter(p => (!area || p.area === area) && (!oe || p.email) &&
+    (!q || [p.name,p.street,p.suburb,p.postcode,p.email,p.postal,p.phone].join(" ").toLowerCase().includes(q)));
+  $("count").textContent = `Showing ${shown.length} of ${DATA.length}`;
+  if(!shown.length){ $("out").innerHTML = '<ul class="list"><li class="empty">No pharmacy matches. Clear the search or pick All areas.</li></ul>'; return; }
+  let html = "";
+  for(const a of AREAS){
+    const rows = shown.filter(p => p.area === a); if(!rows.length) continue;
+    html += `<h2>${a} <span>${rows.length}</span></h2><ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
+      <li class="row">
+        <div class="cell"><div><span class="name">${esc(p.name)}</span></div>
+          <div class="sub">${esc(p.suburb)} ${esc(p.postcode)}${p.phone?` · ${esc(p.phone)}`:""}</div>
+          ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}</div>
+        <div class="cell"><div><span class="k">Email</span>${p.email
+          ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${esc(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>`
+          : `<span class="none">No email published</span>`}</div>
+          <div><span class="k">Street address</span><address>${esc(streetLine(p))}</address></div></div>
+        <div class="cell"><div><span class="k">Postal address${p.postal?"":" (same as street)"}</span><address>${esc(postalBlock(p))}</address></div>
+          <div><button class="ghost" data-copy="p${i}" type="button">Copy postal address</button></div></div>
+      </li>`; }).join("") + "</ul>";
+  }
+  $("out").innerHTML = html;
+}
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("on"),1800); }
+async function copy(text, msg){
+  try{ await navigator.clipboard.writeText(text); toast(msg); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(msg); }catch(_){ toast("Copy was blocked. Select the text and copy it by hand."); } ta.remove(); }
+}
+const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+$("out").addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if(!b) return;
+  const p = DATA[+b.dataset.copy.slice(1)];
+  b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
+$("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
+$("copyCsv").addEventListener("click", () => { const rows=[["Name","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website"]]
+  .concat(shown.map(p=>[p.name,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website]));
+  copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
+for(const id of ["q","area","onlyEmail"]) $(id).addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
