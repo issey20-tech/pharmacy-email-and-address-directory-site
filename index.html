@@ -99,6 +99,7 @@ const AREAS = ["Cairns city and north","Cairns south","Tablelands and Gulf","Dou
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const postalBlock = p => [p.name, p.postal || p.street, `${(p.postal_suburb||p.suburb).toUpperCase()} QLD ${p.postal_postcode||p.postcode}`].join("\n");
+const mapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${p.name}, ${p.street.replace(/\s*\(.*?\)/g,"")}, ${p.suburb} QLD ${p.postcode}, Australia`);
 const streetLine = p => `${p.street}, ${p.suburb} QLD ${p.postcode}`;
 
 $("area").innerHTML = '<option value="">All areas</option>' + AREAS.filter(a => DATA.some(p => p.area === a)).map(a => `<option>${a}</option>`).join("");
@@ -122,7 +123,8 @@ function render(){
         <div class="cell"><div><span class="k">Email</span>${p.email
           ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${esc(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>`
           : `<span class="none">No email published</span>`}</div>
-          <div><span class="k">Street address</span><address>${esc(streetLine(p))}</address></div></div>
+          <div><span class="k">Street address</span><address>${esc(streetLine(p))}</address>
+            <a class="sub" href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
         <div class="cell"><div><span class="k">Postal address${p.postal?"":" (same as street)"}</span><address>${esc(postalBlock(p))}</address></div>
           <div><button class="ghost" data-copy="p${i}" type="button">Copy postal address</button></div></div>
       </li>`; }).join("") + "</ul>";
