@@ -10,8 +10,30 @@ centres = root / "data" / "health_centres.json"
 if centres.exists():
     data += json.loads(centres.read_text())
 order = ["Cairns City and North", "Cairns South", "Tablelands and Gulf", "Douglas", "Cassowary Coast", "Cape York and Torres Strait"]
-data.sort(key=lambda p: (order.index(p["area"]), p["suburb"], p["name"]))
-keep = ["name", "kind", "area", "street", "suburb", "postcode", "postal", "postal_suburb", "postal_postcode", "phone", "email", "hours", "website", "ym", "ym_email", "details", "addr", "locality"]
+BEACHES = {"Smithfield", "Trinity Beach", "Kewarra Beach", "Clifton Beach", "Palm Cove", "Yorkeys Knob"}
+MERGE = {"Bentley Park": "Edmonton", "Jumbun via Tully": "Tully", "Mossman Gorge": "Mossman", "Lotus Glen": "Mareeba",
+         "Nanum": "Weipa", "Trunding": "Weipa", "Injinoo": "Bamaga and Northern Peninsula", "Seisia": "Bamaga and Northern Peninsula",
+         "Bamaga": "Bamaga and Northern Peninsula", "Kowanyama / Pormpuraaw": "Kowanyama", "Diwan": "Daintree"}
+
+
+def town(p):
+    """The town heading an entry is listed under, e.g. every Cairns suburb goes under Cairns."""
+    s = p["suburb"]
+    if s in BEACHES:
+        return "Cairns Northern Beaches"
+    if p.get("postcode") in ("4870", "4868") or s == "Cairns":
+        return "Cairns"
+    if s in MERGE:
+        return MERGE[s]
+    if p.get("postcode") == "4875" and s != "Thursday Island":
+        return "Torres Strait Outer Islands"
+    return s
+
+
+for p in data:
+    p["town"] = town(p)
+data.sort(key=lambda p: (order.index(p["area"]) if p["town"] != "Cairns" else -1, p["town"] != "Cairns Northern Beaches" and p["area"] == order[0], p["town"], p["kind"] not in ("Community Pharmacy", "Hospital Pharmacy"), p["suburb"], p["name"]))
+keep = ["name", "kind", "area", "street", "suburb", "postcode", "postal", "postal_suburb", "postal_postcode", "phone", "email", "hours", "website", "ym", "ym_email", "details", "addr", "locality", "town"]
 coords = json.loads((root / "data" / "coords.json").read_text())
 seen = {}
 rows = []

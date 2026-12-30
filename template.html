@@ -80,6 +80,9 @@ mark{background:var(--warn-bg);color:inherit;border-radius:3px;padding:0 1px}
 kbd{font:400 .78rem var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--surface)}
 .count{font-size:.88rem;color:var(--muted);margin:14px 0 8px;font-variant-numeric:tabular-nums}
 h2{font:700 1.15rem var(--display);margin:26px 0 8px;display:flex;gap:10px;align-items:baseline}
+h2{scroll-margin-top:150px}
+.jump{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-weight:600;font-size:.92rem}
+.jump select{flex:1 1 auto;max-width:320px;font-size:16px}
 h2 span{font:400 .85rem var(--body);color:var(--muted)}
 ul.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 li.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:8px 24px;padding:14px 18px;border-top:1px solid var(--line)}
@@ -390,9 +393,11 @@ function render(){
   if(!shown.length){ $("out").innerHTML = `<ul class="list"><li class="empty">${found ? `Nothing matches "${esc(q)}"${area||kind||oe||tab!=="all" ? " with the current tab and filters. Try the All tab, All Areas and All Types" : ". Try fewer words, or just the town or the first part of the name"}.` : "Nothing matches these filters. Pick All Areas and All Types, or switch to the All tab."}</li></ul>`; return; }
   let html = "";
   const pinFavs = !found && tab !== "favs";   // favourites get their own group at the top when just browsing
-  for(const a of (found ? [null] : (pinFavs ? ["★ Favourites"] : []).concat(AREAS))){
-    const rows = !a ? shown : a[0] === "★" ? shown.filter(isFav) : shown.filter(p => p.area === a && !(pinFavs && isFav(p))); if(!rows.length) continue;
-    html += (a ? `<h2>${a} <span>${rows.length}</span></h2>` : "") + `<ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
+  const rest = shown.filter(p => !(pinFavs && isFav(p))), TOWNS = [...new Set(rest.map(p => p.town))];   // data is already in town order
+  if(!found && TOWNS.length > 3) html += `<label class="jump">Jump to a town <select id="jump"><option value="">Choose a town…</option>${TOWNS.map((w, n) => `<option value="town${n}">${esc(w)} (${rest.filter(p => p.town === w).length})</option>`).join("")}</select></label>`;
+  for(const a of (found ? [null] : (pinFavs ? ["★ Favourites"] : []).concat(TOWNS))){
+    const rows = !a ? shown : a[0] === "★" ? shown.filter(isFav) : rest.filter(p => p.town === a); if(!rows.length) continue;
+    html += (a ? `<h2 id="${a[0] === "★" ? "favgroup" : "town" + TOWNS.indexOf(a)}">${esc(a)} <span>${rows.length}${a[0] === "★" || rows[0].area.startsWith("Cairns") ? "" : " · " + esc(rows[0].area)}</span></h2>` : "") + `<ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
       <li class="row${ticks[p.id+".gone"] && canReportGone(p) ? " gone" : ""}">
         <div class="cell"><div class="nameline"><span class="name">${hl(p.name)}</span><button type="button" class="star${isFav(p)?" on":""}" data-fav="${p.id}" aria-pressed="${isFav(p)}" aria-label="${isFav(p)?"Remove from favourites":"Add to favourites"}" title="${isFav(p)?"Remove from favourites":"Add to favourites"}">${isFav(p)?"★":"☆"}</button></div>
           <div class="kind">${dot(p.kind)}${esc(p.kind)}</div>
@@ -417,7 +422,7 @@ async function copy(text, msg){
     try{ document.execCommand("copy"); toast(msg); }catch(_){ toast("Copy was blocked. Select the text and copy it by hand."); } ta.remove(); }
 }
 const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-$("out").addEventListener("change", e => { if(e.target.matches("[data-conf]")) setTick(e.target); });
+$("out").addEventListener("change", e => { if(e.target.id === "jump"){ const h = $(e.target.value); if(h) h.scrollIntoView({behavior:"smooth", block:"start"}); e.target.value = ""; return; } if(e.target.matches("[data-conf]")) setTick(e.target); });
 let dragging = null;   // pointer-based so it works with a mouse and with a finger
 const itemAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY), it = el && el.closest(".mailitem"); return dragging && it && it.dataset.id === dragging.dataset.id ? it : null; };
 const clearDrag = () => document.querySelectorAll(".mailitem.over,.mailitem.dragging").forEach(x => x.classList.remove("over","dragging"));
