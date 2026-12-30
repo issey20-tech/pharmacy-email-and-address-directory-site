@@ -61,6 +61,10 @@ label.conf.on{color:var(--accent);font-weight:500}
 label.conf input{accent-color:var(--accent);width:16px;height:16px;margin:0}
 label.conf input:disabled{cursor:not-allowed}
 label.conf.ym{cursor:default}
+li.row.gone .name{text-decoration:line-through;color:var(--muted)}
+li.row.gone{background:color-mix(in srgb,var(--warn-bg) 35%,var(--surface))}
+.gonebadge{display:inline-block;font-size:.82rem;font-weight:500;color:var(--warn);background:var(--warn-bg);padding:2px 8px;border-radius:6px}
+button.ghost.danger{color:var(--warn)}
 .details{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
 .details b{font-weight:500;color:var(--ink)}
 #main{display:flex;flex-direction:column}
@@ -160,6 +164,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote" id="pinnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
   <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
+  <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them.</p>
  </div>
  <div id="results">
@@ -201,6 +206,17 @@ const confBox = (p, field) => { if(ymOn(p, field)) return `<label class="conf on
 async function loadTicks(){
   try{ const r = await fetch("/api/confirmations"); if(!r.ok) throw 0; ticks = await r.json(); ticksReady = true; render(); }
   catch(e){ $("confnote").textContent = "Confirmation ticks could not load, so they are switched off for now. Reload to try again."; }
+}
+const canReportGone = p => isPharmacy(p) && !p.ym;   // only pharmacies that are not already confirmed
+const goneBox = p => { if(!canReportGone(p)) return ""; const at = ticks[`${p.id}.gone`];
+  return at ? `<div class="line"><span class="gonebadge">Reported as not existing ${esc(fmtDate(at))}</span><button class="ghost" data-gone="${p.id}" data-set="0" type="button"${ticksReady?"":" disabled"}>Undo</button></div>`
+            : `<div class="line"><button class="ghost danger" data-gone="${p.id}" data-set="1" type="button"${ticksReady?"":" disabled"}>This pharmacy does not exist</button></div>`; };
+async function setGone(btn){
+  const confirmed = btn.dataset.set === "1"; btn.disabled = true;
+  try{ const r = await fetch("/api/confirmations", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({id:btn.dataset.gone, field:"gone", confirmed})});
+    if(!r.ok) throw 0; ticks = await r.json(); toast(confirmed ? "Reported as not existing" : "Report removed"); }
+  catch(e){ toast("Could not save. Check your connection and try again."); }
+  render();
 }
 async function setTick(box){
   const [id, field] = box.dataset.conf.split("."), confirmed = box.checked; box.disabled = true;
@@ -255,13 +271,14 @@ function render(){
   for(const a of (found ? [null] : AREAS)){
     const rows = a ? shown.filter(p => p.area === a) : shown; if(!rows.length) continue;
     html += (a ? `<h2>${a} <span>${rows.length}</span></h2>` : "") + `<ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
-      <li class="row">
+      <li class="row${ticks[p.id+".gone"] && canReportGone(p) ? " gone" : ""}">
         <div class="cell"><div><span class="name">${hl(p.name)}</span></div>
           <div class="kind">${dot(p.kind)}${esc(p.kind)}</div>
           <div class="sub">${hl(p.suburb)} ${hl(p.postcode)}${p.phone?` · <a href="tel:${esc(telOf(p.phone))}">${hl(p.phone)}</a>`:""}${found?` · ${esc(p.area)}`:""}</div>
           <div class="details">${p.hours?`<span><b>Hours</b> ${esc(p.hours)}</span>`:""}</div>
           ${p.details?`<details class="more"${narrow.matches?"":" open"}><summary>More details</summary><div class="details">${p.details.map(([k,v])=>`<span><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</div></details>`:""}
-          ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}</div>
+          ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}
+          ${goneBox(p)}</div>
         <div class="cell"><div><span class="k">Email</span>${p.email
           ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${hl(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>${confBox(p,"email")}`
           : `<span class="none">No email published</span>`}</div>
@@ -281,14 +298,14 @@ async function copy(text, msg){
 }
 const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
 $("out").addEventListener("change", e => { if(e.target.matches("[data-conf]")) setTick(e.target); });
-$("out").addEventListener("click", e => { const pb = e.target.closest("[data-pin]");
+$("out").addEventListener("click", e => { const gb = e.target.closest("[data-gone]"); if(gb){ setGone(gb); return; } const pb = e.target.closest("[data-pin]");
   if(pb && map){ const m = pins.get(+pb.dataset.pin); $("map").scrollIntoView({behavior:"smooth",block:"center"}); map.setView(m.getLatLng(),16); m.openPopup(); return; }
   const b = e.target.closest("[data-copy]"); if(!b) return;
   const p = DATA[+b.dataset.copy.slice(1)];
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
 $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
-$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Confirmed","Email confirmed by phone","Postal address confirmed by phone"]]
-  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",ticks[p.id+".email"]?fmtDate(ticks[p.id+".email"]):"",ticks[p.id+".postal"]?fmtDate(ticks[p.id+".postal"]):""]));
+$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Confirmed","Email confirmed by phone","Postal address confirmed by phone","Reported as not existing"]]
+  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",ticks[p.id+".email"]?fmtDate(ticks[p.id+".email"]):"",ticks[p.id+".postal"]?fmtDate(ticks[p.id+".postal"]):"",ticks[p.id+".gone"]&&canReportGone(p)?fmtDate(ticks[p.id+".gone"]):""]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","kind","onlyEmail"]) $(id).addEventListener("input", render);
 document.addEventListener("keydown", e => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);

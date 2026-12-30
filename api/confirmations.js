@@ -1,4 +1,4 @@
-// Shared "confirmed by phone" ticks. One small blob per tick: ticks/<entry id>.<email|postal>
+// Shared "confirmed by phone" ticks and "does not exist" reports. One small blob each: ticks/<entry id>.<email|postal|gone>
 import { put, del, list } from "@vercel/blob";
 
 const json = (body, status = 200) =>
@@ -26,7 +26,7 @@ export async function POST(request) {
   let body;
   try { body = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
   const { id, field, confirmed } = body || {};
-  if (typeof id !== "string" || !/^[a-z0-9-]{1,90}$/.test(id) || !["email", "postal"].includes(field) || typeof confirmed !== "boolean")
+  if (typeof id !== "string" || !/^[a-z0-9-]{1,90}$/.test(id) || !["email", "postal", "gone"].includes(field) || typeof confirmed !== "boolean")
     return json({ error: "Bad request" }, 400);
   const key = `${id}.${field}`;
   try {
