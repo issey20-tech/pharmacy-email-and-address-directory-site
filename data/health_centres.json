@@ -1,7 +1,7 @@
 [
  {
   "name": "Chillagoe Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "21 Hospital Avenue",
   "suburb": "Chillagoe",
@@ -18,7 +18,7 @@
  },
  {
   "name": "Cow Bay Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Douglas",
   "street": "69 Tea Tree Road",
   "suburb": "Diwan",
@@ -35,7 +35,7 @@
  },
  {
   "name": "Croydon Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "21 Sircom Street",
   "suburb": "Croydon",
@@ -52,7 +52,7 @@
  },
  {
   "name": "Dimbulah Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "1-5 Stephens Street",
   "suburb": "Dimbulah",
@@ -69,7 +69,7 @@
  },
  {
   "name": "Forsayth Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "21 Fourth Street",
   "suburb": "Forsayth",
@@ -83,7 +83,7 @@
  },
  {
   "name": "Georgetown Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "Corner Normanton and High Streets",
   "suburb": "Georgetown",
@@ -100,7 +100,7 @@
  },
  {
   "name": "Malanda Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "3/15 Catherine Street",
   "suburb": "Malanda",
@@ -114,7 +114,7 @@
  },
  {
   "name": "Millaa Millaa Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "45 Palm Avenue",
   "suburb": "Millaa Millaa",
@@ -128,7 +128,7 @@
  },
  {
   "name": "Mount Garnet Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "Galena Street",
   "suburb": "Mount Garnet",
@@ -142,7 +142,7 @@
  },
  {
   "name": "Ravenshoe Primary Health Centre",
-  "kind": "Primary health care centre",
+  "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
   "street": "27 Kuradilla Street",
   "suburb": "Ravenshoe",
@@ -159,8 +159,8 @@
  },
  {
   "name": "Cairns North Community Health",
-  "kind": "Community health centre",
-  "area": "Cairns city and north",
+  "kind": "Community Health Centre",
+  "area": "Cairns City and North",
   "street": "381 Sheridan Street",
   "suburb": "Cairns North",
   "postcode": "4870",
@@ -176,8 +176,8 @@
  },
  {
   "name": "Edmonton Community Health Centre",
-  "kind": "Community health centre",
-  "area": "Cairns south",
+  "kind": "Community Health Centre",
+  "area": "Cairns South",
   "street": "10-12 Robert Road",
   "suburb": "Bentley Park",
   "postcode": "4869",
@@ -193,8 +193,8 @@
  },
  {
   "name": "Smithfield Community Health Centre",
-  "kind": "Community health centre",
-  "area": "Cairns city and north",
+  "kind": "Community Health Centre",
+  "area": "Cairns City and North",
   "street": "16 Danbulan Street",
   "suburb": "Smithfield",
   "postcode": "4878",
@@ -210,7 +210,7 @@
  },
  {
   "name": "Jumbun Community Health Centre",
-  "kind": "Community health centre",
+  "kind": "Community Health Centre",
   "area": "Cassowary Coast",
   "street": "183 Murray Falls Road",
   "suburb": "Murray Upper",
@@ -227,7 +227,7 @@
  },
  {
   "name": "Mission Beach Community Health Centre",
-  "kind": "Community health centre",
+  "kind": "Community Health Centre",
   "area": "Cassowary Coast",
   "street": "26 Wongaling Beach Road",
   "suburb": "Wongaling Beach",
@@ -244,8 +244,8 @@
  },
  {
   "name": "Cairns South Health Facility",
-  "kind": "Community health centre",
-  "area": "Cairns south",
+  "kind": "Community Health Centre",
+  "area": "Cairns South",
   "street": "21-55 Walker Road",
   "suburb": "Edmonton",
   "postcode": "4869",

@@ -1,4 +1,4 @@
-# Cairns and Hinterland pharmacy and health centre directory
+# Cairns and Hinterland Pharmacy and Health Centre Directory
 
 A one-page public directory of pharmacies in the Cairns and Hinterland Hospital and Health Service area (Far North Queensland): email, street address, postal address and phone.
 
