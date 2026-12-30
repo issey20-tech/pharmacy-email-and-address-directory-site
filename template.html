@@ -216,7 +216,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 </header>
 </div>
 <div class="bar"><div class="wrap">
-<div class="toprow"><div class="tabs" role="group" aria-label="Show" id="tabs"></div><button type="button" class="ghost" id="whoBtn">Enter your initials</button></div>
+<div class="toprow"><div class="tabs" role="group" aria-label="Show" id="tabs"></div><button type="button" class="ghost" id="whoBtn" hidden>Enter your initials</button></div>
 <div class="controls">
   <input type="search" id="q" placeholder="Search: try &quot;terry white atherton&quot;, &quot;mt garnet&quot;, &quot;4875&quot; or a phone number" aria-label="Search the directory" autocomplete="off" spellcheck="false">
   <button type="button" id="moreBtn" aria-expanded="false" aria-controls="extra">Filters</button>
@@ -240,7 +240,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
   <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, press the up or down arrow next to an email, or drag its dotted handle. Whichever email is on top is the Primary one: it is the one used by "Copy shown emails" and the Email column of the CSV.</p>
-  <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. Every change is listed under Recent changes at the bottom.</p>
+  <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. You are asked for your initials each time you change something. Every change is listed under Recent changes at the bottom.</p>
   </details>
  </div>
  <div id="results">
@@ -255,12 +255,12 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 <datalist id="labels"></datalist>
 <dialog id="who"><form id="whoForm" method="dialog">
   <h2>Your initials</h2>
-  <p>Enter your initials so the team can see who confirmed or changed each detail. They are saved with every change you make and remembered on this device.</p>
+  <p>Type your initials to save this change, so the team can see who made it.</p>
   <input type="text" id="whoInput" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MJ" aria-label="Your initials">
   <div id="passRow" hidden><p>This directory is protected. Enter the team passcode to make changes. It is remembered on this device.</p>
     <input type="password" id="passInput" maxlength="60" autocomplete="current-password" placeholder="Team passcode" aria-label="Team passcode"></div>
   <p class="err" id="whoErr" role="alert"></p>
-  <div class="line"><button type="submit">Continue</button><button type="button" class="ghost" id="whoSkip">Just browsing</button></div>
+  <div class="line"><button type="submit">Save change</button><button type="button" class="ghost" id="whoSkip">Cancel</button></div>
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/leaflet.js"></script>
@@ -327,8 +327,8 @@ async function moveMail(id, t, toIndex){
 let who = ""; try{ who = localStorage.getItem("initials") || ""; }catch(e){}
 function showWho(){ $("whoBtn").textContent = who ? `Initials: ${who}` : "Enter your initials"; }
 let locked = false, pass = ""; try{ pass = localStorage.getItem("teampass") || ""; }catch(e){}
-function askWho(){ return new Promise(res => { const d = $("who"), f = $("whoForm"), inp = $("whoInput"), pin = $("passInput"); inp.value = who; pin.value = pass; $("whoErr").textContent = "";
-  $("passRow").hidden = !locked;
+function askWho(){ return new Promise(res => { const d = $("who"), f = $("whoForm"), inp = $("whoInput"), pin = $("passInput"); inp.value = ""; inp.placeholder = who ? `e.g. ${who}` : "e.g. MJ"; pin.value = pass; $("whoErr").textContent = "";
+  $("passRow").hidden = !(locked && !pass);
   const done = v => { f.onsubmit = null; $("whoSkip").onclick = null; d.oncancel = null; d.close(); res(v); };
   f.onsubmit = async e => { e.preventDefault(); const v = inp.value.trim().toUpperCase(), pc = pin.value.trim();
     if(!/^[A-Z]{2,4}$/.test(v)){ $("whoErr").textContent = "Use 2 to 4 letters, for example MJ."; inp.focus(); return; }
@@ -340,9 +340,9 @@ function askWho(){ return new Promise(res => { const d = $("who"), f = $("whoFor
       pass = pc; try{ localStorage.setItem("teampass", pc); }catch(e){} }
     who = v; try{ localStorage.setItem("initials", v); }catch(e){} showWho(); done(v); };
   $("whoSkip").onclick = () => done(""); d.oncancel = () => done("");
-  d.showModal(); const first = who && locked && !pass ? pin : inp; first.focus(); first.select(); }); }
+  d.showModal(); inp.focus(); }); }
 async function postEdit(body, okMsg){
-  if((!who || (locked && !pass)) && !(await askWho())){ toast(locked ? "Enter your initials and the team passcode to make changes." : "Enter your initials to make changes."); return false; }
+  if(!(await askWho())){ toast("Nothing was changed. Type your initials to make a change."); return false; }   // asked every time, so each change carries the initials of whoever made it
   body.by = who; if(locked) body.pass = pass;
   try{ const r = await fetch("/api/confirmations", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)});
     const j = await r.json().catch(() => ({}));
@@ -502,8 +502,6 @@ $("mapToggle").addEventListener("click", () => setMap($("mapwrap").classList.con
 $("about").open = !narrow.matches;   // collapsed on phones, always open on larger screens
 narrow.addEventListener("change", () => { $("about").open = !narrow.matches; });
 showWho();
-$("whoBtn").addEventListener("click", askWho);
-if(!who) askWho();
 loadTicks();
 </script>
 </body>
