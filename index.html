@@ -240,7 +240,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
   <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, press the up or down arrow next to an email, or drag its dotted handle. Whichever email is on top is the Primary one: it is the one used by "Copy shown emails" and the Email column of the CSV.</p>
-  <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. You are asked for your initials each time you change something. Every change is listed under Recent changes at the bottom.</p>
+  <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. You are asked for your initials when you change something; they are remembered for 10 minutes. Every change is listed under Recent changes at the bottom.</p>
   </details>
  </div>
  <div id="results">
@@ -255,12 +255,12 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 <datalist id="labels"></datalist>
 <dialog id="who"><form id="whoForm" method="dialog">
   <h2>Your initials</h2>
-  <p>Type your initials to save this change, so the team can see who made it.</p>
+  <p>Type your initials so the team can see who made each change. They are remembered for 10 minutes, then asked for again.</p>
   <input type="text" id="whoInput" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MJ" aria-label="Your initials">
   <div id="passRow" hidden><p>This directory is protected. Enter the team passcode to make changes. It is remembered on this device.</p>
     <input type="password" id="passInput" maxlength="60" autocomplete="current-password" placeholder="Team passcode" aria-label="Team passcode"></div>
   <p class="err" id="whoErr" role="alert"></p>
-  <div class="line"><button type="submit">Save change</button><button type="button" class="ghost" id="whoSkip">Cancel</button></div>
+  <div class="line"><button type="submit">Continue</button><button type="button" class="ghost" id="whoSkip">Cancel</button></div>
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/leaflet.js"></script>
@@ -324,8 +324,11 @@ async function moveMail(id, t, toIndex){
   if(order.join() === mailItems(p).map(x => x.t).join()) return;
   await postEdit({id, action:"order", order}, "Order saved"); render();
 }
-let who = ""; try{ who = localStorage.getItem("initials") || ""; }catch(e){}
-function showWho(){ $("whoBtn").textContent = who ? `Initials: ${who}` : "Enter your initials"; }
+const KEEP = 10 * 60 * 1000;   // initials are remembered for 10 minutes after they are typed, then asked for again
+let who = "", whoAt = 0; try{ who = localStorage.getItem("initials") || ""; whoAt = Number(localStorage.getItem("initialsAt")) || 0; }catch(e){}
+const whoFresh = () => !!who && Date.now() - whoAt < KEEP;
+function showWho(){ $("whoBtn").hidden = !whoFresh(); $("whoBtn").textContent = `Initials: ${who}`; }
+setInterval(showWho, 20000);
 let locked = false, pass = ""; try{ pass = localStorage.getItem("teampass") || ""; }catch(e){}
 function askWho(){ return new Promise(res => { const d = $("who"), f = $("whoForm"), inp = $("whoInput"), pin = $("passInput"); inp.value = ""; inp.placeholder = who ? `e.g. ${who}` : "e.g. MJ"; pin.value = pass; $("whoErr").textContent = "";
   $("passRow").hidden = !(locked && !pass);
@@ -338,11 +341,11 @@ function askWho(){ return new Promise(res => { const d = $("who"), f = $("whoFor
       btn.disabled = false;
       if(!ok){ $("whoErr").textContent = down ? "Could not check the passcode. Check your connection and try again." : "That passcode is not right. Ask your team lead for it."; pin.focus(); pin.select(); return; }
       pass = pc; try{ localStorage.setItem("teampass", pc); }catch(e){} }
-    who = v; try{ localStorage.setItem("initials", v); }catch(e){} showWho(); done(v); };
+    who = v; whoAt = Date.now(); try{ localStorage.setItem("initials", v); localStorage.setItem("initialsAt", whoAt); }catch(e){} showWho(); done(v); };
   $("whoSkip").onclick = () => done(""); d.oncancel = () => done("");
   d.showModal(); inp.focus(); }); }
 async function postEdit(body, okMsg){
-  if(!(await askWho())){ toast("Nothing was changed. Type your initials to make a change."); return false; }   // asked every time, so each change carries the initials of whoever made it
+  if(!(whoFresh() && (!locked || pass)) && !(await askWho())){ toast("Nothing was changed. Type your initials to make a change."); return false; }
   body.by = who; if(locked) body.pass = pass;
   try{ const r = await fetch("/api/confirmations", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)});
     const j = await r.json().catch(() => ({}));
@@ -502,6 +505,7 @@ $("mapToggle").addEventListener("click", () => setMap($("mapwrap").classList.con
 $("about").open = !narrow.matches;   // collapsed on phones, always open on larger screens
 narrow.addEventListener("change", () => { $("about").open = !narrow.matches; });
 showWho();
+$("whoBtn").addEventListener("click", askWho);   // lets the next person on a shared device switch to their own initials
 loadTicks();
 </script>
 </body>
