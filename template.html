@@ -41,7 +41,8 @@ h1{font:700 clamp(1.7rem,4vw,2.5rem)/1.1 var(--display);margin:0 0 10px;text-wra
 .bar{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 input[type=search],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
-input[type=search]{flex:1 1 240px}
+input[type=search]{flex:3 1 320px}
+select{flex:0 1 180px;max-width:200px;text-overflow:ellipsis}
 label.chk{display:flex;gap:7px;align-items:center;font-size:.92rem;white-space:nowrap}
 button{font:500 .9rem var(--body);cursor:pointer;border-radius:8px;padding:9px 13px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
 button.ghost{background:transparent;color:var(--accent);border-color:var(--line);padding:4px 9px;font-size:.8rem}
@@ -61,6 +62,11 @@ label.conf input:disabled{cursor:not-allowed}
 label.conf.ym{cursor:default}
 .details{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
 .details b{font-weight:500;color:var(--ink)}
+#main{display:flex;flex-direction:column}
+#main.searching #mapwrap{order:2;margin-top:18px}
+#main footer{order:3}
+mark{background:var(--warn-bg);color:inherit;border-radius:3px;padding:0 1px}
+kbd{font:400 .78rem var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--surface)}
 .count{font-size:.88rem;color:var(--muted);margin:14px 0 8px;font-variant-numeric:tabular-nums}
 h2{font:700 1.15rem var(--display);margin:26px 0 8px;display:flex;gap:10px;align-items:baseline}
 h2 span{font:400 .85rem var(--body);color:var(--muted)}
@@ -101,26 +107,33 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
 <div class="bar"><div class="wrap">
 <div class="tabs" role="group" aria-label="Show" id="tabs"></div>
 <div class="controls">
-  <input type="search" id="q" placeholder="Search name, suburb, postcode or email" aria-label="Search the directory">
+  <input type="search" id="q" placeholder="Search: try &quot;terry white atherton&quot;, &quot;mt garnet&quot;, &quot;4875&quot; or a phone number" aria-label="Search the directory" autocomplete="off" spellcheck="false">
   <select id="area" aria-label="Area"></select>
+  <select id="kind" aria-label="Type"></select>
   <label class="chk"><input type="checkbox" id="onlyEmail"> Has email</label>
   <button id="copyEmails" type="button">Copy shown emails</button>
   <button id="copyCsv" type="button">Copy shown as CSV</button>
 </div></div></div>
-<div class="wrap">
+<div class="wrap" id="main">
+ <div id="mapwrap">
   <div id="map" role="region" aria-label="Map of pharmacies and health centres"></div>
   <div class="legend" id="legend"></div>
   <p class="mapnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
+  <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
   <p class="mapnote">"YM confirmed" marks a pharmacy email or address that YM has confirmed.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them.</p>
-  <p class="count" id="count"></p>
+ </div>
+ <div id="results">
+  <p class="count" id="count" role="status" aria-live="polite"></p>
   <div id="out"></div>
+ </div>
   <footer>
     <p>Compiled __DATE__ from a supplied pharmacy and PHCC list, pharmacy websites, chain store-locator pages, Queensland Health pages and public health directories. Where no email is listed, none was found published. Details change: confirm with the pharmacy or health centre before relying on them. Postal address is the PO Box where one is published, otherwise the street address.</p>
   </footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/leaflet.js"></script>
+<script src="search.js"></script>
 <script>
 const DATA = /*DATA*/[];
 const AREAS = ["Cairns City and North","Cairns South","Tablelands and Gulf","Douglas","Cassowary Coast","Cape York and Torres Strait"];
@@ -170,28 +183,37 @@ function initMap(){
 function syncMap(){ if(!map) return; const pts=[];
   pins.forEach((m,i) => { const on = shown.includes(DATA[i]); on ? m.addTo(map) : m.remove(); if(on) pts.push(m.getLatLng()); });
   if(pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.08), {maxZoom:15}); }
+const search = makeSearch(DATA);
+let hlRe = null;
+const hl = s => { s = String(s ?? ""); if(!hlRe) return esc(s); return s.split(hlRe).map((part,i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join(""); };
+function fillKinds(){ const inTab = TABS.find(t => t[0]===tab)[2], cur = $("kind").value;
+  const ks = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k && inTab(p)));
+  $("kind").innerHTML = '<option value="">All Types</option>' + ks.map(k => `<option${k===cur?" selected":""}>${k}</option>`).join(""); }
 function render(){
-  const q = $("q").value.trim().toLowerCase(), area = $("area").value, oe = $("onlyEmail").checked;
+  const q = $("q").value.trim(), area = $("area").value, kind = $("kind").value, oe = $("onlyEmail").checked;
   const inTab = TABS.find(t => t[0]===tab)[2];
-  shown = DATA.filter(p => inTab(p) && (!area || p.area === area) && (!oe || p.email) &&
-    (!q || [p.name,p.kind,p.street,p.suburb,p.locality,p.postcode,p.email,p.postal,p.phone,p.addr,...(p.details||[]).flat()].join(" ").toLowerCase().includes(q)));
-  $("count").textContent = `Showing ${shown.length} of ${DATA.length}`;
+  const found = search(q);
+  hlRe = found && found.tokens.length ? new RegExp("(" + found.tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a,b) => b.length-a.length).join("|") + ")", "ig") : null;
+  shown = DATA.filter((p,i) => inTab(p) && (!area || p.area === area) && (!kind || p.kind === kind) && (!oe || p.email) && (!found || found.hits.has(i)));
+  if(found) shown.sort((a,b) => found.hits.get(DATA.indexOf(b)) - found.hits.get(DATA.indexOf(a)) || a.name.localeCompare(b.name));
+  $("main").classList.toggle("searching", !!found);
+  $("count").textContent = found ? `${shown.length} ${shown.length===1?"match":"matches"} for "${q}", best first` : `Showing ${shown.length} of ${DATA.length}`;
   syncMap();
-  if(!shown.length){ $("out").innerHTML = '<ul class="list"><li class="empty">Nothing matches. Clear the search, pick All Areas or switch to the All tab.</li></ul>'; return; }
+  if(!shown.length){ $("out").innerHTML = `<ul class="list"><li class="empty">${found ? `Nothing matches "${esc(q)}"${area||kind||oe||tab!=="all" ? " with the current tab and filters. Try the All tab, All Areas and All Types" : ". Try fewer words, or just the town or the first part of the name"}.` : "Nothing matches these filters. Pick All Areas and All Types, or switch to the All tab."}</li></ul>`; return; }
   let html = "";
-  for(const a of AREAS){
-    const rows = shown.filter(p => p.area === a); if(!rows.length) continue;
-    html += `<h2>${a} <span>${rows.length}</span></h2><ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
+  for(const a of (found ? [null] : AREAS)){
+    const rows = a ? shown.filter(p => p.area === a) : shown; if(!rows.length) continue;
+    html += (a ? `<h2>${a} <span>${rows.length}</span></h2>` : "") + `<ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
       <li class="row">
-        <div class="cell"><div><span class="name">${esc(p.name)}</span></div>
+        <div class="cell"><div><span class="name">${hl(p.name)}</span></div>
           <div class="kind">${dot(p.kind)}${esc(p.kind)}</div>
-          <div class="sub">${esc(p.suburb)} ${esc(p.postcode)}${p.phone?` · ${esc(p.phone)}`:""}</div>
+          <div class="sub">${hl(p.suburb)} ${hl(p.postcode)}${p.phone?` · ${hl(p.phone)}`:""}${found?` · ${esc(p.area)}`:""}</div>
           <div class="details">${p.hours?`<span><b>Hours</b> ${esc(p.hours)}</span>`:""}${(p.details||[]).map(([k,v])=>`<span><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</div>
           ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}</div>
         <div class="cell"><div><span class="k">Email</span>${p.email
-          ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${esc(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>${confBox(p,"email")}`
+          ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${hl(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>${confBox(p,"email")}`
           : `<span class="none">No email published</span>`}</div>
-          <div><span class="k">Street address</span><address>${esc(streetLine(p))}</address>
+          <div><span class="k">Street address</span><address>${hl(streetLine(p))}</address>
             <div class="line">${p.lat?`<button class="ghost" data-pin="${i}" type="button">Show on map</button>`:""}<a class="sub" href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div></div></div>
         <div class="cell"><div><span class="k">Postal address${p.postal?"":" (same as street)"}</span><address>${esc(postalBlock(p))}</address></div>
           <div class="line"><button class="ghost" data-copy="p${i}" type="button">Copy postal address</button></div>${confBox(p,"postal")}</div>
@@ -216,10 +238,14 @@ $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filt
 $("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","YM confirmed","Email confirmed by phone","Postal address confirmed by phone"]]
   .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",ticks[p.id+".email"]?fmtDate(ticks[p.id+".email"]):"",ticks[p.id+".postal"]?fmtDate(ticks[p.id+".postal"]):""]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
-for(const id of ["q","area","onlyEmail"]) $(id).addEventListener("input", render);
+for(const id of ["q","area","kind","onlyEmail"]) $(id).addEventListener("input", render);
+document.addEventListener("keydown", e => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if(e.key === "/" && !typing){ e.preventDefault(); $("q").focus(); $("q").select(); }
+  else if(e.key === "Escape" && document.activeElement === $("q") && $("q").value){ $("q").value = ""; render(); } });
 $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(!b) return; tab = b.dataset.tab;
-  $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
+  $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); fillKinds(); render(); });
 initMap();
+fillKinds();
 render();
 loadTicks();
 </script>
