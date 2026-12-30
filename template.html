@@ -108,6 +108,10 @@ details.log{order:3;margin-top:26px;border-top:1px solid var(--line);padding-top
 details.log summary{cursor:pointer;font-weight:600}
 details.log ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;color:var(--muted);max-height:320px;overflow:auto}
 details.log b{color:var(--ink)}
+.mailitem{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:100%;padding:2px 0;border-top:2px solid transparent}
+.mailitem.over{outline:2px dashed var(--accent);outline-offset:3px;border-radius:6px}
+.mailitem.dragging{opacity:.45}
+.grip{cursor:grab;user-select:none;touch-action:none;padding:6px 8px !important;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:1.1rem;line-height:1;padding:2px 4px}
 .none{font-size:.82rem;color:var(--warn);background:var(--warn-bg);padding:1px 7px;border-radius:6px;display:inline-block}
 .cell{display:flex;flex-direction:column;gap:6px;min-width:0}
 .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
@@ -191,7 +195,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
-  <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. The original address is marked Primary.</p>
+  <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, choose "Edit or reorder emails", then drag the dotted handle or use the Up and Down buttons.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. Every change is listed under Recent changes at the bottom.</p>
  </div>
  <div id="results">
@@ -234,23 +238,38 @@ $("legend").innerHTML = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k
 $("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> Pharmacies</span><span><b>${DATA.filter(p=>!isPharmacy(p)).length}</b> PHCC and Health Facilities</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
 
 let ticks = {}, ticksReady = false, editing = null;
-function applyState(j){ renderLog(j.log || []); ticks = j.ticks || {}; const ex = j.emails || {}; DATA.forEach(p => { p.extra = ex[p.id] || []; }); search = makeSearch(DATA); }
+function applyState(j){ renderLog(j.log || []); ticks = j.ticks || {}; orders = j.order || {}; const ex = j.emails || {}; DATA.forEach(p => { p.extra = ex[p.id] || []; }); search = makeSearch(DATA); }
 const nameOf = id => (DATA.find(p => p.id === id) || {}).name || id;
 function renderLog(log){ log = log.filter(l => DATA.some(p => p.id === l.id));   // ignore entries that are no longer in the directory
   $("logCount").textContent = log.length ? ` (${log.length}${log.length >= 150 ? "+" : ""})` : "";
   $("logList").innerHTML = log.length ? log.map(l => `<li><b>${esc(l.by)}</b> · ${esc(new Date(l.at).toLocaleString("en-AU", {day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit"}))} · ${esc(l.action)}${l.detail ? ` (${esc(l.detail)})` : ""} · ${esc(nameOf(l.id))}</li>`).join("") : "<li>No changes recorded yet.</li>"; }
 const LABELS = ["Webster pack","Dispensary","Aged care","Scripts","Orders","Accounts","Manager","Pharmacist","General enquiries"];
 const tag = s => `<span class="tag">${esc(s)}</span>`;
+let orders = {};
+function mailItems(p){ // primary ("p") plus added emails, in the shared saved order
+  const items = (p.email ? [{t:"p", email:p.email, label:"Primary"}] : []).concat((p.extra || []).map(e => ({t:e.h, email:e.email, label:e.label, by:e.by, key:e.key})));
+  const o = orders[p.id] || [], pos = x => { const k = o.indexOf(x.t); return k < 0 ? 99 : k; };
+  return items.map((x, k) => [x, k]).sort((a, b) => pos(a[0]) - pos(b[0]) || a[1] - b[1]).map(a => a[0]);
+}
 function emailCell(p, i){
-  const ex = p.extra || [], ed = editing === p.id;
-  let h = p.email ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${hl(p.email)}</a>${ex.length || ed ? tag("Primary") : ""}<button class="ghost" data-copy="e${i}" type="button">Copy</button></div>${confBox(p,"email")}`
-                  : (ex.length ? "" : `<span class="none">No email published</span>`);
-  h += ex.map(e => `<div class="line"><a class="email" href="mailto:${esc(e.email)}">${hl(e.email)}</a>${tag(e.label)}${e.by ? `<span class="sub">added by ${esc(e.by)}</span>` : ""}<button class="ghost" data-copytext="${esc(e.email)}" type="button">Copy</button>${ed ? `<button class="ghost danger" data-rmemail="${esc(e.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>`).join("");
+  const ed = editing === p.id, items = mailItems(p), many = items.length > 1;
+  let h = items.length ? "" : `<span class="none">No email published</span>`;
+  h += items.map((x, k) => `<div class="mailitem" data-id="${p.id}" data-t="${x.t}">
+      <div class="line">${ed && many ? `<span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>` : ""}<a class="email" href="mailto:${esc(x.email)}">${hl(x.email)}</a>${x.t !== "p" || many || ed ? tag(x.label) : ""}${x.by ? `<span class="sub">added by ${esc(x.by)}</span>` : ""}<button class="ghost" data-copytext="${esc(x.email)}" type="button">Copy</button></div>
+      ${confBox(p, x.t === "p" ? "email" : "x" + x.t)}
+      ${ed ? `<div class="line">${many ? `<button class="ghost" data-move="-1" type="button"${k ? "" : " disabled"} aria-label="Move up">↑ Up</button><button class="ghost" data-move="1" type="button"${k < items.length - 1 ? "" : " disabled"} aria-label="Move down">↓ Down</button>` : ""}${x.key ? `<button class="ghost danger" data-rmemail="${esc(x.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>` : ""}</div>`).join("");
   h += ed ? `<form class="addmail" data-id="${p.id}"><input type="email" name="email" placeholder="Email address" aria-label="Email address to add" required autocomplete="off">
       <input type="text" name="label" list="labels" placeholder="What it is for, e.g. Webster pack" aria-label="What this email is for" maxlength="40" required autocomplete="off">
       <div class="line"><button type="submit">Add email</button><button class="ghost" data-edit="" type="button">Done</button></div></form>`
-    : `<div class="line"><button class="ghost" data-edit="${p.id}" type="button"${ticksReady?"":" disabled"}>${ex.length ? "Edit emails" : "Add another email"}</button></div>`;
+    : `<div class="line"><button class="ghost" data-edit="${p.id}" type="button"${ticksReady?"":" disabled"}>${many ? "Edit or reorder emails" : "Add another email"}</button></div>`;
   return h;
+}
+async function moveMail(id, t, toIndex){
+  const p = DATA.find(x => x.id === id); if(!p) return;
+  const order = mailItems(p).map(x => x.t), from = order.indexOf(t); if(from < 0) return;
+  order.splice(from, 1); order.splice(Math.max(0, Math.min(order.length, toIndex)), 0, t);
+  if(order.join() === mailItems(p).map(x => x.t).join()) return;
+  await postEdit({id, action:"order", order}, "Order saved"); render();
 }
 let who = ""; try{ who = localStorage.getItem("initials") || ""; }catch(e){}
 function showWho(){ $("whoBtn").textContent = who ? `Initials: ${who}` : "Enter your initials"; }
@@ -271,7 +290,7 @@ async function postEdit(body, okMsg){
 }
 const fmtDate = iso => new Date(iso).toLocaleDateString("en-AU", {day:"numeric", month:"short", year:"numeric"});
 const tickText = tk => tk ? fmtDate(tk.at) + (tk.by ? ` by ${tk.by}` : "") : "";
-const ymOn = (p, field) => p.ym && !(field === "email" && p.ym_email === false);
+const ymOn = (p, field) => p.ym && (field === "postal" || (field === "email" && p.ym_email !== false));
 const confBox = (p, field) => { if(ymOn(p, field)) return `<label class="conf on ym"><input type="checkbox" checked disabled aria-label="Confirmed">Confirmed</label>`;
   const tk = ticks[`${p.id}.${field}`];
   return `<label class="conf${tk?" on":""}"><input type="checkbox" data-conf="${p.id}.${field}"${tk?" checked":""}${ticksReady?"":" disabled"}>${tk?`Confirmed by phone ${esc(tickText(tk))}`:"Confirmed by phone"}</label>`; };
@@ -365,6 +384,16 @@ async function copy(text, msg){
 }
 const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
 $("out").addEventListener("change", e => { if(e.target.matches("[data-conf]")) setTick(e.target); });
+let dragging = null;   // pointer-based so it works with a mouse and with a finger
+const itemAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY), it = el && el.closest(".mailitem"); return dragging && it && it.dataset.id === dragging.dataset.id ? it : null; };
+const clearDrag = () => document.querySelectorAll(".mailitem.over,.mailitem.dragging").forEach(x => x.classList.remove("over","dragging"));
+$("out").addEventListener("pointerdown", e => { const g = e.target.closest(".grip"); if(!g) return; e.preventDefault();
+  dragging = g.closest(".mailitem"); dragging.classList.add("dragging"); g.setPointerCapture(e.pointerId); });
+$("out").addEventListener("pointermove", e => { if(!dragging) return; const it = itemAt(e);
+  document.querySelectorAll(".mailitem.over").forEach(x => x.classList.remove("over")); if(it && it !== dragging) it.classList.add("over"); });
+$("out").addEventListener("pointerup", e => { if(!dragging) return; const it = itemAt(e), d = dragging; dragging = null; clearDrag();
+  if(it && it !== d) moveMail(d.dataset.id, d.dataset.t, [...it.parentNode.querySelectorAll(".mailitem")].indexOf(it)); });
+$("out").addEventListener("pointercancel", () => { dragging = null; clearDrag(); });
 $("out").addEventListener("submit", async e => { const f = e.target.closest("form.addmail"); if(!f) return; e.preventDefault();
   const b = f.querySelector("[type=submit]"); b.disabled = true;
   const ok = await postEdit({id:f.dataset.id, action:"addEmail", email:f.email.value, label:f.label.value}, "Email added");
@@ -372,6 +401,8 @@ $("out").addEventListener("submit", async e => { const f = e.target.closest("for
 $("out").addEventListener("click", async e => { const gb = e.target.closest("[data-gone]"); if(gb){ setGone(gb); return; }
   const eb = e.target.closest("[data-edit]"); if(eb){ editing = eb.dataset.edit || null; render(); if(editing){ const f = document.querySelector("form.addmail input"); if(f) f.focus(); } return; }
   const rb = e.target.closest("[data-rmemail]"); if(rb){ rb.disabled = true; await postEdit({id:rb.dataset.id, action:"removeEmail", key:rb.dataset.rmemail}, "Email removed"); render(); return; }
+  const mb = e.target.closest("[data-move]"); if(mb){ const it = mb.closest(".mailitem"), sibs = [...it.parentNode.querySelectorAll(".mailitem")]; mb.disabled = true;
+    moveMail(it.dataset.id, it.dataset.t, sibs.indexOf(it) + Number(mb.dataset.move)); return; }
   const cb = e.target.closest("[data-copytext]"); if(cb){ copy(cb.dataset.copytext, "Email copied"); return; } const pb = e.target.closest("[data-pin]");
   if(pb && map){ const m = pins.get(+pb.dataset.pin); $("map").scrollIntoView({behavior:"smooth",block:"center"}); map.setView(m.getLatLng(),16); m.openPopup(); return; }
   const b = e.target.closest("[data-copy]"); if(!b) return;
@@ -379,7 +410,7 @@ $("out").addEventListener("click", async e => { const gb = e.target.closest("[da
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
 $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
 $("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Confirmed","Email confirmed by phone","Postal address confirmed by phone","Reported as not existing","Other emails"]]
-  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",tickText(ticks[p.id+".email"]),tickText(ticks[p.id+".postal"]),canReportGone(p)?tickText(ticks[p.id+".gone"]):"",(p.extra||[]).map(e=>`${e.label}: ${e.email}`).join("; ")]));
+  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",tickText(ticks[p.id+".email"]),tickText(ticks[p.id+".postal"]),canReportGone(p)?tickText(ticks[p.id+".gone"]):"",(p.extra||[]).map(e=>`${e.label}: ${e.email}${ticks[p.id+".x"+e.h]?` (confirmed ${tickText(ticks[p.id+".x"+e.h])})`:""}`).join("; ")]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","kind","onlyEmail"]) $(id).addEventListener("input", render);
 document.addEventListener("keydown", e => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
