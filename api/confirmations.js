@@ -6,7 +6,7 @@
 //   log/<timestamp>-<base64url of [INITIALS, action, entry id, detail]>   one line per change, so removals are tracked too
 // Initials are typed by the visitor; they identify who made a change but are not a login.
 import { put, del, list } from "@vercel/blob";
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -15,6 +15,11 @@ const dec = s => { try { const v = JSON.parse(Buffer.from(s, "base64url").toStri
 const ID = /^[a-z0-9-]{1,90}$/;
 const EMAIL = /^[^\s@<>"',;]{1,64}@[a-z0-9.-]{1,120}\.[a-z]{2,24}$/i;
 const BY = /^[A-Z]{2,4}$/;
+// Optional shared team passcode, set as the TEAM_PASSCODE environment variable in Vercel (never in this repository).
+// When it is set, every change must carry it; reading stays open to everyone.
+const CODE = (process.env.TEAM_PASSCODE || "").trim();
+const sha = v => createHash("sha256").update(String(v)).digest();
+const passOk = v => !CODE || timingSafeEqual(sha(String(v ?? "").trim()), sha(CODE));
 const MAX = 6000;
 const hash = email => createHash("sha1").update(email).digest("hex").slice(0, 8);
 const FIELD = /^(email|postal|gone|x[0-9a-f]{8})$/;
@@ -48,7 +53,7 @@ async function readAll() {
   state.log.sort((a, b) => b.at.localeCompare(a.at));
   return state;
 }
-const view = s => ({ ticks: s.ticks, emails: s.emails, order: s.order, log: s.log.slice(0, 150) });
+const view = s => ({ locked: !!CODE, ticks: s.ticks, emails: s.emails, order: s.order, log: s.log.slice(0, 150) });
 const save = path => put(path, "1", { access: "public", addRandomSuffix: false, allowOverwrite: true, contentType: "text/plain" });
 async function record(s, by, action, id, detail = "") {
   const now = Date.now();
@@ -68,6 +73,8 @@ export async function POST(request) {
   const by = String((body && body.by) || "").trim().toUpperCase();
   if (typeof id !== "string" || !ID.test(id)) return json({ error: "Bad request" }, 400);
   if (!BY.test(by)) return json({ error: "Enter your initials (2 to 4 letters) before making a change" }, 400);
+  if (!passOk(body.pass)) { await new Promise(r => setTimeout(r, 600)); return json({ error: "Wrong team passcode", locked: true }, 401); }
+  if (action === "check") return json({ ok: true, locked: !!CODE });
   try {
     const s = await readAll();
     if (s.count >= MAX) return json({ error: "Too many edits stored" }, 409);
