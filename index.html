@@ -7,7 +7,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#0d6e63">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FNQ Pharmacy">
@@ -18,8 +18,8 @@
 <style>
 /* Layout: a sticky filter bar over a single column of address-book rows; each row is name | contact | post. */
 :root{
-  --bg:#f3f6f4; --surface:#ffffff; --ink:#12211e; --muted:#5a6b66; --line:#d5dedb;
-  --accent:#1f3a5f; --accent-ink:#ffffff; --tint:#e4ebf5; --ok:#0b6b5d; --sep:10px solid var(--bg); --card-edge:#9fb0c4; --warn:#8a5a00; --warn-bg:#fbf0d6; --mail-bg:#e6f0fb; --mail-edge:#2f6fb5; --addr-bg:#eef1f0; --addr-edge:#6b7a76; --alt:#ffffff; --gone-bg:#262e2c; --gone-ink:#b4bfbb; --gone-line:#46524e;
+  --bg:#eef3f2; --surface:#ffffff; --ink:#0f2422; --muted:#5a6b66; --line:#dbe4e2;
+  --accent:#0d6e63; --accent-ink:#ffffff; --tint:#dcefeb; --ok:#0d6e63; --sep:10px solid var(--bg); --card-edge:#9fb0c4; --warn:#8a5a00; --warn-bg:#fbf0d6; --mail-bg:#e6f0fb; --mail-edge:#2f6fb5; --addr-bg:#eef1f0; --addr-edge:#6b7a76; --alt:#ffffff; --gone-bg:#262e2c; --gone-ink:#b4bfbb; --gone-line:#46524e;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -27,13 +27,13 @@
 @media (prefers-color-scheme: dark) and (min-width:761px){
   :root:not([data-theme="light"]){
     --bg:#0e1614; --surface:#16211e; --ink:#e6efec; --muted:#93a59f; --line:#2a3a36;
-    --accent:#8fb4e8; --accent-ink:#0b1a2b; --tint:#1d2a3d; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3d4f63; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14273c; --mail-edge:#5b9ee0; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
+    --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3d4f63; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14273c; --mail-edge:#5b9ee0; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0e1614; --surface:#16211e; --ink:#e6efec; --muted:#93a59f; --line:#2a3a36;
-  --accent:#8fb4e8; --accent-ink:#0b1a2b; --tint:#1d2a3d; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3d4f63; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14273c; --mail-edge:#5b9ee0; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
+  --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3d4f63; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14273c; --mail-edge:#5b9ee0; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -246,6 +246,37 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   footer{padding:24px 0 40px}
   #toast{bottom:calc(16px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);text-align:center}
 }
+/* ---- Clinic teal look ---- */
+/* shared refinements */
+li.row,li.row:first-child{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07)}
+li.row:not(.open){padding:14px 16px}
+ul.list{gap:12px}
+button.ghost{border-radius:99px;padding:6px 13px;background:var(--surface)}
+.tabs button,.towns button{border-radius:99px}
+input[type=search]{border-radius:99px;padding:11px 18px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+#moreBtn,#mapToggle{border-radius:99px}
+.progress{border:0;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+h2{font-size:1.25rem;letter-spacing:-.01em}
+.chip{padding:3px 10px}
+.bar{border-bottom:0;box-shadow:0 6px 14px -10px rgba(16,24,40,.35)}
+li.row:not(.open) .name{font-size:1.06rem;letter-spacing:-.005em}
+/* teal header band, full width */
+body{overflow-x:clip}
+header{background:linear-gradient(135deg,#0d6e63,#0a4f58);color:#fff;margin-inline:calc(50% - 50vw);padding:26px calc(50vw - 50%) 20px;border-radius:0 0 22px 22px}
+header h1{color:#fff}
+header .lede,header .stats,header .stats b{color:#e3f4f0}
+details.about summary,details.about[open] summary{color:#cfeee8}
+#installBtn{background:#fff;color:#0d6e63;border-color:#fff;border-radius:99px;font-weight:600}
+.bar{background:var(--bg)}
+dialog{border:0;border-radius:20px;box-shadow:0 20px 50px rgba(16,24,40,.3)}
+dialog .line button,form.addmail button{border-radius:99px}
+.sec{border-radius:14px}
+.mailitem{border-radius:12px}
+.copybtns button, #copyEmails, #copyCsv{border-radius:99px}
+select{border-radius:99px;padding-left:14px}
+#map{border-radius:18px;border:0;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07)}
+li.row.gone,li.row.gone:first-child{border:0}
+@media (max-width:760px){ header{padding-top:16px;padding-bottom:12px;border-radius:0 0 18px 18px} .mailrow{gap:4px} .mailrow button.ghost{padding:7px 9px} .mailrow button.sq{min-width:32px;padding-left:0;padding-right:0} .mailrow .grip{padding:7px 5px;border-radius:10px} }
 </style>
 </head>
 <body>
