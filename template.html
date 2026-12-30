@@ -111,6 +111,9 @@ details.log b{color:var(--ink)}
 .mailitem{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:100%;padding:2px 0;border-top:2px solid transparent}
 .mailitem.over{outline:2px dashed var(--accent);outline-offset:3px;border-radius:6px}
 .mailitem.dragging{opacity:.45}
+.arrows{display:inline-flex;gap:4px}
+.arrows button{min-width:36px;font-weight:700}
+.arrows button:disabled{opacity:.35}
 .grip{cursor:grab;user-select:none;touch-action:none;padding:6px 8px !important;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:1.1rem;line-height:1;padding:2px 4px}
 .none{font-size:.82rem;color:var(--warn);background:var(--warn-bg);padding:1px 7px;border-radius:6px;display:inline-block}
 .cell{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -195,7 +198,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
-  <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, choose "Edit or reorder emails", then drag the dotted handle or use the Up and Down buttons.</p>
+  <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, press the up or down arrow next to an email, or drag its dotted handle.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. Every change is listed under Recent changes at the bottom.</p>
  </div>
  <div id="results">
@@ -255,13 +258,13 @@ function emailCell(p, i){
   const ed = editing === p.id, items = mailItems(p), many = items.length > 1;
   let h = items.length ? "" : `<span class="none">No email published</span>`;
   h += items.map((x, k) => `<div class="mailitem" data-id="${p.id}" data-t="${x.t}">
-      <div class="line">${ed && many ? `<span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>` : ""}<a class="email" href="mailto:${esc(x.email)}">${hl(x.email)}</a>${x.t !== "p" || many || ed ? tag(x.label) : ""}${x.by ? `<span class="sub">added by ${esc(x.by)}</span>` : ""}<button class="ghost" data-copytext="${esc(x.email)}" type="button">Copy</button></div>
+      <div class="line">${many ? `<span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>` : ""}<a class="email" href="mailto:${esc(x.email)}">${hl(x.email)}</a>${x.t !== "p" || many || ed ? tag(x.label) : ""}${x.by ? `<span class="sub">added by ${esc(x.by)}</span>` : ""}<button class="ghost" data-copytext="${esc(x.email)}" type="button">Copy</button>${many ? `<span class="arrows"><button class="ghost" data-move="-1" type="button"${k && ticksReady ? "" : " disabled"} aria-label="Move up" title="Move up">↑</button><button class="ghost" data-move="1" type="button"${k < items.length - 1 && ticksReady ? "" : " disabled"} aria-label="Move down" title="Move down">↓</button></span>` : ""}</div>
       ${confBox(p, x.t === "p" ? "email" : "x" + x.t)}
-      ${ed ? `<div class="line">${many ? `<button class="ghost" data-move="-1" type="button"${k ? "" : " disabled"} aria-label="Move up">↑ Up</button><button class="ghost" data-move="1" type="button"${k < items.length - 1 ? "" : " disabled"} aria-label="Move down">↓ Down</button>` : ""}${x.key ? `<button class="ghost danger" data-rmemail="${esc(x.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>` : ""}</div>`).join("");
+      ${ed ? `<div class="line">${x.key ? `<button class="ghost danger" data-rmemail="${esc(x.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>` : ""}</div>`).join("");
   h += ed ? `<form class="addmail" data-id="${p.id}"><input type="email" name="email" placeholder="Email address" aria-label="Email address to add" required autocomplete="off">
       <input type="text" name="label" list="labels" placeholder="What it is for, e.g. Webster pack" aria-label="What this email is for" maxlength="40" required autocomplete="off">
       <div class="line"><button type="submit">Add email</button><button class="ghost" data-edit="" type="button">Done</button></div></form>`
-    : `<div class="line"><button class="ghost" data-edit="${p.id}" type="button"${ticksReady?"":" disabled"}>${many ? "Edit or reorder emails" : "Add another email"}</button></div>`;
+    : `<div class="line"><button class="ghost" data-edit="${p.id}" type="button"${ticksReady?"":" disabled"}>${many ? "Add or remove emails" : "Add another email"}</button></div>`;
   return h;
 }
 async function moveMail(id, t, toIndex){
