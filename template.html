@@ -159,7 +159,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <div class="legend" id="legend"></div>
   <p class="mapnote" id="pinnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
   <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
-  <p class="mapnote">"YM confirmed" marks a pharmacy email or address that YM has confirmed.</p>
+  <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them.</p>
  </div>
  <div id="results">
@@ -195,7 +195,7 @@ $("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> Pharmacie
 let ticks = {}, ticksReady = false;
 const fmtDate = iso => new Date(iso).toLocaleDateString("en-AU", {day:"numeric", month:"short", year:"numeric"});
 const ymOn = (p, field) => p.ym && !(field === "email" && p.ym_email === false);
-const confBox = (p, field) => { if(ymOn(p, field)) return `<label class="conf on ym"><input type="checkbox" checked disabled aria-label="YM confirmed">YM confirmed</label>`;
+const confBox = (p, field) => { if(ymOn(p, field)) return `<label class="conf on ym"><input type="checkbox" checked disabled aria-label="Confirmed">Confirmed</label>`;
   const at = ticks[`${p.id}.${field}`];
   return `<label class="conf${at?" on":""}"><input type="checkbox" data-conf="${p.id}.${field}"${at?" checked":""}${ticksReady?"":" disabled"}>${at?`Confirmed by phone ${esc(fmtDate(at))}`:"Confirmed by phone"}</label>`; };
 async function loadTicks(){
@@ -287,7 +287,7 @@ $("out").addEventListener("click", e => { const pb = e.target.closest("[data-pin
   const p = DATA[+b.dataset.copy.slice(1)];
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
 $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
-$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","YM confirmed","Email confirmed by phone","Postal address confirmed by phone"]]
+$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Confirmed","Email confirmed by phone","Postal address confirmed by phone"]]
   .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",ticks[p.id+".email"]?fmtDate(ticks[p.id+".email"]):"",ticks[p.id+".postal"]?fmtDate(ticks[p.id+".postal"]):""]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","kind","onlyEmail"]) $(id).addEventListener("input", render);
