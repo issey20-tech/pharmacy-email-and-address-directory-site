@@ -9,7 +9,8 @@
   "email": "cairns@chemistwarehouse.com.au",
   "website": "https://www.chemistwarehouse.com.au",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-city-4870-qld/chemist-warehouse-cairns/pharmacy/1ef465fa-ec56-1d9c-926d-e7216dbdecae",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-city-4870-qld/chemist-warehouse-cairns/pharmacy/1ef465fa-ec56-1d9c-926d-e7216dbdecae"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-city-4870-qld/chemist-warehouse-cairns/pharmacy/1ef465fa-ec56-1d9c-926d-e7216dbdecae",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart Cairns Central",
@@ -21,7 +22,8 @@
   "email": "cairnscentral@terrywhitechemmart.com.au",
   "website": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-cairns-central",
   "source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-cairns-central",
-  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-cairns-central"
+  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-cairns-central",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Priceline Pharmacy Cairns Central",
@@ -33,7 +35,8 @@
   "email": "pricelinecairnscentral@gmail.com",
   "website": "https://www.priceline.com.au",
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/33c74e8a-ce5b-ec11-811b-005056010761",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/33c74e8a-ce5b-ec11-811b-005056010761"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/33c74e8a-ce5b-ec11-811b-005056010761",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart McLeod St",
@@ -45,7 +48,8 @@
   "email": "mcleodstreet@terrywhitechemmart.com.au",
   "website": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-mcleod-st",
   "source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-mcleod-st",
-  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-mcleod-st"
+  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-mcleod-st",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Cairns Express Pharmacy",
@@ -57,7 +61,8 @@
   "email": "expresspharmacy@qrxgroup.com.au",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/23023840/cairns-express-pharmacy/services/cairns-4870-60-mcleod-street",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/23023840/cairns-express-pharmacy/services/cairns-4870-60-mcleod-street"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/23023840/cairns-express-pharmacy/services/cairns-4870-60-mcleod-street",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Vitality Pharmacy Warehouse Orchid Plaza",
@@ -69,7 +74,8 @@
   "email": "orchidplaza@alivepharmacy.com.au",
   "website": "https://www.vitalitypharmacy.com.au",
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/72543bdb-7637-e611-80d2-00505601056f",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/72543bdb-7637-e611-80d2-00505601056f"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/72543bdb-7637-e611-80d2-00505601056f",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Abbott Street",
@@ -81,7 +87,8 @@
   "email": "cairnsabbott@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au",
   "source": "https://www.yellowpages.com.au/qld/cairns/alive-pharmacy-14962014-listing.html",
-  "email_source": "https://www.whereis.com/qld/cairns-4870/yellowId-14962014"
+  "email_source": "https://www.whereis.com/qld/cairns-4870/yellowId-14962014",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Botanical Chemist Cairns",
@@ -93,7 +100,8 @@
   "email": null,
   "website": "https://www.botanicalchemist.com.au",
   "source": "https://www.yelp.com/biz/botanical-chemist-cairns-cairns",
-  "email_source": null
+  "email_source": null,
+  "kind": "Community pharmacy"
  },
  {
   "name": "Ramsay Pharmacy Cairns Medical Centre",
@@ -105,7 +113,8 @@
   "email": "cairnsmedical@ramsaypharmacy.com.au",
   "website": "https://www.ramsaypharmacy.com.au",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-city-4870-qld/ramsay-pharmacy-cairns-medical-centre/pharmacy/a619cac0-0dca-c4e5-b414-13659f031f5e",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/ramsay-pharmacy-cairns-medical-centre/pharmacy-service/a619cac0-0dca-c4e5-b414-13659f031f5e"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/ramsay-pharmacy-cairns-medical-centre/pharmacy-service/a619cac0-0dca-c4e5-b414-13659f031f5e",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Ramsay Pharmacy Cairns",
@@ -117,7 +126,8 @@
   "email": "pharmacyusers.cai@ramsayhealth.com.au",
   "website": "https://www.ramsaypharmacy.com.au",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/ramsay-pharmacy-cairns/electronic-prescribing/2c415b0a-e25b-6c2b-dbd0-aabc8469970f",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/ramsay-pharmacy-cairns/electronic-prescribing/2c415b0a-e25b-6c2b-dbd0-aabc8469970f"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/ramsay-pharmacy-cairns/electronic-prescribing/2c415b0a-e25b-6c2b-dbd0-aabc8469970f",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Wildleaf Dispensary Cairns",
@@ -129,7 +139,8 @@
   "email": "hello@wildleafdispensary.com.au",
   "website": "https://www.wildleafdispensary.com.au",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-north-4870-qld/wildleaf-dispensary-cairns/pharmacy/1b17c652-3573-42f0-a799-4ab0140d27a0",
-  "email_source": "https://www.wildleafdispensary.com.au/contact/"
+  "email_source": "https://www.wildleafdispensary.com.au/contact/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart North Cairns",
@@ -141,7 +152,8 @@
   "email": "northcairns@terrywhitechemmart.com.au",
   "website": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-north-cairns",
   "source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-north-cairns",
-  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-north-cairns"
+  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-north-cairns",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Cairns Medical Centre Pharmacy",
@@ -153,7 +165,8 @@
   "email": "cfmcpharmacy@gmail.com",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/cairns-medical-centre-pharmacy/pharmacy/00567241-d65e-33c9-6ccc-6650432b3ed7",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/cairns-medical-centre-pharmacy/pharmacy/00567241-d65e-33c9-6ccc-6650432b3ed7"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/cairns-4870-qld/cairns-medical-centre-pharmacy/pharmacy/00567241-d65e-33c9-6ccc-6650432b3ed7",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Warehouse Westcourt",
@@ -165,7 +178,8 @@
   "email": "westcourt@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au",
   "source": "https://www.alivepharmacy.com.au/pages/store-locator-1",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/westcourt-4870-qld/alive-pharmacy-warehouse-westcourt/pharmacy/ab5dd9b3-31a3-ed4a-7e15-fcc22b8eaf7d"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/westcourt-4870-qld/alive-pharmacy-warehouse-westcourt/pharmacy/ab5dd9b3-31a3-ed4a-7e15-fcc22b8eaf7d",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Warehouse DFO Cairns",
@@ -177,7 +191,8 @@
   "email": "dfocairns@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au",
   "source": "https://www.alivepharmacy.com.au/pages/store-locator-1",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/03543bdb-7637-e611-80d2-00505601056f"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/03543bdb-7637-e611-80d2-00505601056f",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Optimal Pharmacy Plus Raintrees",
@@ -189,7 +204,8 @@
   "email": "oppr@iinet.net.au",
   "website": "https://optimalpharmacyplus.com.au",
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/68543bdb-7637-e611-80d2-00505601056f",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/68543bdb-7637-e611-80d2-00505601056f"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/68543bdb-7637-e611-80d2-00505601056f",
+  "kind": "Community pharmacy"
  },
  {
   "name": "WholeLife Pharmacy & Healthfoods Pease St",
@@ -201,7 +217,8 @@
   "email": "peasest@wholelife.com.au",
   "website": "https://wholelife.com.au/locations/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/manoora-4870-qld/wholelife-pharmacy-healthfoods-pease-st/pharmacy/71942b74-41e4-a301-3bb8-8c380b95b004",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/manoora-4870-qld/wholelife-pharmacy-healthfoods-pease-st/pharmacy/71942b74-41e4-a301-3bb8-8c380b95b004"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/manoora-4870-qld/wholelife-pharmacy-healthfoods-pease-st/pharmacy/71942b74-41e4-a301-3bb8-8c380b95b004",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Stratford Village Pharmacy",
@@ -213,7 +230,8 @@
   "email": "stratfordpharmacy@hotmail.com",
   "website": "https://www.stratfordpharmacy.com.au",
   "source": "https://www.stratfordpharmacy.com.au/contact",
-  "email_source": "https://www.stratfordpharmacy.com.au/contact"
+  "email_source": "https://www.stratfordpharmacy.com.au/contact",
+  "kind": "Community pharmacy"
  },
  {
   "name": "WholeLife Pharmacy & Healthfoods Redlynch",
@@ -225,7 +243,8 @@
   "email": "redlynch@wholelife.com.au",
   "website": "https://wholelife.com.au/locations/redlynch-wholelife-pharmacy-healthfoods/",
   "source": "https://wholelife.com.au/locations/redlynch-wholelife-pharmacy-healthfoods/",
-  "email_source": "https://wholelife.com.au/locations/redlynch-wholelife-pharmacy-healthfoods/"
+  "email_source": "https://wholelife.com.au/locations/redlynch-wholelife-pharmacy-healthfoods/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Priceline Pharmacy Smithfield",
@@ -237,7 +256,8 @@
   "email": "smithfield951@priceline.com.au",
   "website": "https://www.priceline.com.au/store-finder/country/AU/0951",
   "source": "https://www.priceline.com.au/store-finder/country/AU/0951",
-  "email_source": "https://www.welcomeheredirectory.org.au/business-directory/wpbdp_category/health-services-gp-counsellor-psychologist-physiotherapist/wpbdm-region/northern-territory/page/4/?wpbdm-region=queensland&wpbdp_sort=field-1"
+  "email_source": "https://www.welcomeheredirectory.org.au/business-directory/wpbdp_category/health-services-gp-counsellor-psychologist-physiotherapist/wpbdm-region/northern-territory/page/4/?wpbdm-region=queensland&wpbdp_sort=field-1",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Warehouse Smithfield",
@@ -249,7 +269,8 @@
   "email": "smithfield@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au/alive-smithfield",
   "source": "https://www.alivepharmacy.com.au/alive-smithfield",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/smithfield-4878-qld/alive-pharmacy-warehouse-smithfield/pharmacy/f56432ee-7e98-fe6d-29a7-bb252d22f49d"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/smithfield-4878-qld/alive-pharmacy-warehouse-smithfield/pharmacy/f56432ee-7e98-fe6d-29a7-bb252d22f49d",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Warehouse Smithfield Doctors",
@@ -261,7 +282,8 @@
   "email": "smithfielddoctors@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au",
   "source": "https://www.alivepharmacy.com.au/pages/contact/",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/2cef15c5-2c52-ec11-8116-005056010762"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/2cef15c5-2c52-ec11-8116-005056010762",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart Marlin Coast Smithfield",
@@ -273,7 +295,8 @@
   "email": "marlincoast@terrywhitechemmart.com.au",
   "website": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-marlin-coast-smithfield",
   "source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-marlin-coast-smithfield",
-  "email_source": "https://pharmacyfinder.com.au/pharmacies/qld/terry-white-chemmart-marlin-coast"
+  "email_source": "https://pharmacyfinder.com.au/pharmacies/qld/terry-white-chemmart-marlin-coast",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Yorkeys Knob Pharmacy",
@@ -285,7 +308,8 @@
   "email": "info@yorkeysknobpharmacy.com.au",
   "website": null,
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/b5ab3ddd-1f7a-eb11-8109-005056010762",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/b5ab3ddd-1f7a-eb11-8109-005056010762"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/b5ab3ddd-1f7a-eb11-8109-005056010762",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Trinity Beach Pharmacy",
@@ -297,7 +321,8 @@
   "email": "trinitybeachpharmacy@gmail.com",
   "website": "https://trinitybeachpharmacy.com.au",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/trinity-beach-4879-qld/trinity-beach-pharmacy/pharmacy/29067989-98a7-468e-f8db-9b4601130f22",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/trinity-beach-4879-qld/trinity-beach-pharmacy/pharmacy/29067989-98a7-468e-f8db-9b4601130f22"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/trinity-beach-4879-qld/trinity-beach-pharmacy/pharmacy/29067989-98a7-468e-f8db-9b4601130f22",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Kewarra Beach Pharmacy",
@@ -309,7 +334,8 @@
   "email": "kewarrabeachpharmacy@live.com.au",
   "website": "https://kewarrabeachpharmacy.com.au/",
   "source": "https://kewarrabeachpharmacy.com.au/",
-  "email_source": "https://kewarrabeachpharmacy.com.au/"
+  "email_source": "https://kewarrabeachpharmacy.com.au/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart Clifton Beach",
@@ -321,7 +347,8 @@
   "email": "cliftonbeach@terrywhitechemmart.com.au",
   "website": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-clifton-beach",
   "source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-clifton-beach",
-  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-clifton-beach"
+  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-clifton-beach",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Botanical Chemist Palm Cove",
@@ -333,7 +360,8 @@
   "email": "palmcove@botanicalchemist.com.au",
   "website": "https://www.botanicalchemist.com.au",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/palm-cove-4879-qld/botanical-chemist-palm-cove/pharmacy/09e7b090-6931-5067-592d-02fe54c2b3cc",
-  "email_source": "https://www.facebook.com/customhealthcare/"
+  "email_source": "https://www.facebook.com/customhealthcare/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Kuranda Pharmacy",
@@ -345,7 +373,8 @@
   "email": "pharmacist@kurandapharmacy.com.au",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/kuranda-4881-qld/kuranda-pharmacy/electronic-prescribing/ac55d41a-d6c5-4188-a6c5-f3f40a0cfa3a",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/kuranda-4881-qld/kuranda-pharmacy/electronic-prescribing/ac55d41a-d6c5-4188-a6c5-f3f40a0cfa3a"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/kuranda-4881-qld/kuranda-pharmacy/electronic-prescribing/ac55d41a-d6c5-4188-a6c5-f3f40a0cfa3a",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Infinity Pharmacy Earlville Upper",
@@ -357,7 +386,8 @@
   "email": "earlvilleupper@theinfinitygroup.net.au",
   "website": "https://infinitypharmacy.com.au",
   "source": "https://infinitypharmacy.com.au/pages/locations",
-  "email_source": "https://infinitypharmacy.com.au/pages/locations"
+  "email_source": "https://infinitypharmacy.com.au/pages/locations",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Infinity Pharmacy Earlville Lower",
@@ -369,7 +399,8 @@
   "email": "earlvillelower@theinfinitygroup.net.au",
   "website": "https://infinitypharmacy.com.au",
   "source": "https://infinitypharmacy.com.au/pages/locations",
-  "email_source": "https://infinitypharmacy.com.au/pages/locations"
+  "email_source": "https://infinitypharmacy.com.au/pages/locations",
+  "kind": "Community pharmacy"
  },
  {
   "name": "WholeLife Pharmacy & Healthfoods Barr St",
@@ -381,7 +412,8 @@
   "email": "barrst@wholelife.com.au",
   "website": "https://wholelife.com.au/locations/barr-st",
   "source": "https://wholelife.com.au/locations/barr-st",
-  "email_source": "https://wholelife.com.au/locations/barr-st"
+  "email_source": "https://wholelife.com.au/locations/barr-st",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart Woree",
@@ -393,7 +425,8 @@
   "email": "woree@terrywhitechemmart.com.au",
   "website": "https://www.terrywhitechemmart.com.au/stores/terrywhite-chemmart-woree",
   "source": "https://www.terrywhitechemmart.com.au/stores/terrywhite-chemmart-woree",
-  "email_source": "https://www.terrywhitechemmart.com.au/stores/terrywhite-chemmart-woree"
+  "email_source": "https://www.terrywhitechemmart.com.au/stores/terrywhite-chemmart-woree",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Warehouse Mt Sheridan",
@@ -405,7 +438,8 @@
   "email": "mtsheridan@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au",
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/7ceb36e8-2e52-ec11-8116-005056010762",
-  "email_source": "https://www.alivepharmacy.com.au/pages/contact/"
+  "email_source": "https://www.alivepharmacy.com.au/pages/contact/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Mount Sheridan Pharmacy",
@@ -417,7 +451,8 @@
   "email": "mtsheridan@mtsheridanpharmacy.com.au",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mount-sheridan-4868-qld/mount-sheridan-pharmacy/pharmacy/b8b2814e-5c19-4564-519b-b2f2cd5c810a",
-  "email_source": "https://www.facebook.com/p/Mt-Sheridan-Pharmacy-61566035091688/"
+  "email_source": "https://www.facebook.com/p/Mt-Sheridan-Pharmacy-61566035091688/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Chemist Warehouse Bentley Village",
@@ -429,7 +464,8 @@
   "email": "bentley@chemistwarehouse.com.au",
   "website": "https://www.chemistwarehouse.com.au",
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/37fe4cc2-48d5-eb11-8114-005056010761",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/37fe4cc2-48d5-eb11-8114-005056010761"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/37fe4cc2-48d5-eb11-8114-005056010761",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart Edmonton",
@@ -441,7 +477,8 @@
   "email": "edmonton@terrywhitechemmart.com.au",
   "website": "https://www.terrywhitechemmart.com.au/stores/terrywhite-chemmart-edmonton",
   "source": "https://www.terrywhitechemmart.com.au/stores/terrywhite-chemmart-edmonton",
-  "email_source": "https://www.facebook.com/p/TerryWhite-Chemmart-Edmonton-100090928153723/"
+  "email_source": "https://www.facebook.com/p/TerryWhite-Chemmart-Edmonton-100090928153723/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Warehouse Edmonton",
@@ -453,7 +490,8 @@
   "email": "edmonton@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au",
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/dec969b7-7637-e611-80d2-00505601056f",
-  "email_source": "https://www.alivepharmacy.com.au/pages/contact/"
+  "email_source": "https://www.alivepharmacy.com.au/pages/contact/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Discount Drug Store Gordonvale",
@@ -465,7 +503,8 @@
   "email": "gordonvale@discountdrugstores.com.au",
   "website": "https://www.discountdrugstores.com.au/store/3586/qld/discount-drug-store-gordonvale/",
   "source": "https://www.discountdrugstores.com.au/store/3586/qld/discount-drug-store-gordonvale/",
-  "email_source": "https://www.discountdrugstores.com.au/store/3586/qld/discount-drug-store-gordonvale/"
+  "email_source": "https://www.discountdrugstores.com.au/store/3586/qld/discount-drug-store-gordonvale/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Gordonvale Community Pharmacy",
@@ -477,7 +516,8 @@
   "email": null,
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/gordonvale-4865-qld/gordonvale-community-pharmacy/pharmacy/a16d9302-36d9-4b80-b7e3-c76512e5636c",
-  "email_source": null
+  "email_source": null,
+  "kind": "Community pharmacy"
  },
  {
   "name": "Babinda Pharmacy",
@@ -489,7 +529,8 @@
   "email": "pharmacy@babindacentre.com.au",
   "website": "http://www.babindacentre.com.au",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/babinda-4861-qld/babinda-pharmacy/pharmacy/50a2f9b3-d295-3861-f81d-f738d49fcf84",
-  "email_source": "https://www.facebook.com/BabindaPharmacy/"
+  "email_source": "https://www.facebook.com/BabindaPharmacy/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Yarrabah Pharmacy",
@@ -501,11 +542,12 @@
   "email": "yarrabahpharmacy@qrxgroup.com.au",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/yarrabah-4871-qld/yarrabah-pharmacy/pharmacy/dc1aefe6-a9af-4b26-906a-0a7b7dd18d0f",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/yarrabah-4871-qld/yarrabah-pharmacy/pharmacy/dc1aefe6-a9af-4b26-906a-0a7b7dd18d0f"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/yarrabah-4871-qld/yarrabah-pharmacy/pharmacy/dc1aefe6-a9af-4b26-906a-0a7b7dd18d0f",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Cairns Hospital Pharmacy",
-  "area": "Hospital pharmacies",
+  "area": "Cairns city and north",
   "street": "Ground Floor, D Block, Cairns Hospital, 165 The Esplanade",
   "suburb": "Cairns",
   "postcode": "4870",
@@ -516,11 +558,12 @@
   "email_source": null,
   "postal": "PO Box 902",
   "postal_suburb": "Cairns",
-  "postal_postcode": "4870"
+  "postal_postcode": "4870",
+  "kind": "Hospital pharmacy"
  },
  {
   "name": "Atherton Hospital Pharmacy",
-  "area": "Hospital pharmacies",
+  "area": "Tablelands and Gulf",
   "street": "Atherton Hospital, corner Louise and Jack Streets",
   "suburb": "Atherton",
   "postcode": "4883",
@@ -531,11 +574,12 @@
   "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/atherton-hospital",
   "postal": "PO Box 183",
   "postal_suburb": "Atherton",
-  "postal_postcode": "4883"
+  "postal_postcode": "4883",
+  "kind": "Hospital pharmacy"
  },
  {
   "name": "Mareeba Hospital Pharmacy",
-  "area": "Hospital pharmacies",
+  "area": "Tablelands and Gulf",
   "street": "Mareeba Hospital, 21 Lloyd Street",
   "suburb": "Mareeba",
   "postcode": "4880",
@@ -546,11 +590,12 @@
   "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mareeba-hospital",
   "postal": "PO Box 145",
   "postal_suburb": "Mareeba",
-  "postal_postcode": "4880"
+  "postal_postcode": "4880",
+  "kind": "Hospital pharmacy"
  },
  {
   "name": "Innisfail Hospital Pharmacy",
-  "area": "Hospital pharmacies",
+  "area": "Cassowary Coast",
   "street": "Ground Floor, Building 2, Innisfail Hospital, 87 Rankin Street",
   "suburb": "Innisfail",
   "postcode": "4860",
@@ -558,11 +603,12 @@
   "email": "innisfailhospitalpharmacy@health.qld.gov.au",
   "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/innisfail-hospital",
   "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/innisfail-hospital",
-  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/innisfail-hospital"
+  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/innisfail-hospital",
+  "kind": "Hospital pharmacy"
  },
  {
   "name": "Mossman Multi-Purpose Health Service Pharmacy",
-  "area": "Hospital pharmacies",
+  "area": "Douglas",
   "street": "Mossman Multi-Purpose Health Service, 9 Hospital Street",
   "suburb": "Mossman",
   "postcode": "4873",
@@ -570,7 +616,8 @@
   "email": "mossman-pharmacy@health.qld.gov.au",
   "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mossman-mphs",
   "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mossman-mphs",
-  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mossman-mphs"
+  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mossman-mphs",
+  "kind": "Hospital pharmacy"
  },
  {
   "name": "Priceline Pharmacy Mareeba",
@@ -582,7 +629,8 @@
   "email": "pricelinemareeba@bigpond.com",
   "website": "https://www.priceline.com.au/store-finder/country/AU/0479",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mareeba-4880-qld/priceline-pharmacy-mareeba/pharmacy/c268e815-ee95-8e97-cda1-6e86cb5a0b9a",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mareeba-4880-qld/priceline-pharmacy-mareeba/pharmacy/c268e815-ee95-8e97-cda1-6e86cb5a0b9a"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mareeba-4880-qld/priceline-pharmacy-mareeba/pharmacy/c268e815-ee95-8e97-cda1-6e86cb5a0b9a",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Mareeba WholeLife Pharmacy & Healthfoods",
@@ -594,7 +642,8 @@
   "email": "mareeba@wholelife.com.au",
   "website": "https://wholelife.com.au/locations/mareeba/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mareeba-4880-qld/mareeba-wholelife-pharmacy-healthfoods/pharmacy/b08fdf01-242d-4116-4a03-001db69404b7",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mareeba-4880-qld/mareeba-wholelife-pharmacy-healthfoods/pharmacy/b08fdf01-242d-4116-4a03-001db69404b7"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mareeba-4880-qld/mareeba-wholelife-pharmacy-healthfoods/pharmacy/b08fdf01-242d-4116-4a03-001db69404b7",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Amaroo Medical Pharmacy",
@@ -606,7 +655,8 @@
   "email": "advice@amaroopharmacy.com.au",
   "website": "https://www.facebook.com/amaroopharmacy/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mareeba-4880-qld/amaroo-medical-pharmacy/pharmacy/a4a3907d-a793-4eb5-bb64-d82c20f9c443",
-  "email_source": "https://www.facebook.com/amaroopharmacy/"
+  "email_source": "https://www.facebook.com/amaroopharmacy/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart Atherton",
@@ -618,7 +668,8 @@
   "email": "atherton@terrywhitechemmart.com.au",
   "website": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-atherton",
   "source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-atherton",
-  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-atherton"
+  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-atherton",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Tablelands Discount Drug Store",
@@ -630,7 +681,8 @@
   "email": "tablelands@discountdrugstores.com.au",
   "website": "https://www.discountdrugstores.com.au/store/5764/qld/tablelands-discount-drug-store/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/atherton-4883-qld/tablelands-discount-drug-store/pharmacy/3ff25421-b19e-05d5-3fc7-8252db6d8661",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/atherton-4883-qld/tablelands-discount-drug-store/pharmacy/3ff25421-b19e-05d5-3fc7-8252db6d8661"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/atherton-4883-qld/tablelands-discount-drug-store/pharmacy/3ff25421-b19e-05d5-3fc7-8252db6d8661",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Atherton WholeLife Pharmacy & Healthfoods",
@@ -642,7 +694,8 @@
   "email": "atherton@wholelife.com.au",
   "website": "https://wholelife.com.au/locations/atherton/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/atherton-4883-qld/atherton-wholelife-pharmacy-healthfoods/pharmacy/34657451-0d74-513b-8915-19d1250503b6",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/atherton-4883-qld/atherton-wholelife-pharmacy-healthfoods/pharmacy/34657451-0d74-513b-8915-19d1250503b6"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/atherton-4883-qld/atherton-wholelife-pharmacy-healthfoods/pharmacy/34657451-0d74-513b-8915-19d1250503b6",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Yungaburra Pharmacy",
@@ -654,7 +707,8 @@
   "email": "yungaburra.pharmacy@nunet.com.au",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/yungaburra-4884-qld/yungaburra-pharmacy/pharmacy/f2d35f3f-203c-03c3-11cb-9c75edfc57ca",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/yungaburra-4884-qld/yungaburra-pharmacy/electronic-prescribing/f2d35f3f-203c-03c3-11cb-9c75edfc57ca"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/yungaburra-4884-qld/yungaburra-pharmacy/electronic-prescribing/f2d35f3f-203c-03c3-11cb-9c75edfc57ca",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Malanda Pharmacy",
@@ -666,7 +720,8 @@
   "email": "dispensary@malandapharmacy.com.au",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/malanda-4885-qld/malanda-pharmacy/pharmacy/00465b39-9201-2099-5c57-eb60b32d1fbe",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/malanda-4885-qld/malanda-pharmacy/pharmacy/00465b39-9201-2099-5c57-eb60b32d1fbe"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/malanda-4885-qld/malanda-pharmacy/pharmacy/00465b39-9201-2099-5c57-eb60b32d1fbe",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Herberton Pharmacy",
@@ -678,7 +733,8 @@
   "email": "herbertonpharmacy@hotmail.com",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/herberton-4887-qld/herberton-pharmacy/pharmacy/b690bd06-81ec-3447-8249-d4fee5edfff7",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/herberton-4887-qld/herberton-pharmacy/pharmacy/b690bd06-81ec-3447-8249-d4fee5edfff7"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/herberton-4887-qld/herberton-pharmacy/pharmacy/b690bd06-81ec-3447-8249-d4fee5edfff7",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Ravenshoe Pharmacy",
@@ -690,7 +746,8 @@
   "email": null,
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/ravenshoe-4888-qld/ravenshoe-pharmacy/pharmacy/0a617c24-3df9-41d9-8dbe-211bfa00903f",
-  "email_source": null
+  "email_source": null,
+  "kind": "Community pharmacy"
  },
  {
   "name": "Dimbulah Chemist",
@@ -702,7 +759,8 @@
   "email": "dimbulahchemist@gmail.com",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/dimbulah-4872-qld/dimbulah-chemist/pharmacy/eb03963b-dfdc-48fb-9aa5-dc9fb579e3ef",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/dimbulah-4872-qld/dimbulah-chemist/pharmacy/eb03963b-dfdc-48fb-9aa5-dc9fb579e3ef"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/dimbulah-4872-qld/dimbulah-chemist/pharmacy/eb03963b-dfdc-48fb-9aa5-dc9fb579e3ef",
+  "kind": "Community pharmacy"
  },
  {
   "name": "LiveLife Pharmacy Port Douglas",
@@ -714,7 +772,8 @@
   "email": "portdouglas@livelifepharmacy.com",
   "website": "https://livelifepharmacy.com/pharmacies/chemcoast-pharmacy-port-douglas/",
   "source": "https://livelifepharmacy.com/pharmacies/chemcoast-pharmacy-port-douglas/",
-  "email_source": "https://douglas.qld.gov.au/phamacy/"
+  "email_source": "https://douglas.qld.gov.au/phamacy/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "LiveLife Pharmacy Macrossan Street",
@@ -726,7 +785,8 @@
   "email": "macrossanst@livelifepharmacy.com",
   "website": "https://livelifepharmacy.com/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/port-douglas-4877-qld/livelife-pharmacy-macrossan-street/pharmacy/85dfae79-218a-944e-4a11-51c87f7c295e",
-  "email_source": "https://douglas.qld.gov.au/phamacy/"
+  "email_source": "https://douglas.qld.gov.au/phamacy/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "LiveLife Pharmacy The Habitat",
@@ -738,7 +798,8 @@
   "email": "habitat@livelifepharmacy.com",
   "website": "https://livelifepharmacy.com/?p=2744",
   "source": "https://livelifepharmacy.com/?p=2744",
-  "email_source": "https://livelifepharmacy.com/?p=2744"
+  "email_source": "https://livelifepharmacy.com/?p=2744",
+  "kind": "Community pharmacy"
  },
  {
   "name": "LiveLife Pharmacy Mossman",
@@ -750,7 +811,8 @@
   "email": "mossman@livelifepharmacy.com",
   "website": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mossman/",
   "source": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mossman/",
-  "email_source": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mossman/"
+  "email_source": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mossman/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "LiveLife Anich's Mossman Pharmacy",
@@ -762,7 +824,8 @@
   "email": "anichsmossman@livelifepharmacy.com",
   "website": "https://livelifepharmacy.com/pharmacies/anichs-mossman-pharmacy/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mossman-4873-qld/livelife-anich-s-mossman-pharmacy/pharmacy/5f92eed2-c235-7435-e652-4b80d2f24652",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/794fc194-fe85-eb11-810e-005056010761"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/794fc194-fe85-eb11-810e-005056010761",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Chemist Warehouse Innisfail",
@@ -774,7 +837,8 @@
   "email": "innisfail@chemistwarehouse.com.au",
   "website": "https://www.chemistwarehouse.com.au/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/innisfail-4860-qld/chemist-warehouse-innisfail/pharmacy/8cf01a8b-41e0-57ff-110d-4bdab766c645",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/innisfail-4860-qld/chemist-warehouse-innisfail/pharmacy/8cf01a8b-41e0-57ff-110d-4bdab766c645"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/innisfail-4860-qld/chemist-warehouse-innisfail/pharmacy/8cf01a8b-41e0-57ff-110d-4bdab766c645",
+  "kind": "Community pharmacy"
  },
  {
   "name": "TerryWhite Chemmart Innisfail",
@@ -786,7 +850,8 @@
   "email": "innisfail@terrywhitechemmart.com.au",
   "website": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-innisfail",
   "source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-innisfail",
-  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-innisfail"
+  "email_source": "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-innisfail",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Rothnies Pharmacy",
@@ -798,7 +863,8 @@
   "email": "rothniesinnisfail@gmail.com",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/20058434/rothnies-pharmacy/services/innisfail-4860-60-edith-street",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/20058434/rothnies-pharmacy/services/innisfail-4860-60-edith-street"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/20058434/rothnies-pharmacy/services/innisfail-4860-60-edith-street",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Innisfail Soul Pattinson Chemist",
@@ -810,7 +876,8 @@
   "email": "innisfailsoulpatts@bigpond.com",
   "website": "https://soulpattinson.com.au/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/innisfail-4860-qld/innisfail-day-and-night-soul-pattinson-chemist/pharmacy/3719ebc2-76da-a87b-6a69-d93e51349293",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/innisfail-4860-qld/innisfail-day-and-night-soul-pattinson-chemist/pharmacy/3719ebc2-76da-a87b-6a69-d93e51349293"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/innisfail-4860-qld/innisfail-day-and-night-soul-pattinson-chemist/pharmacy/3719ebc2-76da-a87b-6a69-d93e51349293",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Torre's Pharmacy",
@@ -822,7 +889,8 @@
   "email": "torres.pharmacy@outlook.com",
   "website": null,
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/east-innisfail-4860-qld/torre-s-pharmacy/pharmacy/2892f3de-fff6-6791-c65f-3100df5c1ba0",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/east-innisfail-4860-qld/torre-s-pharmacy/pharmacy/2892f3de-fff6-6791-c65f-3100df5c1ba0"
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/east-innisfail-4860-qld/torre-s-pharmacy/pharmacy/2892f3de-fff6-6791-c65f-3100df5c1ba0",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Alive Pharmacy Warehouse Innisfail",
@@ -834,7 +902,8 @@
   "email": "innisfail@alivepharmacy.com.au",
   "website": "https://www.alivepharmacy.com.au/",
   "source": "https://www.alivepharmacy.com.au/pages/contact/",
-  "email_source": "https://www.alivepharmacy.com.au/pages/contact/"
+  "email_source": "https://www.alivepharmacy.com.au/pages/contact/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "LiveLife Pharmacy Mission Beach",
@@ -846,7 +915,8 @@
   "email": "missionbeach@livelifepharmacy.com",
   "website": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mission-beach/",
   "source": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mission-beach/",
-  "email_source": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mission-beach/"
+  "email_source": "https://livelifepharmacy.com/pharmacies/livelife-pharmacy-mission-beach/",
+  "kind": "Community pharmacy"
  },
  {
   "name": "LiveLife Pharmacy Tully",
@@ -858,7 +928,8 @@
   "email": "tully@livelifepharmacy.com",
   "website": "https://livelifepharmacy.com/",
   "source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/tully-4854-qld/livelife-pharmacy-tully/pharmacy/f1b7035d-2134-9e83-c6a2-918a2765759c",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/adb496c6-ec85-eb11-810e-005056010761"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/adb496c6-ec85-eb11-810e-005056010761",
+  "kind": "Community pharmacy"
  },
  {
   "name": "Tully Raycare Family Pharmacy",
@@ -870,6 +941,7 @@
   "email": "admin@tullyraycare.com.au",
   "website": "https://www.tullyraycarepharmacy.com.au/",
   "source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/a0533bdb-7637-e611-80d2-00505601056f",
-  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/a0533bdb-7637-e611-80d2-00505601056f"
+  "email_source": "https://qfinder2.health.qld.gov.au/HealthServiceProvider/Index/a0533bdb-7637-e611-80d2-00505601056f",
+  "kind": "Community pharmacy"
  }
 ]

@@ -358,5 +358,85 @@
   "lat": -17.93407,
   "lng": 145.92506,
   "precision": "address"
+ },
+ "Chillagoe Primary Health Centre": {
+  "lat": -17.14984,
+  "lng": 144.52746,
+  "precision": "address"
+ },
+ "Cow Bay Primary Health Centre": {
+  "lat": -16.20284,
+  "lng": 145.40642,
+  "precision": "address"
+ },
+ "Croydon Primary Health Centre": {
+  "lat": -18.20705,
+  "lng": 142.24114,
+  "precision": "address"
+ },
+ "Dimbulah Primary Health Centre": {
+  "lat": -17.14738,
+  "lng": 145.10699,
+  "precision": "address"
+ },
+ "Forsayth Primary Health Centre": {
+  "lat": -18.58639,
+  "lng": 143.60392,
+  "precision": "address"
+ },
+ "Georgetown Primary Health Centre": {
+  "lat": -18.2906,
+  "lng": 143.54934,
+  "precision": "suburb"
+ },
+ "Malanda Primary Health Centre": {
+  "lat": -17.35343,
+  "lng": 145.59363,
+  "precision": "street"
+ },
+ "Millaa Millaa Primary Health Centre": {
+  "lat": -17.51279,
+  "lng": 145.61079,
+  "precision": "address"
+ },
+ "Mount Garnet Primary Health Centre": {
+  "lat": -17.67855,
+  "lng": 145.11359,
+  "precision": "street"
+ },
+ "Ravenshoe Primary Health Centre": {
+  "lat": -17.60736,
+  "lng": 145.48225,
+  "precision": "address"
+ },
+ "Cairns North Community Health": {
+  "lat": -16.90182,
+  "lng": 145.75612,
+  "precision": "address"
+ },
+ "Edmonton Community Health Centre": {
+  "lat": -17.00372,
+  "lng": 145.7337,
+  "precision": "address"
+ },
+ "Smithfield Community Health Centre": {
+  "lat": -16.83839,
+  "lng": 145.69535,
+  "precision": "address"
+ },
+ "Jumbun Community Health Centre": {
+  "lat": -18.12732,
+  "lng": 145.7991,
+  "precision": "address"
+ },
+ "Mission Beach Community Health Centre": {
+  "lat": -17.895,
+  "lng": 146.09456,
+  "precision": "address"
+ },
+ "Cairns South Health Facility": {
+  "lat": -17.01789,
+  "lng": 145.72466,
+  "precision": "address"
  }
 }

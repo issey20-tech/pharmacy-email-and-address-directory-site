@@ -3,6 +3,9 @@ import json, pathlib, re, time, urllib.parse, urllib.request
 
 root = pathlib.Path(__file__).parent
 data = json.loads((root / "data" / "pharmacies.json").read_text())
+centres = root / "data" / "health_centres.json"
+if centres.exists():
+    data += json.loads(centres.read_text())
 out_path = root / "data" / "coords.json"
 coords = json.loads(out_path.read_text()) if out_path.exists() else {}
 

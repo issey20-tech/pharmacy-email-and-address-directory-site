@@ -1,8 +1,8 @@
-# Cairns and Hinterland pharmacy directory
+# Cairns and Hinterland pharmacy and health centre directory
 
 A one-page public directory of pharmacies in the Cairns and Hinterland Hospital and Health Service area (Far North Queensland): email, street address, postal address and phone.
 
-- `data/pharmacies.json` — the records, with the source URL for each listing and email
+- `data/pharmacies.json`, `data/health_centres.json` — the records, with the source URL for each listing and email
 - `template.html` — the page
 - `build.py` — writes `index.html` from the two (`python3 build.py`)
 - `index.html` — the built site (deployed as a static page)

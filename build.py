@@ -5,9 +5,12 @@ import pathlib
 
 root = pathlib.Path(__file__).parent
 data = json.loads((root / "data" / "pharmacies.json").read_text())
-order = ["Cairns city and north", "Cairns south", "Tablelands and Gulf", "Douglas", "Cassowary Coast", "Hospital pharmacies"]
+centres = root / "data" / "health_centres.json"
+if centres.exists():
+    data += json.loads(centres.read_text())
+order = ["Cairns city and north", "Cairns south", "Tablelands and Gulf", "Douglas", "Cassowary Coast"]
 data.sort(key=lambda p: (order.index(p["area"]), p["suburb"], p["name"]))
-keep = ["name", "area", "street", "suburb", "postcode", "postal", "postal_suburb", "postal_postcode", "phone", "email", "website"]
+keep = ["name", "kind", "area", "street", "suburb", "postcode", "postal", "postal_suburb", "postal_postcode", "phone", "email", "hours", "website"]
 coords = json.loads((root / "data" / "coords.json").read_text())
 seen = {}
 rows = []
@@ -22,4 +25,4 @@ html = (root / "template.html").read_text()
 html = html.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False).replace("</", "<\\/"))
 html = html.replace("__DATE__", datetime.date.today().strftime("%B %Y"))
 (root / "index.html").write_text(html)
-print(len(rows), "pharmacies,", sum(1 for r in rows if r.get("email")), "with email")
+print(len(rows), "entries,", sum(1 for r in rows if r.get("email")), "with email")

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cairns and Hinterland pharmacy directory</title>
-<meta name="claude:search" content="A searchable directory of pharmacies in the Cairns and Hinterland region of Far North Queensland, with each pharmacy's email, street address, postal address and phone. A map shows a pin for each pharmacy. Search by name, suburb or postcode, filter by area, and copy an email, a postal address block or the whole list as CSV. A plain contact list, also known as a chemist address book or mailing list.">
+<title>Cairns and Hinterland pharmacy and health centre directory</title>
+<meta name="claude:search" content="A searchable directory of pharmacies and primary health care centres (PHCCs) in the Cairns and Hinterland region of Far North Queensland, with each one's email, street address, postal address and phone. A map shows a pin for each pharmacy. Search by name, suburb or postcode, filter by area, and copy an email, a postal address block or the whole list as CSV. A plain contact list, also known as a chemist address book or mailing list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
@@ -47,6 +47,13 @@ button{font:500 .9rem var(--body);cursor:pointer;border-radius:8px;padding:9px 1
 button.ghost{background:transparent;color:var(--accent);border-color:var(--line);padding:4px 9px;font-size:.8rem}
 button:hover{filter:brightness(1.08)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{background:var(--surface);color:var(--ink);border-color:var(--line);padding:7px 13px}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs button span{opacity:.7;font-variant-numeric:tabular-nums;margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.kind{display:inline-flex;align-items:center;font-size:.76rem;color:var(--muted)}
 .count{font-size:.88rem;color:var(--muted);margin:14px 0 8px;font-variant-numeric:tabular-nums}
 h2{font:700 1.15rem var(--display);margin:26px 0 8px;display:flex;gap:10px;align-items:baseline}
 h2 span{font:400 .85rem var(--body);color:var(--muted)}
@@ -79,32 +86,40 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
 <body>
 <div class="wrap">
 <header>
-  <h1>Cairns and Hinterland pharmacy directory</h1>
-  <p class="lede">Email, street address and postal address for pharmacies across the Cairns and Hinterland Hospital and Health Service area: Cairns, the Tablelands, Douglas, the Cassowary Coast and the Gulf savannah.</p>
+  <h1>Cairns and Hinterland pharmacy and health centre directory</h1>
+  <p class="lede">Email, street address and postal address for pharmacies and primary health care centres (PHCCs) across the Cairns and Hinterland Hospital and Health Service area: Cairns, the Tablelands, Douglas, the Cassowary Coast and the Gulf savannah.</p>
   <div class="stats" id="stats"></div>
 </header>
 </div>
-<div class="bar"><div class="wrap controls">
-  <input type="search" id="q" placeholder="Search name, suburb, postcode or email" aria-label="Search pharmacies">
+<div class="bar"><div class="wrap">
+<div class="tabs" role="group" aria-label="Show" id="tabs"></div>
+<div class="controls">
+  <input type="search" id="q" placeholder="Search name, suburb, postcode or email" aria-label="Search the directory">
   <select id="area" aria-label="Area"></select>
   <label class="chk"><input type="checkbox" id="onlyEmail"> Has email</label>
   <button id="copyEmails" type="button">Copy shown emails</button>
   <button id="copyCsv" type="button">Copy shown as CSV</button>
-</div></div>
+</div></div></div>
 <div class="wrap">
-  <div id="map" role="region" aria-label="Map of pharmacies"></div>
+  <div id="map" role="region" aria-label="Map of pharmacies and health centres"></div>
+  <div class="legend" id="legend"></div>
   <p class="mapnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
   <p class="count" id="count"></p>
   <div id="out"></div>
   <footer>
-    <p>Compiled __DATE__ from each pharmacy's own website, chain store-locator pages and public health directories. Where no email is listed, none was found published. Details change: confirm with the pharmacy before relying on them. Postal address is the PO Box where one is published, otherwise the street address.</p>
+    <p>Compiled __DATE__ from pharmacy websites, chain store-locator pages, Queensland Health pages and public health directories. Where no email is listed, none was found published. Details change: confirm with the pharmacy or health centre before relying on them. Postal address is the PO Box where one is published, otherwise the street address.</p>
   </footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/leaflet.js"></script>
 <script>
 const DATA = /*DATA*/[];
-const AREAS = ["Cairns city and north","Cairns south","Tablelands and Gulf","Douglas","Cassowary Coast","Hospital pharmacies"];
+const AREAS = ["Cairns city and north","Cairns south","Tablelands and Gulf","Douglas","Cassowary Coast"];
+const KINDS = {"Community pharmacy":"#0b6b5d","Hospital pharmacy":"#b4442f","Primary health care centre":"#2457a6","Community health centre":"#8a4fa8"};
+const isPharmacy = p => /pharmacy/i.test(p.kind);
+const TABS = [["all","All",()=>true],["pharmacies","Pharmacies",isPharmacy],["centres","Health centres (PHCC)",p=>!isPharmacy(p)]];
+let tab = "all";
+const dot = k => `<span class="dot" style="background:${KINDS[k]}"></span>`;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const postalBlock = p => [p.name, p.postal || p.street, `${(p.postal_suburb||p.suburb).toUpperCase()} QLD ${p.postal_postcode||p.postcode}`].join("\n");
@@ -112,7 +127,9 @@ const mapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeU
 const streetLine = p => `${p.street}, ${p.suburb} QLD ${p.postcode}`;
 
 $("area").innerHTML = '<option value="">All areas</option>' + AREAS.filter(a => DATA.some(p => p.area === a)).map(a => `<option>${a}</option>`).join("");
-$("stats").innerHTML = `<span><b>${DATA.length}</b> pharmacies</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
+$("tabs").innerHTML = TABS.map(([id,label,f]) => `<button type="button" data-tab="${id}" aria-pressed="${id===tab}">${label}<span>${DATA.filter(f).length}</span></button>`).join("");
+$("legend").innerHTML = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k)).map(k => `<span>${dot(k)}${k}</span>`).join("");
+$("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> pharmacies</span><span><b>${DATA.filter(p=>!isPharmacy(p)).length}</b> health centres</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
 
 let shown = [], map = null; const pins = new Map();
 function initMap(){
@@ -120,8 +137,8 @@ function initMap(){
   map = L.map("map", {scrollWheelZoom:false});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
   DATA.forEach((p,i) => { if(!p.lat) return;
-    const m = L.circleMarker([p.lat,p.lng], {radius:7, color:"#fff", weight:2, fillColor: p.area==="Hospital pharmacies" ? "#b4442f" : "#0b6b5d", fillOpacity:1});
-    m.bindPopup(`<b>${esc(p.name)}</b><br>${esc(streetLine(p))}${p.phone?`<br>${esc(p.phone)}`:""}${p.email?`<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}<br><a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a>`);
+    const m = L.circleMarker([p.lat,p.lng], {radius:7, color:"#fff", weight:2, fillColor: KINDS[p.kind] || "#0b6b5d", fillOpacity:1});
+    m.bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.kind)}<br>${esc(streetLine(p))}${p.phone?`<br>${esc(p.phone)}`:""}${p.email?`<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}<br><a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a>`);
     m.bindTooltip(p.name); pins.set(i,m); });
 }
 function syncMap(){ if(!map) return; const pts=[];
@@ -129,18 +146,21 @@ function syncMap(){ if(!map) return; const pts=[];
   if(pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.08), {maxZoom:15}); }
 function render(){
   const q = $("q").value.trim().toLowerCase(), area = $("area").value, oe = $("onlyEmail").checked;
-  shown = DATA.filter(p => (!area || p.area === area) && (!oe || p.email) &&
-    (!q || [p.name,p.street,p.suburb,p.postcode,p.email,p.postal,p.phone].join(" ").toLowerCase().includes(q)));
+  const inTab = TABS.find(t => t[0]===tab)[2];
+  shown = DATA.filter(p => inTab(p) && (!area || p.area === area) && (!oe || p.email) &&
+    (!q || [p.name,p.kind,p.street,p.suburb,p.postcode,p.email,p.postal,p.phone].join(" ").toLowerCase().includes(q)));
   $("count").textContent = `Showing ${shown.length} of ${DATA.length}`;
   syncMap();
-  if(!shown.length){ $("out").innerHTML = '<ul class="list"><li class="empty">No pharmacy matches. Clear the search or pick All areas.</li></ul>'; return; }
+  if(!shown.length){ $("out").innerHTML = '<ul class="list"><li class="empty">Nothing matches. Clear the search, pick All areas or switch to the All tab.</li></ul>'; return; }
   let html = "";
   for(const a of AREAS){
     const rows = shown.filter(p => p.area === a); if(!rows.length) continue;
     html += `<h2>${a} <span>${rows.length}</span></h2><ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
       <li class="row">
         <div class="cell"><div><span class="name">${esc(p.name)}</span></div>
+          <div class="kind">${dot(p.kind)}${esc(p.kind)}</div>
           <div class="sub">${esc(p.suburb)} ${esc(p.postcode)}${p.phone?` · ${esc(p.phone)}`:""}</div>
+          ${p.hours?`<div class="sub">${esc(p.hours)}</div>`:""}
           ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}</div>
         <div class="cell"><div><span class="k">Email</span>${p.email
           ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${esc(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>`
@@ -166,10 +186,12 @@ $("out").addEventListener("click", e => { const pb = e.target.closest("[data-pin
   const p = DATA[+b.dataset.copy.slice(1)];
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
 $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
-$("copyCsv").addEventListener("click", () => { const rows=[["Name","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website"]]
-  .concat(shown.map(p=>[p.name,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website]));
+$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website"]]
+  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","onlyEmail"]) $(id).addEventListener("input", render);
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(!b) return; tab = b.dataset.tab;
+  $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 initMap();
 render();
 </script>
