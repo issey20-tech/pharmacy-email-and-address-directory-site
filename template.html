@@ -236,7 +236,8 @@ $("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> Pharmacie
 let ticks = {}, ticksReady = false, editing = null;
 function applyState(j){ renderLog(j.log || []); ticks = j.ticks || {}; const ex = j.emails || {}; DATA.forEach(p => { p.extra = ex[p.id] || []; }); search = makeSearch(DATA); }
 const nameOf = id => (DATA.find(p => p.id === id) || {}).name || id;
-function renderLog(log){ $("logCount").textContent = log.length ? ` (${log.length}${log.length >= 150 ? "+" : ""})` : "";
+function renderLog(log){ log = log.filter(l => DATA.some(p => p.id === l.id));   // ignore entries that are no longer in the directory
+  $("logCount").textContent = log.length ? ` (${log.length}${log.length >= 150 ? "+" : ""})` : "";
   $("logList").innerHTML = log.length ? log.map(l => `<li><b>${esc(l.by)}</b> · ${esc(new Date(l.at).toLocaleString("en-AU", {day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit"}))} · ${esc(l.action)}${l.detail ? ` (${esc(l.detail)})` : ""} · ${esc(nameOf(l.id))}</li>`).join("") : "<li>No changes recorded yet.</li>"; }
 const LABELS = ["Webster pack","Dispensary","Aged care","Scripts","Orders","Accounts","Manager","Pharmacist","General enquiries"];
 const tag = s => `<span class="tag">${esc(s)}</span>`;
