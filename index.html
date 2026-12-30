@@ -29,9 +29,6 @@
   --accent:#8fb4e8; --accent-ink:#0b1a2b; --tint:#1d2a3d; --ok:#5fd0bb; --sep:10px solid var(--bg); --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14273c; --mail-edge:#5b9ee0; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
   color-scheme:dark;
 }
-/* Previous palette, kept so the two can be compared with the switch on the page */
-:root.oldpal{ --accent:#0b6b5d; --accent-ink:#ffffff; --tint:#e2efeb; --ok:#0b6b5d; --sep:3px solid var(--line); --addr-bg:#fbf1dc; --addr-edge:#b47a1c; --alt:#e7efec; }
-@media (prefers-color-scheme: dark) and (min-width:761px){ :root.oldpal:not([data-theme="light"]){ --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --ok:#5fd0bb; --addr-bg:#33290f; --addr-edge:#d9a441; --alt:#1d2b27; } }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
@@ -90,8 +87,6 @@ details.help{margin-top:8px}
 details.help summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--accent);padding:6px 0}
 #mapToggle{display:none}
 @media (max-width:760px){ #mapToggle{display:block;width:100%;margin-top:12px;padding:11px;font-size:.95rem;background:var(--surface)} #mapwrap.closed > :is(#map,.legend,#pinnote){display:none} }
-.palpick{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:.86rem;color:var(--muted)}
-.palpick button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .towns{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .towns button{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:6px 11px;font-size:.86rem;font-weight:500;white-space:nowrap;flex:none}
 .towns button span{margin-left:6px;color:var(--muted);font-weight:400}
@@ -246,7 +241,6 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, press the up or down arrow next to an email, or drag its dotted handle. Whichever email is on top is the Primary one: it is the one used by "Copy shown emails" and the Email column of the CSV.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. Every change is listed under Recent changes at the bottom.</p>
   </details>
-  <p class="palpick" id="palpick">Comparing colours: <button type="button" class="ghost" data-pal="">New</button><button type="button" class="ghost" data-pal="oldpal">Previous</button></p>
  </div>
  <div id="results">
   <p class="count" id="count" role="status" aria-live="polite"></p>
@@ -494,10 +488,6 @@ function setMap(open){ const w = $("mapwrap"); if(w.classList.contains("closed")
 $("mapToggle").addEventListener("click", () => setMap($("mapwrap").classList.contains("closed")));
 $("about").open = !narrow.matches;   // collapsed on phones, always open on larger screens
 narrow.addEventListener("change", () => { $("about").open = !narrow.matches; });
-function setPal(v){ document.documentElement.classList.toggle("oldpal", v === "oldpal"); try{ localStorage.setItem("pal", v); }catch(e){}
-  $("palpick").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pal === v)); }
-$("palpick").addEventListener("click", e => { const b = e.target.closest("[data-pal]"); if(b) setPal(b.dataset.pal); });
-let pal0 = ""; try{ pal0 = localStorage.getItem("pal") || ""; }catch(e){} setPal(pal0);
 showWho();
 $("whoBtn").addEventListener("click", askWho);
 if(!who) askWho();
