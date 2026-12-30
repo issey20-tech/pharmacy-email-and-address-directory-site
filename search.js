@@ -30,10 +30,10 @@
   function makeSearch(data) {
     const index = data.map(p => {
       const f = { name: p.name, town: [p.suburb, p.locality, p.postal_suburb, p.area].join(" "), kind: p.kind,
-        address: [p.street, p.postcode, p.postal, p.postal_postcode, p.addr].join(" "), email: p.email,
+        address: [p.street, p.postcode, p.postal, p.postal_postcode, p.addr].join(" "), email: [p.email].concat((p.extra || []).map(e => e.email + " " + e.label)).join(" "),
         phone: p.phone, other: [p.hours].concat((p.details || []).map(d => d[1])).join(" ") };
       const fields = WEIGHTS.map(([k, w]) => ({ w, words: words(f[k]), joined: words(f[k]).join("") }));
-      return { fields, digits: String(p.phone || "").replace(/\D/g, ""), email: String(p.email || "").toLowerCase() };
+      return { fields, digits: String(p.phone || "").replace(/\D/g, ""), email: [p.email].concat((p.extra || []).map(e => e.email)).join(" ").toLowerCase() };
     });
     const vocab = new Set(); index.forEach(e => e.fields.forEach(f => f.words.forEach(w => vocab.add(w))));
 
