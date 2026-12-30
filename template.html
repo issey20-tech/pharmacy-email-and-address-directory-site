@@ -54,6 +54,10 @@ button:hover{filter:brightness(1.08)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted);margin-top:8px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .kind{display:inline-flex;align-items:center;font-size:.76rem;color:var(--muted)}
+label.conf{display:inline-flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);cursor:pointer}
+label.conf.on{color:var(--accent);font-weight:500}
+label.conf input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+label.conf input:disabled{cursor:not-allowed}
 .count{font-size:.88rem;color:var(--muted);margin:14px 0 8px;font-variant-numeric:tabular-nums}
 h2{font:700 1.15rem var(--display);margin:26px 0 8px;display:flex;gap:10px;align-items:baseline}
 h2 span{font:400 .85rem var(--body);color:var(--muted)}
@@ -104,6 +108,7 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
   <div id="map" role="region" aria-label="Map of pharmacies and health centres"></div>
   <div class="legend" id="legend"></div>
   <p class="mapnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
+  <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them.</p>
   <p class="count" id="count"></p>
   <div id="out"></div>
   <footer>
@@ -131,6 +136,21 @@ $("tabs").innerHTML = TABS.map(([id,label,f]) => `<button type="button" data-tab
 $("legend").innerHTML = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k)).map(k => `<span>${dot(k)}${k}</span>`).join("");
 $("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> pharmacies</span><span><b>${DATA.filter(p=>!isPharmacy(p)).length}</b> health centres</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
 
+let ticks = {}, ticksReady = false;
+const fmtDate = iso => new Date(iso).toLocaleDateString("en-AU", {day:"numeric", month:"short", year:"numeric"});
+const confBox = (p, field) => { const at = ticks[`${p.id}.${field}`];
+  return `<label class="conf${at?" on":""}"><input type="checkbox" data-conf="${p.id}.${field}"${at?" checked":""}${ticksReady?"":" disabled"}>${at?`Confirmed by phone ${esc(fmtDate(at))}`:"Confirmed by phone"}</label>`; };
+async function loadTicks(){
+  try{ const r = await fetch("/api/confirmations"); if(!r.ok) throw 0; ticks = await r.json(); ticksReady = true; render(); }
+  catch(e){ $("confnote").textContent = "Confirmation ticks could not load, so they are switched off for now. Reload to try again."; }
+}
+async function setTick(box){
+  const [id, field] = box.dataset.conf.split("."), confirmed = box.checked; box.disabled = true;
+  try{ const r = await fetch("/api/confirmations", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({id, field, confirmed})});
+    if(!r.ok) throw 0; ticks = await r.json(); toast(confirmed ? "Marked as confirmed by phone" : "Confirmation removed"); }
+  catch(e){ toast("Could not save. Check your connection and try again."); }
+  render();
+}
 let shown = [], map = null; const pins = new Map();
 function initMap(){
   if(!window.L){ $("map").innerHTML = '<p class="empty">The map could not load. The list below still works.</p>'; return; }
@@ -163,12 +183,12 @@ function render(){
           ${p.hours?`<div class="sub">${esc(p.hours)}</div>`:""}
           ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}</div>
         <div class="cell"><div><span class="k">Email</span>${p.email
-          ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${esc(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>`
+          ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${esc(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>${confBox(p,"email")}`
           : `<span class="none">No email published</span>`}</div>
           <div><span class="k">Street address</span><address>${esc(streetLine(p))}</address>
             <div class="line">${p.lat?`<button class="ghost" data-pin="${i}" type="button">Show on map</button>`:""}<a class="sub" href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a></div></div></div>
         <div class="cell"><div><span class="k">Postal address${p.postal?"":" (same as street)"}</span><address>${esc(postalBlock(p))}</address></div>
-          <div><button class="ghost" data-copy="p${i}" type="button">Copy postal address</button></div></div>
+          <div class="line"><button class="ghost" data-copy="p${i}" type="button">Copy postal address</button></div>${confBox(p,"postal")}</div>
       </li>`; }).join("") + "</ul>";
   }
   $("out").innerHTML = html;
@@ -180,20 +200,22 @@ async function copy(text, msg){
     try{ document.execCommand("copy"); toast(msg); }catch(_){ toast("Copy was blocked. Select the text and copy it by hand."); } ta.remove(); }
 }
 const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+$("out").addEventListener("change", e => { if(e.target.matches("[data-conf]")) setTick(e.target); });
 $("out").addEventListener("click", e => { const pb = e.target.closest("[data-pin]");
   if(pb && map){ const m = pins.get(+pb.dataset.pin); $("map").scrollIntoView({behavior:"smooth",block:"center"}); map.setView(m.getLatLng(),16); m.openPopup(); return; }
   const b = e.target.closest("[data-copy]"); if(!b) return;
   const p = DATA[+b.dataset.copy.slice(1)];
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
 $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
-$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website"]]
-  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website]));
+$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Email confirmed by phone","Postal address confirmed by phone"]]
+  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,ticks[p.id+".email"]?fmtDate(ticks[p.id+".email"]):"",ticks[p.id+".postal"]?fmtDate(ticks[p.id+".postal"]):""]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","onlyEmail"]) $(id).addEventListener("input", render);
 $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(!b) return; tab = b.dataset.tab;
   $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 initMap();
 render();
+loadTicks();
 </script>
 </body>
 </html>

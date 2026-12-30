@@ -2,6 +2,7 @@
 import datetime
 import json
 import pathlib
+import re
 
 root = pathlib.Path(__file__).parent
 data = json.loads((root / "data" / "pharmacies.json").read_text())
@@ -16,6 +17,7 @@ seen = {}
 rows = []
 for p in data:
     r = {k: p.get(k) for k in keep if p.get(k)}
+    r["id"] = re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-")
     c = coords.get(p["name"])
     if c:
         n = seen[(c["lat"], c["lng"])] = seen.get((c["lat"], c["lng"]), -1) + 1
