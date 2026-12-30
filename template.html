@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cairns and Hinterland Pharmacy and Health Centre Directory</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FNQ Pharmacy">
 <meta name="claude:search" content="A searchable directory of pharmacies, primary health care centres (PHCCs) and other health facilities across Far North Queensland, from Cairns and the Hinterland to Cape York and the Torres Strait, with each one's email, street address, postal address and phone. A map shows a pin for each pharmacy. Search by name, suburb or postcode, filter by area, and copy an email, a postal address block or the whole list as CSV. A plain contact list, also known as a chemist address book or mailing list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -37,6 +44,9 @@ header{padding:36px 0 20px}
 h1{font:700 clamp(1.7rem,4vw,2.5rem)/1.1 var(--display);margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
 .lede{max-width:65ch;color:var(--muted);margin:0}
 details.about summary{display:none}
+.h1row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#installBtn{flex:none;white-space:nowrap;font-size:.86rem;padding:8px 12px}
+#installHelp ol{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
 details.about[open] summary{display:none}
 html{-webkit-text-size-adjust:100%}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:.92rem;color:var(--muted)}
@@ -241,7 +251,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 <body>
 <div class="wrap">
 <header>
-  <h1>Cairns and Hinterland Pharmacy and Health Centre Directory</h1>
+  <div class="h1row"><h1>Cairns and Hinterland Pharmacy and Health Centre Directory</h1><button type="button" id="installBtn" hidden>⬇ Install app</button></div>
   <details class="about" id="about"><summary>About this directory</summary>
   <p class="lede">Email, street address and postal address for Pharmacies, Primary Health Care Centres (PHCCs) and other health facilities across Far North Queensland: Cairns, the Tablelands, Douglas, the Cassowary Coast, the Gulf Savannah, Cape York and the Torres Strait.</p>
   <div class="stats" id="stats"></div>
@@ -286,6 +296,8 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   </footer>
 </div>
 <datalist id="labels"></datalist>
+<dialog id="installHelp"><h2>Add to your home screen</h2><ol id="installSteps"></ol>
+  <div class="line"><button type="button" id="installClose">Got it</button></div></dialog>
 <dialog id="who"><form id="whoForm" method="dialog">
   <h2>Your initials</h2>
   <p>Type your initials so the team can see who made each change. They are remembered for 10 minutes, then asked for again.</p>
@@ -553,6 +565,19 @@ function setMap(open){ const w = $("mapwrap"); if(w.classList.contains("closed")
 $("mapToggle").addEventListener("click", () => setMap($("mapwrap").classList.contains("closed")));
 $("about").open = !narrow.matches;   // collapsed on phones, always open on larger screens
 narrow.addEventListener("change", () => { $("about").open = !narrow.matches; });
+// Install as an app: Android and desktop Chrome/Edge offer a prompt; iPhones need the Share menu, so we show the steps instead.
+let installEvt = null; const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("installBtn").hidden = false; });
+window.addEventListener("appinstalled", () => { installEvt = null; $("installBtn").hidden = true; toast("Installed. Look for FNQ Pharmacy on your home screen."); });
+if(!standalone && (isIOS || narrow.matches)) $("installBtn").hidden = false;
+$("installBtn").addEventListener("click", async () => {
+  if(installEvt){ installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; return; }
+  $("installSteps").innerHTML = (isIOS
+    ? ["Open this page in <b>Safari</b> (it does not work from inside another app).", "Tap the <b>Share</b> button (the square with an arrow pointing up).", "Scroll down and tap <b>Add to Home Screen</b>.", "Tap <b>Add</b>. The FNQ Pharmacy icon appears on your home screen."]
+    : ["Open your browser's menu (the three dots).", "Tap <b>Install app</b> or <b>Add to Home screen</b>.", "Confirm. The FNQ Pharmacy icon appears on your home screen."]).map(s => `<li>${s}</li>`).join("");
+  $("installHelp").showModal(); });
+$("installClose").addEventListener("click", () => $("installHelp").close());
 showWho();
 $("whoBtn").addEventListener("click", askWho);   // lets the next person on a shared device switch to their own initials
 loadTicks();
