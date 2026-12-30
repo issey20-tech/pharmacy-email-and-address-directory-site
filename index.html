@@ -113,6 +113,7 @@ details.log b{color:var(--ink)}
 .mailitem.dragging{opacity:.45}
 .mailitem a.email{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mailrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.mailrow .tag + .tag{background:transparent;border:1px solid var(--line)}
 .mailrow .tag{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mailrow .sub{white-space:nowrap}
 .mailrow .gap{flex:1 1 0}
@@ -206,7 +207,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
-  <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, press the up or down arrow next to an email, or drag its dotted handle.</p>
+  <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, press the up or down arrow next to an email, or drag its dotted handle. Whichever email is on top is the Primary one: it is the one used by "Copy shown emails" and the Email column of the CSV.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. Every change is listed under Recent changes at the bottom.</p>
  </div>
  <div id="results">
@@ -258,16 +259,18 @@ const LABELS = ["Webster pack","Dispensary","Aged care","Scripts","Orders","Acco
 const tag = s => `<span class="tag">${esc(s)}</span>`;
 let orders = {};
 function mailItems(p){ // primary ("p") plus added emails, in the shared saved order
-  const items = (p.email ? [{t:"p", email:p.email, label:"Primary"}] : []).concat((p.extra || []).map(e => ({t:e.h, email:e.email, label:e.label, by:e.by, key:e.key})));
+  const items = (p.email ? [{t:"p", email:p.email, label:"General"}] : []).concat((p.extra || []).map(e => ({t:e.h, email:e.email, label:e.label, by:e.by, key:e.key})));
   const o = orders[p.id] || [], pos = x => { const k = o.indexOf(x.t); return k < 0 ? 99 : k; };
   return items.map((x, k) => [x, k]).sort((a, b) => pos(a[0]) - pos(b[0]) || a[1] - b[1]).map(a => a[0]);
 }
+const topEmail = p => (mailItems(p)[0] || {}).email || "";
+const confOf = (p, x) => x.t === "p" ? (ymOn(p,"email") ? "Yes" : tickText(ticks[p.id+".email"])) : tickText(ticks[p.id+".x"+x.t]);
 function emailCell(p, i){
   const ed = editing === p.id, items = mailItems(p), many = items.length > 1;
   let h = items.length ? "" : `<span class="none">No email published</span>`;
   h += items.map((x, k) => `<div class="mailitem" data-id="${p.id}" data-t="${x.t}">
       <a class="email" href="mailto:${esc(x.email)}" title="${esc(x.email)}">${hl(x.email)}</a>
-      <div class="mailrow">${x.t !== "p" || many || ed ? tag(x.label) : ""}${x.by ? `<span class="sub">by ${esc(x.by)}</span>` : ""}<span class="gap"></span><button class="ghost" data-copytext="${esc(x.email)}" type="button">Copy</button>${many ? `<button class="ghost sq" data-move="-1" type="button"${k && ticksReady ? "" : " disabled"} aria-label="Move up" title="Move up">↑</button><button class="ghost sq" data-move="1" type="button"${k < items.length - 1 && ticksReady ? "" : " disabled"} aria-label="Move down" title="Move down">↓</button><span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>` : ""}${ed && x.key ? `<button class="ghost danger" data-rmemail="${esc(x.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>
+      <div class="mailrow">${k === 0 && (many || ed) ? tag("Primary") : ""}${x.t !== "p" || k > 0 ? tag(x.label) : ""}${x.by ? `<span class="sub">by ${esc(x.by)}</span>` : ""}<span class="gap"></span><button class="ghost" data-copytext="${esc(x.email)}" type="button">Copy</button>${many ? `<button class="ghost sq" data-move="-1" type="button"${k && ticksReady ? "" : " disabled"} aria-label="Move up" title="Move up">↑</button><button class="ghost sq" data-move="1" type="button"${k < items.length - 1 && ticksReady ? "" : " disabled"} aria-label="Move down" title="Move down">↓</button><span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>` : ""}${ed && x.key ? `<button class="ghost danger" data-rmemail="${esc(x.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>
       ${confBox(p, x.t === "p" ? "email" : "x" + x.t)}</div>`).join("");
   h += ed ? `<form class="addmail" data-id="${p.id}"><input type="email" name="email" placeholder="Email address" aria-label="Email address to add" required autocomplete="off">
       <input type="text" name="label" list="labels" placeholder="What it is for, e.g. Webster pack" aria-label="What this email is for" maxlength="40" required autocomplete="off">
@@ -419,9 +422,9 @@ $("out").addEventListener("click", async e => { const gb = e.target.closest("[da
   const b = e.target.closest("[data-copy]"); if(!b) return;
   const p = DATA[+b.dataset.copy.slice(1)];
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
-$("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
-$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Confirmed","Email confirmed by phone","Postal address confirmed by phone","Reported as not existing","Other emails"]]
-  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",tickText(ticks[p.id+".email"]),tickText(ticks[p.id+".postal"]),canReportGone(p)?tickText(ticks[p.id+".gone"]):"",(p.extra||[]).map(e=>`${e.label}: ${e.email}${ticks[p.id+".x"+e.h]?` (confirmed ${tickText(ticks[p.id+".x"+e.h])})`:""}`).join("; ")]));
+$("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.map(topEmail).filter(Boolean))]; copy(l.join("; "), `${l.length} emails copied`); });
+$("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Email confirmed","Postal address confirmed","Reported as not existing","Other emails"]]
+  .concat(shown.map(p=>[p.name,p.kind,p.area,topEmail(p),p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,mailItems(p)[0]?confOf(p,mailItems(p)[0]):"",ymOn(p,"postal")?"Yes":tickText(ticks[p.id+".postal"]),canReportGone(p)?tickText(ticks[p.id+".gone"]):"",mailItems(p).slice(1).map(x=>`${x.label}: ${x.email}${confOf(p,x)?` (confirmed ${confOf(p,x)})`:""}`).join("; ")]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","kind","onlyEmail"]) $(id).addEventListener("input", render);
 document.addEventListener("keydown", e => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
