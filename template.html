@@ -288,6 +288,14 @@ li.row.open > .cell{gap:10px}
 li.row.gone .sec{border-top-color:var(--gone-line)}
 li.row.gone .mailitem + .mailitem{border-top-color:var(--gone-line)}
 @media (min-width:761px){ li.row.open > .cell + .cell > .sec:first-child{border-top:0;padding-top:0} }
+/* a round icon beside each section */
+.sec,.sec-mail,.sec-addr{position:relative;padding-left:48px;padding-top:14px;padding-bottom:4px}
+.sec::before{position:absolute;left:0;top:14px;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--accent);font-weight:700;font-size:1rem;line-height:36px;text-align:center}
+.sec-mail::before{content:"✉"}
+.sec-addr::before{content:"⌂"}
+li.row > .cell:last-child .sec-addr::before{content:"✎"}
+li.row.gone .sec::before{background:transparent;color:var(--gone-ink);border:1px solid var(--gone-line)}
+@media (min-width:761px){ li.row.open > .cell + .cell > .sec:first-child{padding-top:0} li.row.open > .cell + .cell > .sec:first-child::before{top:0} }
 </style>
 </head>
 <body>
