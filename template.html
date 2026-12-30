@@ -36,6 +36,8 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
 header{padding:36px 0 20px}
 h1{font:700 clamp(1.7rem,4vw,2.5rem)/1.1 var(--display);margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
 .lede{max-width:65ch;color:var(--muted);margin:0}
+details.about summary{display:none}
+details.about[open] summary{display:none}
 html{-webkit-text-size-adjust:100%}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:.92rem;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
@@ -169,8 +171,10 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 @media (min-width:761px){details.more summary{display:none}}
 @media (max-width:760px){
   .wrap{padding:0 14px}
-  header{padding:20px 0 12px}
-  h1{font-size:1.55rem}
+  header{padding:14px 0 8px}
+  h1{font-size:1.3rem;margin-bottom:4px}
+  details.about summary,details.about[open] summary{display:block;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--accent);padding:4px 0}
+  details.about[open] summary{margin-bottom:6px}
   .lede{font-size:.95rem}
   .stats{gap:4px 16px;font-size:.86rem;margin-top:12px}
   .bar{padding:8px 0}
@@ -204,8 +208,10 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 <div class="wrap">
 <header>
   <h1>Cairns and Hinterland Pharmacy and Health Centre Directory</h1>
+  <details class="about" id="about"><summary>About this directory</summary>
   <p class="lede">Email, street address and postal address for Pharmacies, Primary Health Care Centres (PHCCs) and other health facilities across Far North Queensland: Cairns, the Tablelands, Douglas, the Cassowary Coast, the Gulf Savannah, Cape York and the Torres Strait.</p>
   <div class="stats" id="stats"></div>
+  </details>
 </header>
 </div>
 <div class="bar"><div class="wrap">
@@ -480,6 +486,8 @@ render();
 function setMap(open){ const w = $("mapwrap"); if(w.classList.contains("closed") !== open) return; w.classList.toggle("closed", !open);
   $("mapToggle").textContent = open ? "Hide map" : "Show map"; $("mapToggle").setAttribute("aria-expanded", open); if(open && map) map.invalidateSize(); }
 $("mapToggle").addEventListener("click", () => setMap($("mapwrap").classList.contains("closed")));
+$("about").open = !narrow.matches;   // collapsed on phones, always open on larger screens
+narrow.addEventListener("change", () => { $("about").open = !narrow.matches; });
 showWho();
 $("whoBtn").addEventListener("click", askWho);
 if(!who) askWho();
