@@ -81,8 +81,14 @@ kbd{font:400 .78rem var(--mono);border:1px solid var(--line);border-radius:4px;p
 .count{font-size:.88rem;color:var(--muted);margin:14px 0 8px;font-variant-numeric:tabular-nums}
 h2{font:700 1.15rem var(--display);margin:26px 0 8px;display:flex;gap:10px;align-items:baseline}
 h2{scroll-margin-top:150px}
-.jump{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-weight:600;font-size:.92rem}
-.jump select{flex:1 1 auto;max-width:320px;font-size:16px}
+details.help{margin-top:8px}
+details.help summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--accent);padding:6px 0}
+.towns{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.towns button{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:6px 11px;font-size:.86rem;font-weight:500;white-space:nowrap;flex:none}
+.towns button span{margin-left:6px;color:var(--muted);font-weight:400}
+.towns button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.towns button[aria-pressed=true] span{color:var(--accent-ink);opacity:.8}
+@media (max-width:760px){ .towns{flex-wrap:nowrap;overflow-x:auto;margin:12px -14px 0;padding:2px 14px 8px;scrollbar-width:thin} .towns button{padding:9px 13px;font-size:.9rem} }
 h2 span{font:400 .85rem var(--body);color:var(--muted)}
 ul.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 li.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:8px 24px;padding:14px 18px;border-top:1px solid var(--line)}
@@ -222,11 +228,13 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <div id="map" role="region" aria-label="Map of pharmacies and health centres"></div>
   <div class="legend" id="legend"></div>
   <p class="mapnote" id="pinnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
+  <details class="help"><summary>How to use this page</summary>
   <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
   <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. Each email has its own "Confirmed by phone" tick. To change their order, press the up or down arrow next to an email, or drag its dotted handle. Whichever email is on top is the Primary one: it is the one used by "Copy shown emails" and the Email column of the CSV.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. Every change is listed under Recent changes at the bottom.</p>
+  </details>
  </div>
  <div id="results">
   <p class="count" id="count" role="status" aria-live="polite"></p>
@@ -256,7 +264,7 @@ const isPharmacy = p => /pharmacy/i.test(p.kind);
 let favs = new Set(); try{ favs = new Set(JSON.parse(localStorage.getItem("favs") || "[]")); }catch(e){}
 const isFav = p => favs.has(p.id);
 const TABS = [["all","All",()=>true],["favs","★ Favourites",isFav],["pharmacies","Pharmacies",isPharmacy],["centres","PHCC and Health Facilities",p=>!isPharmacy(p)]];
-let tab = "all";
+let tab = "all", townSel = "";
 const dot = k => `<span class="dot" style="background:${KINDS[k]}"></span>`;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -331,7 +339,7 @@ const confBox = (p, field) => { if(ymOn(p, field)) return `<label class="conf on
   return `<label class="conf${tk?" on":""}"><input type="checkbox" data-conf="${p.id}.${field}"${tk?" checked":""}${ticksReady?"":" disabled"}>${tk?`Confirmed by phone ${esc(tickText(tk))}`:"Confirmed by phone"}</label>`; };
 async function loadTicks(){
   try{ const r = await fetch("/api/confirmations"); if(!r.ok) throw 0; applyState(await r.json()); ticksReady = true; render(); }
-  catch(e){ $("confnote").textContent = "Confirmation ticks could not load, so they are switched off for now. Reload to try again."; }
+  catch(e){ $("confnote").textContent = "Confirmation ticks could not load, so they are switched off for now. Reload to try again."; toast("Saved ticks and emails could not load. Reload to try again."); }
 }
 const canReportGone = p => isPharmacy(p) && !p.ym;   // only pharmacies that are not already confirmed
 const goneBox = p => { if(!canReportGone(p)) return ""; const at = ticks[`${p.id}.gone`];
@@ -383,6 +391,9 @@ function render(){
   const found = search(q);
   hlRe = found && found.tokens.length ? new RegExp("(" + found.tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a,b) => b.length-a.length).join("|") + ")", "ig") : null;
   shown = DATA.filter((p,i) => inTab(p) && (!area || p.area === area) && (!kind || p.kind === kind) && (!oe || p.email) && (!found || found.hits.has(i)));
+  const pool = shown, poolTowns = [...new Set(pool.map(p => p.town))];   // data is already in town order
+  if(townSel && !poolTowns.includes(townSel)) townSel = "";
+  if(townSel && !found) shown = pool.filter(p => p.town === townSel);
   if(found) shown.sort((a,b) => found.hits.get(DATA.indexOf(b)) - found.hits.get(DATA.indexOf(a)) || a.name.localeCompare(b.name));
   const nf = (area?1:0) + (kind?1:0) + (oe?1:0);
   $("moreBtn").textContent = nf ? `Filters (${nf})` : "Filters"; $("moreBtn").classList.toggle("active", nf > 0);
@@ -392,9 +403,9 @@ function render(){
   if(!shown.length && tab === "favs" && !favs.size){ $("out").innerHTML = `<ul class="list"><li class="empty">No favourites yet. Tap the ☆ star next to a name to keep it here. Favourites are saved on this device only.</li></ul>`; return; }
   if(!shown.length){ $("out").innerHTML = `<ul class="list"><li class="empty">${found ? `Nothing matches "${esc(q)}"${area||kind||oe||tab!=="all" ? " with the current tab and filters. Try the All tab, All Areas and All Types" : ". Try fewer words, or just the town or the first part of the name"}.` : "Nothing matches these filters. Pick All Areas and All Types, or switch to the All tab."}</li></ul>`; return; }
   let html = "";
-  const pinFavs = !found && tab !== "favs";   // favourites get their own group at the top when just browsing
+  const pinFavs = !found && tab !== "favs" && !townSel;   // favourites get their own group at the top when just browsing
   const rest = shown.filter(p => !(pinFavs && isFav(p))), TOWNS = [...new Set(rest.map(p => p.town))];   // data is already in town order
-  if(!found && TOWNS.length > 3) html += `<label class="jump">Jump to a town <select id="jump"><option value="">Choose a town…</option>${TOWNS.map((w, n) => `<option value="town${n}">${esc(w)} (${rest.filter(p => p.town === w).length})</option>`).join("")}</select></label>`;
+  if(!found && poolTowns.length > 3) html += `<div class="towns" role="group" aria-label="Show one town"><button type="button" data-town="" aria-pressed="${!townSel}">All towns</button>${poolTowns.map(w => `<button type="button" data-town="${esc(w)}" aria-pressed="${w === townSel}">${esc(w)}<span>${pool.filter(p => p.town === w).length}</span></button>`).join("")}</div>`;
   for(const a of (found ? [null] : (pinFavs ? ["★ Favourites"] : []).concat(TOWNS))){
     const rows = !a ? shown : a[0] === "★" ? shown.filter(isFav) : rest.filter(p => p.town === a); if(!rows.length) continue;
     html += (a ? `<h2 id="${a[0] === "★" ? "favgroup" : "town" + TOWNS.indexOf(a)}">${esc(a)} <span>${rows.length}${a[0] === "★" || rows[0].area.startsWith("Cairns") ? "" : " · " + esc(rows[0].area)}</span></h2>` : "") + `<ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
@@ -422,7 +433,7 @@ async function copy(text, msg){
     try{ document.execCommand("copy"); toast(msg); }catch(_){ toast("Copy was blocked. Select the text and copy it by hand."); } ta.remove(); }
 }
 const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-$("out").addEventListener("change", e => { if(e.target.id === "jump"){ const h = $(e.target.value); if(h) h.scrollIntoView({behavior:"smooth", block:"start"}); e.target.value = ""; return; } if(e.target.matches("[data-conf]")) setTick(e.target); });
+$("out").addEventListener("change", e => { if(e.target.matches("[data-conf]")) setTick(e.target); });
 let dragging = null;   // pointer-based so it works with a mouse and with a finger
 const itemAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY), it = el && el.closest(".mailitem"); return dragging && it && it.dataset.id === dragging.dataset.id ? it : null; };
 const clearDrag = () => document.querySelectorAll(".mailitem.over,.mailitem.dragging").forEach(x => x.classList.remove("over","dragging"));
@@ -438,6 +449,8 @@ $("out").addEventListener("submit", async e => { const f = e.target.closest("for
   const ok = await postEdit({id:f.dataset.id, action:"addEmail", email:f.email.value, label:f.label.value}, "Email added");
   if(ok) render(); else b.disabled = false; });
 $("out").addEventListener("click", async e => { const gb = e.target.closest("[data-gone]"); if(gb){ setGone(gb); return; }
+  const tb = e.target.closest("[data-town]"); if(tb){ townSel = tb.dataset.town; const x = document.querySelector(".towns").scrollLeft; render();
+    const tw = document.querySelector(".towns"); if(tw){ tw.scrollLeft = x; } return; }
   const fb = e.target.closest("[data-fav]"); if(fb){ const id = fb.dataset.fav, on = !favs.has(id); on ? favs.add(id) : favs.delete(id);
     try{ localStorage.setItem("favs", JSON.stringify([...favs])); }catch(e){} drawTabs(); render(); toast(on ? "Added to favourites" : "Removed from favourites"); return; }
   const eb = e.target.closest("[data-edit]"); if(eb){ editing = eb.dataset.edit || null; render(); if(editing){ const f = document.querySelector("form.addmail input"); if(f) f.focus(); } return; }
