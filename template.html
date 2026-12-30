@@ -19,7 +19,7 @@
 /* Layout: a sticky filter bar over a single column of address-book rows; each row is name | contact | post. */
 :root{
   --bg:#eef3f2; --surface:#ffffff; --ink:#0f2422; --muted:#5a6b66; --line:#dbe4e2;
-  --accent:#0d6e63; --accent-ink:#ffffff; --tint:#dcefeb; --ok:#0d6e63; --sep:10px solid var(--bg); --card-edge:#8fbdb5; --warn:#8a5a00; --warn-bg:#fbf0d6; --mail-bg:#dff1ed; --mail-edge:#0d6e63; --addr-bg:#eef1f0; --addr-edge:#6b7a76; --alt:#ffffff; --gone-bg:#262e2c; --gone-ink:#b4bfbb; --gone-line:#46524e;
+  --accent:#0d6e63; --accent-ink:#ffffff; --tint:#dcefeb; --ok:#0d6e63; --sep:10px solid var(--bg); --card-edge:#8fbdb5; --panel:#f6f9f8; --warn:#8a5a00; --warn-bg:#fbf0d6; --mail-bg:#dff1ed; --mail-edge:#0d6e63; --addr-bg:#eef1f0; --addr-edge:#6b7a76; --alt:#ffffff; --gone-bg:#262e2c; --gone-ink:#b4bfbb; --gone-line:#46524e;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -27,13 +27,13 @@
 @media (prefers-color-scheme: dark) and (min-width:761px){
   :root:not([data-theme="light"]){
     --bg:#0e1614; --surface:#16211e; --ink:#e6efec; --muted:#93a59f; --line:#2a3a36;
-    --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3a5a54; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14302b; --mail-edge:#5fd0bb; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
+    --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3a5a54; --panel:#1b2825; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14302b; --mail-edge:#5fd0bb; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0e1614; --surface:#16211e; --ink:#e6efec; --muted:#93a59f; --line:#2a3a36;
-  --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3a5a54; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14302b; --mail-edge:#5fd0bb; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
+  --accent:#5fd0bb; --accent-ink:#06231e; --tint:#1c302b; --ok:#5fd0bb; --sep:10px solid var(--bg); --card-edge:#3a5a54; --panel:#1b2825; --warn:#f0c869; --warn-bg:#33290f; --mail-bg:#14302b; --mail-edge:#5fd0bb; --addr-bg:#1f2a27; --addr-edge:#93a59f; --alt:#16211e; --gone-bg:#060908; --gone-ink:#7f8c87; --gone-line:#2a3431;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -277,25 +277,26 @@ select{border-radius:99px;padding-left:14px}
 #map{border-radius:18px;border:0;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07)}
 li.row.gone,li.row.gone:first-child{border-color:var(--gone-line)}
 @media (max-width:760px){ header{padding-top:16px;padding-bottom:12px;border-radius:0 0 18px 18px} .mailrow{gap:4px} .mailrow button.ghost{padding:7px 9px} .mailrow button.sq{min-width:32px;padding-left:0;padding-right:0} .mailrow .grip{padding:7px 5px;border-radius:10px} }
-/* email and address sections: no boxes, just a heading and a thin line between sections */
-.sec,.sec-mail,.sec-addr{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 2px}
+/* email and address sections sit in one grouped panel, divided by lines */
+.sec,.sec-mail,.sec-addr{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:12px 14px;margin:0}
+li.row.open > .cell + .cell{gap:0}
+li.row.open > .cell + .cell > .sec + .sec{border-top:0}
 .sec > .k{font-size:.7rem;letter-spacing:.09em;font-weight:600;color:var(--muted)}
 .sec-mail > .k{color:var(--accent)}
 .mailitem{border:0;border-radius:0;padding:0;background:transparent;gap:5px}
 .mailitem + .mailitem{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
 .mailitem.over{outline-offset:6px}
-li.row.open > .cell{gap:10px}
-li.row.gone .sec{border-top-color:var(--gone-line)}
+li.row.gone .sec{background:transparent;border-color:var(--gone-line)}
 li.row.gone .mailitem + .mailitem{border-top-color:var(--gone-line)}
-@media (min-width:761px){ li.row.open > .cell + .cell > .sec:first-child{border-top:0;padding-top:0} }
-/* a round icon beside each section */
-.sec,.sec-mail,.sec-addr{position:relative;padding-left:48px;padding-top:14px;padding-bottom:4px}
-.sec::before{position:absolute;left:0;top:14px;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--accent);font-weight:700;font-size:1rem;line-height:36px;text-align:center}
-.sec-mail::before{content:"✉"}
-.sec-addr::before{content:"⌂"}
-li.row > .cell:last-child .sec-addr::before{content:"✎"}
-li.row.gone .sec::before{background:transparent;color:var(--gone-ink);border:1px solid var(--gone-line)}
-@media (min-width:761px){ li.row.open > .cell + .cell > .sec:first-child{padding-top:0} li.row.open > .cell + .cell > .sec:first-child::before{top:0} }
+@media (max-width:760px){   /* stacked: the three sections join into one panel */
+  li.row.open{gap:0}
+  li.row.open > .cell:first-child{margin-bottom:12px}
+  li.row.open > .cell:nth-child(2) > .sec:first-child{border-radius:14px 14px 0 0}
+  li.row.open > .cell:nth-child(3) > .sec{border-top:0;border-radius:0 0 14px 14px} }
+@media (min-width:761px){   /* side by side: one panel per column */
+  li.row.open > .cell:nth-child(2) > .sec:first-child{border-radius:14px 14px 0 0}
+  li.row.open > .cell:nth-child(2) > .sec:last-child{border-radius:0 0 14px 14px}
+  li.row.open > .cell:nth-child(3) > .sec{border-radius:14px} }
 </style>
 </head>
 <body>
