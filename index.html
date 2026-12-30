@@ -108,13 +108,21 @@ details.log{order:3;margin-top:26px;border-top:1px solid var(--line);padding-top
 details.log summary{cursor:pointer;font-weight:600}
 details.log ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;color:var(--muted);max-height:320px;overflow:auto}
 details.log b{color:var(--ink)}
-.mailitem{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:100%;padding:2px 0;border-top:2px solid transparent}
-.mailitem.over{outline:2px dashed var(--accent);outline-offset:3px;border-radius:6px}
+.mailitem{display:flex;flex-direction:column;gap:6px;align-items:stretch;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.mailitem.over{outline:2px dashed var(--accent);outline-offset:2px}
 .mailitem.dragging{opacity:.45}
-.arrows{display:inline-flex;gap:4px}
-.arrows button{min-width:36px;font-weight:700}
-.arrows button:disabled{opacity:.35}
-.grip{cursor:grab;user-select:none;touch-action:none;padding:6px 8px !important;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:1.1rem;line-height:1;padding:2px 4px}
+.mailitem a.email{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mailrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.mailrow .tag{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mailrow .sub{white-space:nowrap}
+.mailrow .gap{flex:1 1 0}
+.mailrow button,.mailrow .grip{flex:none}
+.mailrow button.sq{min-width:34px;padding-left:0;padding-right:0;font-weight:700;text-align:center}
+.mailrow button:disabled{opacity:.35}
+.mailitem label.conf{margin:0}
+.grip{cursor:grab;user-select:none;touch-action:none;color:var(--muted);font-size:1.05rem;line-height:1;padding:6px 7px;border:1px solid var(--line);border-radius:6px}
+li.row.gone .mailitem{background:transparent;border-color:var(--gone-line)}
+@media (max-width:760px){ .mailitem{padding:10px} .mailitem a.email{font-size:.8rem} .mailrow{gap:5px} .mailrow button.ghost{padding:8px 9px;min-height:36px} .mailrow button.sq{min-width:34px;padding-left:0;padding-right:0} .mailrow .grip{padding:8px 6px} .mailrow .sub{font-size:.78rem} }
 .none{font-size:.82rem;color:var(--warn);background:var(--warn-bg);padding:1px 7px;border-radius:6px;display:inline-block}
 .cell{display:flex;flex-direction:column;gap:6px;min-width:0}
 .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
@@ -258,9 +266,9 @@ function emailCell(p, i){
   const ed = editing === p.id, items = mailItems(p), many = items.length > 1;
   let h = items.length ? "" : `<span class="none">No email published</span>`;
   h += items.map((x, k) => `<div class="mailitem" data-id="${p.id}" data-t="${x.t}">
-      <div class="line">${many ? `<span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>` : ""}<a class="email" href="mailto:${esc(x.email)}">${hl(x.email)}</a>${x.t !== "p" || many || ed ? tag(x.label) : ""}${x.by ? `<span class="sub">added by ${esc(x.by)}</span>` : ""}<button class="ghost" data-copytext="${esc(x.email)}" type="button">Copy</button>${many ? `<span class="arrows"><button class="ghost" data-move="-1" type="button"${k && ticksReady ? "" : " disabled"} aria-label="Move up" title="Move up">↑</button><button class="ghost" data-move="1" type="button"${k < items.length - 1 && ticksReady ? "" : " disabled"} aria-label="Move down" title="Move down">↓</button></span>` : ""}</div>
-      ${confBox(p, x.t === "p" ? "email" : "x" + x.t)}
-      ${ed ? `<div class="line">${x.key ? `<button class="ghost danger" data-rmemail="${esc(x.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>` : ""}</div>`).join("");
+      <a class="email" href="mailto:${esc(x.email)}" title="${esc(x.email)}">${hl(x.email)}</a>
+      <div class="mailrow">${x.t !== "p" || many || ed ? tag(x.label) : ""}${x.by ? `<span class="sub">by ${esc(x.by)}</span>` : ""}<span class="gap"></span><button class="ghost" data-copytext="${esc(x.email)}" type="button">Copy</button>${many ? `<button class="ghost sq" data-move="-1" type="button"${k && ticksReady ? "" : " disabled"} aria-label="Move up" title="Move up">↑</button><button class="ghost sq" data-move="1" type="button"${k < items.length - 1 && ticksReady ? "" : " disabled"} aria-label="Move down" title="Move down">↓</button><span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>` : ""}${ed && x.key ? `<button class="ghost danger" data-rmemail="${esc(x.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>
+      ${confBox(p, x.t === "p" ? "email" : "x" + x.t)}</div>`).join("");
   h += ed ? `<form class="addmail" data-id="${p.id}"><input type="email" name="email" placeholder="Email address" aria-label="Email address to add" required autocomplete="off">
       <input type="text" name="label" list="labels" placeholder="What it is for, e.g. Webster pack" aria-label="What this email is for" maxlength="40" required autocomplete="off">
       <div class="line"><button type="submit">Add email</button><button class="ghost" data-edit="" type="button">Done</button></div></form>`
