@@ -75,7 +75,7 @@ button.ghost.danger{color:var(--warn)}
 .details b{font-weight:500;color:var(--ink)}
 #main{display:flex;flex-direction:column}
 #main.searching #mapwrap{order:2;margin-top:18px}
-#main footer{order:3}
+#main footer{order:4}
 mark{background:var(--warn-bg);color:inherit;border-radius:3px;padding:0 1px}
 kbd{font:400 .78rem var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--surface)}
 .count{font-size:.88rem;color:var(--muted);margin:14px 0 8px;font-variant-numeric:tabular-nums}
@@ -93,6 +93,21 @@ li.row:first-child{border-top:0}
 .emails .tag{margin-left:0}
 form.addmail{display:flex;flex-direction:column;gap:6px;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 form.addmail input{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
+.toprow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.toprow{margin-bottom:10px}
+.toprow .tabs{flex:1 1 auto;min-width:0;margin-bottom:0}
+#whoBtn{flex:none;white-space:nowrap;padding:7px 11px;font-size:.84rem;background:var(--surface)}
+dialog{border:1px solid var(--line);border-radius:14px;padding:22px;max-width:min(420px,calc(100vw - 32px));background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,18,.55)}
+dialog h2{margin:0 0 8px}
+dialog p{margin:0 0 12px;font-size:.92rem;color:var(--muted)}
+dialog input{font:600 1.3rem var(--body);letter-spacing:.12em;text-transform:uppercase;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+dialog .err{color:var(--warn);min-height:1.2em;margin:0 0 8px}
+dialog .line button{padding:9px 14px;font-size:.9rem}
+details.log{order:3;margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:.88rem}
+details.log summary{cursor:pointer;font-weight:600}
+details.log ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;color:var(--muted);max-height:320px;overflow:auto}
+details.log b{color:var(--ink)}
 .none{font-size:.82rem;color:var(--warn);background:var(--warn-bg);padding:1px 7px;border-radius:6px;display:inline-block}
 .cell{display:flex;flex-direction:column;gap:6px;min-width:0}
 .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
@@ -121,7 +136,8 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   .lede{font-size:.95rem}
   .stats{gap:4px 16px;font-size:.86rem;margin-top:12px}
   .bar{padding:8px 0}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 8px;padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .toprow{align-items:center;margin-bottom:8px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 0 0 -14px;padding:0 0 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:none;white-space:nowrap}
   .controls{gap:8px}
@@ -155,7 +171,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 </header>
 </div>
 <div class="bar"><div class="wrap">
-<div class="tabs" role="group" aria-label="Show" id="tabs"></div>
+<div class="toprow"><div class="tabs" role="group" aria-label="Show" id="tabs"></div><button type="button" class="ghost" id="whoBtn">Enter your initials</button></div>
 <div class="controls">
   <input type="search" id="q" placeholder="Search: try &quot;terry white atherton&quot;, &quot;mt garnet&quot;, &quot;4875&quot; or a phone number" aria-label="Search the directory" autocomplete="off" spellcheck="false">
   <button type="button" id="moreBtn" aria-expanded="false" aria-controls="extra">Filters</button>
@@ -176,17 +192,25 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
   <p class="mapnote">A ticked "Confirmed" box marks a pharmacy email or address that has already been confirmed.</p>
   <p class="mapnote">Pharmacies that are not yet confirmed have a "This pharmacy does not exist" button. Use it if you find one has closed or was never there; it stays listed, marked as reported, and anyone can undo it.</p>
   <p class="mapnote">Use "Add another email" on any entry to add more addresses, each with a label saying what it is for, such as Webster pack. The original address is marked Primary.</p>
-  <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them.</p>
+  <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them, with the initials of whoever made them. Every change is listed under Recent changes at the bottom.</p>
  </div>
  <div id="results">
   <p class="count" id="count" role="status" aria-live="polite"></p>
   <div id="out"></div>
  </div>
+  <details class="log" id="log"><summary>Recent changes<span id="logCount"></span></summary><ul id="logList"><li>No changes recorded yet.</li></ul></details>
   <footer>
     <p>Compiled December 2026 from a supplied pharmacy and PHCC list, pharmacy websites, chain store-locator pages, Queensland Health pages and public health directories. Where no email is listed, none was found published. Details change: confirm with the pharmacy or health centre before relying on them. Postal address is the PO Box where one is published, otherwise the street address.</p>
   </footer>
 </div>
 <datalist id="labels"></datalist>
+<dialog id="who"><form id="whoForm" method="dialog">
+  <h2>Your initials</h2>
+  <p>Enter your initials so the team can see who confirmed or changed each detail. They are saved with every change you make and remembered on this device.</p>
+  <input type="text" id="whoInput" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. MJ" aria-label="Your initials">
+  <p class="err" id="whoErr" role="alert"></p>
+  <div class="line"><button type="submit">Continue</button><button type="button" class="ghost" id="whoSkip">Just browsing</button></div>
+</form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/leaflet.js"></script>
 <script src="search.js"></script>
@@ -210,51 +234,63 @@ $("legend").innerHTML = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k
 $("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> Pharmacies</span><span><b>${DATA.filter(p=>!isPharmacy(p)).length}</b> PHCC and Health Facilities</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
 
 let ticks = {}, ticksReady = false, editing = null;
-function applyState(j){ ticks = j.ticks || {}; const ex = j.emails || {}; DATA.forEach(p => { p.extra = ex[p.id] || []; }); search = makeSearch(DATA); }
+function applyState(j){ renderLog(j.log || []); ticks = j.ticks || {}; const ex = j.emails || {}; DATA.forEach(p => { p.extra = ex[p.id] || []; }); search = makeSearch(DATA); }
+const nameOf = id => (DATA.find(p => p.id === id) || {}).name || id;
+function renderLog(log){ $("logCount").textContent = log.length ? ` (${log.length}${log.length >= 150 ? "+" : ""})` : "";
+  $("logList").innerHTML = log.length ? log.map(l => `<li><b>${esc(l.by)}</b> · ${esc(new Date(l.at).toLocaleString("en-AU", {day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit"}))} · ${esc(l.action)}${l.detail ? ` (${esc(l.detail)})` : ""} · ${esc(nameOf(l.id))}</li>`).join("") : "<li>No changes recorded yet.</li>"; }
 const LABELS = ["Webster pack","Dispensary","Aged care","Scripts","Orders","Accounts","Manager","Pharmacist","General enquiries"];
 const tag = s => `<span class="tag">${esc(s)}</span>`;
 function emailCell(p, i){
   const ex = p.extra || [], ed = editing === p.id;
   let h = p.email ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${hl(p.email)}</a>${ex.length || ed ? tag("Primary") : ""}<button class="ghost" data-copy="e${i}" type="button">Copy</button></div>${confBox(p,"email")}`
                   : (ex.length ? "" : `<span class="none">No email published</span>`);
-  h += ex.map(e => `<div class="line"><a class="email" href="mailto:${esc(e.email)}">${hl(e.email)}</a>${tag(e.label)}<button class="ghost" data-copytext="${esc(e.email)}" type="button">Copy</button>${ed ? `<button class="ghost danger" data-rmemail="${esc(e.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>`).join("");
+  h += ex.map(e => `<div class="line"><a class="email" href="mailto:${esc(e.email)}">${hl(e.email)}</a>${tag(e.label)}${e.by ? `<span class="sub">added by ${esc(e.by)}</span>` : ""}<button class="ghost" data-copytext="${esc(e.email)}" type="button">Copy</button>${ed ? `<button class="ghost danger" data-rmemail="${esc(e.key)}" data-id="${p.id}" type="button">Remove</button>` : ""}</div>`).join("");
   h += ed ? `<form class="addmail" data-id="${p.id}"><input type="email" name="email" placeholder="Email address" aria-label="Email address to add" required autocomplete="off">
       <input type="text" name="label" list="labels" placeholder="What it is for, e.g. Webster pack" aria-label="What this email is for" maxlength="40" required autocomplete="off">
       <div class="line"><button type="submit">Add email</button><button class="ghost" data-edit="" type="button">Done</button></div></form>`
     : `<div class="line"><button class="ghost" data-edit="${p.id}" type="button"${ticksReady?"":" disabled"}>${ex.length ? "Edit emails" : "Add another email"}</button></div>`;
   return h;
 }
+let who = ""; try{ who = localStorage.getItem("initials") || ""; }catch(e){}
+function showWho(){ $("whoBtn").textContent = who ? `Initials: ${who}` : "Enter your initials"; }
+function askWho(){ return new Promise(res => { const d = $("who"), f = $("whoForm"), inp = $("whoInput"); inp.value = who; $("whoErr").textContent = "";
+  const done = v => { f.onsubmit = null; $("whoSkip").onclick = null; d.oncancel = null; d.close(); res(v); };
+  f.onsubmit = e => { e.preventDefault(); const v = inp.value.trim().toUpperCase();
+    if(!/^[A-Z]{2,4}$/.test(v)){ $("whoErr").textContent = "Use 2 to 4 letters, for example MJ."; inp.focus(); return; }
+    who = v; try{ localStorage.setItem("initials", v); }catch(e){} showWho(); done(v); };
+  $("whoSkip").onclick = () => done(""); d.oncancel = () => done("");
+  d.showModal(); inp.focus(); inp.select(); }); }
 async function postEdit(body, okMsg){
+  if(!who && !(await askWho())){ toast("Enter your initials to make changes."); return false; }
+  body.by = who;
   try{ const r = await fetch("/api/confirmations", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)});
     const j = await r.json().catch(() => ({})); if(!r.ok){ toast(j.error || "Could not save. Try again."); return false; }
     applyState(j); toast(okMsg); return true; }
   catch(e){ toast("Could not save. Check your connection and try again."); return false; }
 }
 const fmtDate = iso => new Date(iso).toLocaleDateString("en-AU", {day:"numeric", month:"short", year:"numeric"});
+const tickText = tk => tk ? fmtDate(tk.at) + (tk.by ? ` by ${tk.by}` : "") : "";
 const ymOn = (p, field) => p.ym && !(field === "email" && p.ym_email === false);
 const confBox = (p, field) => { if(ymOn(p, field)) return `<label class="conf on ym"><input type="checkbox" checked disabled aria-label="Confirmed">Confirmed</label>`;
-  const at = ticks[`${p.id}.${field}`];
-  return `<label class="conf${at?" on":""}"><input type="checkbox" data-conf="${p.id}.${field}"${at?" checked":""}${ticksReady?"":" disabled"}>${at?`Confirmed by phone ${esc(fmtDate(at))}`:"Confirmed by phone"}</label>`; };
+  const tk = ticks[`${p.id}.${field}`];
+  return `<label class="conf${tk?" on":""}"><input type="checkbox" data-conf="${p.id}.${field}"${tk?" checked":""}${ticksReady?"":" disabled"}>${tk?`Confirmed by phone ${esc(tickText(tk))}`:"Confirmed by phone"}</label>`; };
 async function loadTicks(){
   try{ const r = await fetch("/api/confirmations"); if(!r.ok) throw 0; applyState(await r.json()); ticksReady = true; render(); }
   catch(e){ $("confnote").textContent = "Confirmation ticks could not load, so they are switched off for now. Reload to try again."; }
 }
 const canReportGone = p => isPharmacy(p) && !p.ym;   // only pharmacies that are not already confirmed
 const goneBox = p => { if(!canReportGone(p)) return ""; const at = ticks[`${p.id}.gone`];
-  return at ? `<div class="line"><span class="gonebadge">Reported as not existing ${esc(fmtDate(at))}</span><button class="ghost" data-gone="${p.id}" data-set="0" type="button"${ticksReady?"":" disabled"}>Undo</button></div>`
+  return at ? `<div class="line"><span class="gonebadge">Reported as not existing ${esc(tickText(at))}</span><button class="ghost" data-gone="${p.id}" data-set="0" type="button"${ticksReady?"":" disabled"}>Undo</button></div>`
             : `<div class="line"><button class="ghost danger" data-gone="${p.id}" data-set="1" type="button"${ticksReady?"":" disabled"}>This pharmacy does not exist</button></div>`; };
 async function setGone(btn){
-  const confirmed = btn.dataset.set === "1"; btn.disabled = true;
-  try{ const r = await fetch("/api/confirmations", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({id:btn.dataset.gone, field:"gone", confirmed})});
-    if(!r.ok) throw 0; applyState(await r.json()); toast(confirmed ? "Reported as not existing" : "Report removed"); }
-  catch(e){ toast("Could not save. Check your connection and try again."); }
+  btn.disabled = true;
+  const set = btn.dataset.set === "1";
+  await postEdit({id:btn.dataset.gone, field:"gone", confirmed:set}, set ? "Reported as not existing" : "Report removed");
   render();
 }
 async function setTick(box){
   const [id, field] = box.dataset.conf.split("."), confirmed = box.checked; box.disabled = true;
-  try{ const r = await fetch("/api/confirmations", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({id, field, confirmed})});
-    if(!r.ok) throw 0; applyState(await r.json()); toast(confirmed ? "Marked as confirmed by phone" : "Confirmation removed"); }
-  catch(e){ toast("Could not save. Check your connection and try again."); }
+  await postEdit({id, field, confirmed}, confirmed ? "Marked as confirmed by phone" : "Confirmation removed");
   render();
 }
 let shown = [], map = null; const pins = new Map();
@@ -342,7 +378,7 @@ $("out").addEventListener("click", async e => { const gb = e.target.closest("[da
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
 $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.filter(p=>p.email).map(p=>p.email))]; copy(l.join("; "), `${l.length} emails copied`); });
 $("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Confirmed","Email confirmed by phone","Postal address confirmed by phone","Reported as not existing","Other emails"]]
-  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",ticks[p.id+".email"]?fmtDate(ticks[p.id+".email"]):"",ticks[p.id+".postal"]?fmtDate(ticks[p.id+".postal"]):"",ticks[p.id+".gone"]&&canReportGone(p)?fmtDate(ticks[p.id+".gone"]):"",(p.extra||[]).map(e=>`${e.label}: ${e.email}`).join("; ")]));
+  .concat(shown.map(p=>[p.name,p.kind,p.area,p.email,p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,p.ym?"Yes":"",tickText(ticks[p.id+".email"]),tickText(ticks[p.id+".postal"]),canReportGone(p)?tickText(ticks[p.id+".gone"]):"",(p.extra||[]).map(e=>`${e.label}: ${e.email}`).join("; ")]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
 for(const id of ["q","area","kind","onlyEmail"]) $(id).addEventListener("input", render);
 document.addEventListener("keydown", e => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
@@ -354,6 +390,9 @@ $("labels").innerHTML = LABELS.map(l => `<option value="${l}">`).join("");
 initMap();
 fillKinds();
 render();
+showWho();
+$("whoBtn").addEventListener("click", askWho);
+if(!who) askWho();
 loadTicks();
 </script>
 </body>
