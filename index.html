@@ -277,14 +277,17 @@ select{border-radius:99px;padding-left:14px}
 #map{border-radius:18px;border:0;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07)}
 li.row.gone,li.row.gone:first-child{border-color:var(--gone-line)}
 @media (max-width:760px){ header{padding-top:16px;padding-bottom:12px;border-radius:0 0 18px 18px} .mailrow{gap:4px} .mailrow button.ghost{padding:7px 9px} .mailrow button.sq{min-width:32px;padding-left:0;padding-right:0} .mailrow .grip{padding:7px 5px;border-radius:10px} }
-/* quieter email and address panels: no coloured side stripe */
-.sec{border:1px solid transparent;border-left-width:1px;border-radius:12px;padding:12px 14px}
-.sec-mail{background:var(--mail-bg);border-color:color-mix(in srgb,var(--mail-edge) 18%,transparent)}
-.sec-addr{background:var(--addr-bg);border-color:color-mix(in srgb,var(--addr-edge) 16%,transparent)}
-.sec > .k{font-size:.7rem;letter-spacing:.08em;font-weight:600}
-.sec-addr > .k{color:var(--muted)}
-.mailitem{border-color:color-mix(in srgb,var(--mail-edge) 16%,transparent)}
-li.row.gone .sec{border-color:var(--gone-line)}
+/* email and address sections: no boxes, just a heading and a thin line between sections */
+.sec,.sec-mail,.sec-addr{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 2px}
+.sec > .k{font-size:.7rem;letter-spacing:.09em;font-weight:600;color:var(--muted)}
+.sec-mail > .k{color:var(--accent)}
+.mailitem{border:0;border-radius:0;padding:0;background:transparent;gap:5px}
+.mailitem + .mailitem{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.mailitem.over{outline-offset:6px}
+li.row.open > .cell{gap:10px}
+li.row.gone .sec{border-top-color:var(--gone-line)}
+li.row.gone .mailitem + .mailitem{border-top-color:var(--gone-line)}
+@media (min-width:761px){ li.row.open > .cell + .cell > .sec:first-child{border-top:0;padding-top:0} }
 </style>
 </head>
 <body>
