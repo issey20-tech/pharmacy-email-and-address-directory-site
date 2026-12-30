@@ -101,7 +101,9 @@ li.row:nth-child(even){background:var(--alt)}
 /* compact cards: closed shows the essentials, tap to open */
 li.row:not(.open){grid-template-columns:1fr;cursor:pointer;padding:12px 14px}
 li.row:not(.open) > .cell ~ .cell, li.row:not(.open) .xtra{display:none}
-li.row.open .quick{display:none}
+li.row.open .quick:not(.acts){display:none}
+a.abtn{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:.82rem;font-weight:600;padding:5px 10px;border-radius:8px;text-decoration:none;white-space:nowrap;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+li.row.gone a.abtn{background:transparent;color:var(--gone-ink);border-color:var(--gone-line)}
 .xtra{display:flex;flex-direction:column;gap:6px}
 .quick{display:flex;align-items:center;gap:6px;min-width:0}
 .quick .gap{flex:1 1 0}
@@ -122,6 +124,11 @@ li.row:not(.open) .quick a.email{font-size:.8rem}
 .chip.todo{color:var(--warn);background:var(--warn-bg)}
 .openbtn{font-size:.82rem;padding:5px 10px}
 li.row.gone .chip{background:transparent;color:var(--gone-ink)}
+.progress{margin:14px 0 0;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.ptext{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.92rem;flex-wrap:wrap}
+.ptext button{font-size:.82rem;padding:5px 10px}
+.pbar{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--ok);border-radius:99px}
 /* each entry is its own box */
 ul.list{background:transparent;border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column;gap:16px}
 li.row,li.row:first-child{background:var(--surface);border:2px solid var(--card-edge);border-radius:14px;box-shadow:0 2px 6px rgba(20,35,60,.08)}
@@ -458,6 +465,8 @@ function render(){
   autoOpen = shown.length <= 2;   // one or two results: show everything straight away
   const pinFavs = !found && tab !== "favs" && !townSel;   // favourites get their own group at the top when just browsing
   const rest = shown.filter(p => !(pinFavs && isFav(p))), TOWNS = [...new Set(rest.map(p => p.town))];   // data is already in town order
+  if(ticksReady){ const ph = DATA.filter(isPharmacy), ok = ph.filter(p => !needsCall(p)).length, pct = Math.round(100 * ok / ph.length);
+    html += `<div class="progress"><div class="ptext"><b>Pharmacies confirmed: ${ok} of ${ph.length}</b>${ok < ph.length ? `<button type="button" class="ghost" id="showTodo">${todo && tab === "pharmacies" ? "Show all" : `Show the ${ph.length - ok} to confirm`}</button>` : ""}</div><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${ph.length}" aria-valuenow="${ok}"><span style="width:${pct}%"></span></div></div>`; }
   if(!found && poolTowns.length > 3) html += `<div class="towns" role="group" aria-label="Show one town"><button type="button" data-town="" aria-pressed="${!townSel}">All towns</button>${poolTowns.map(w => `<button type="button" data-town="${esc(w)}" aria-pressed="${w === townSel}">${esc(w)}<span>${pool.filter(p => p.town === w).length}</span></button>`).join("")}</div>`;
   for(const a of (found ? [null] : (pinFavs ? ["★ Favourites"] : []).concat(TOWNS))){
     const rows = !a ? shown : a[0] === "★" ? shown.filter(isFav) : rest.filter(p => p.town === a); if(!rows.length) continue;
@@ -466,11 +475,13 @@ function render(){
         <div class="cell"><div class="nameline"><span class="name">${hl(p.name)}</span><button type="button" class="star${isFav(p)?" on":""}" data-fav="${p.id}" aria-pressed="${isFav(p)}" aria-label="${isFav(p)?"Remove from favourites":"Add to favourites"}" title="${isFav(p)?"Remove from favourites":"Add to favourites"}">${isFav(p)?"★":"☆"}</button></div>
           ${(() => { const chip = `<span class="chip ${needsCall(p) ? "todo" : "done"}">${needsCall(p) ? "To confirm" : "✓ Confirmed"}</span>`,
               btn = autoOpen ? "" : `<button class="ghost openbtn" data-open="${p.id}" type="button" aria-expanded="${isOpen(p)}">${isOpen(p) ? "Close ▴" : "Details ▾"}</button>`,
+              acts = `${topEmail(p) ? `<a class="abtn" href="mailto:${esc(topEmail(p))}">✉ Email</a>` : ""}${p.phone ? `<a class="abtn" href="tel:${esc(telOf(p.phone))}">📞 Call</a>` : ""}`,
               where = `<div class="sub">${hl(p.suburb)} ${hl(p.postcode)}${p.phone?` · <a href="tel:${esc(telOf(p.phone))}">${hl(p.phone)}</a>`:""}${found?` · ${esc(p.area)}`:""}</div>`;
             return isOpen(p)
-              ? `<div class="kind">${dot(p.kind)}${esc(p.kind)}</div>${where}<div class="cardfoot">${chip}${btn}</div>`
+              ? `<div class="kind">${dot(p.kind)}${esc(p.kind)}</div>${where}<div class="cardfoot">${chip}${btn}</div><div class="quick acts">${acts}</div>`
               : `<div class="crow" title="${esc(p.kind)}">${dot(p.kind)}${where}${chip}</div>
-                 <div class="quick">${topEmail(p) ? `<a class="email" href="mailto:${esc(topEmail(p))}" title="${esc(topEmail(p))}">${hl(topEmail(p))}</a><button class="ghost" data-copytext="${esc(topEmail(p))}" type="button">Copy</button>` : `<span class="none">No email published</span>`}<span class="gap"></span>${btn}</div>`; })()}
+                 <div class="quick">${topEmail(p) ? `<a class="email" href="mailto:${esc(topEmail(p))}" title="${esc(topEmail(p))}">${hl(topEmail(p))}</a>` : `<span class="none">No email published</span>`}</div>
+                 <div class="quick acts">${acts}${topEmail(p) ? `<button class="ghost" data-copytext="${esc(topEmail(p))}" type="button">Copy</button>` : ""}<span class="gap"></span>${btn}</div>`; })()}
           <div class="xtra"><div class="details">${p.hours?`<span><b>Hours</b> ${esc(p.hours)}</span>`:""}</div>
           ${p.details?`<details class="more"${narrow.matches?"":" open"}><summary>More details</summary><div class="details">${p.details.map(([k,v])=>`<span><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</div></details>`:""}
           ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}
@@ -507,6 +518,7 @@ $("out").addEventListener("submit", async e => { const f = e.target.closest("for
   const ok = await postEdit({id:f.dataset.id, action:"addEmail", email:f.email.value, label:f.label.value}, "Email added");
   if(ok) render(); else b.disabled = false; });
 $("out").addEventListener("click", async e => { const gb = e.target.closest("[data-gone]"); if(gb){ setGone(gb); return; }
+  if(e.target.id === "showTodo"){ const on = !($("onlyTodo").checked && tab === "pharmacies"); $("onlyTodo").checked = on; if(on){ tab = "pharmacies"; drawTabs(); fillKinds(); } render(); return; }
   const tb = e.target.closest("[data-town]"); if(tb){ townSel = tb.dataset.town; const x = document.querySelector(".towns").scrollLeft; render();
     const tw = document.querySelector(".towns"); if(tw){ tw.scrollLeft = x; } return; }
   const fb = e.target.closest("[data-fav]"); if(fb){ const id = fb.dataset.fav, on = !favs.has(id); on ? favs.add(id) : favs.delete(id);
