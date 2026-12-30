@@ -458,12 +458,20 @@ $("labels").innerHTML = LABELS.map(l => `<option value="${l}">`).join("");
 initMap();
 fillKinds();
 render();
+const tidy = s => String(s||"").toLowerCase().replace(/[.,?!]/g," ").replace(/\b(search for|search|find me|find|show me|show|look up|please|the|in|at|on|for|near)\b/g," ").replace(/\s+/g," ").trim();
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if(SR){ const mic = $("mic"); mic.hidden = false; let rec = null;
   mic.addEventListener("click", () => { if(rec){ rec.stop(); return; }
-    rec = new SR(); rec.lang = "en-AU"; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec = new SR(); rec.lang = "en-AU"; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 5;
     mic.classList.add("live"); toast("Listening… say a pharmacy or town");
-    rec.onresult = e => { $("q").value = [...e.results].map(r => r[0].transcript).join(" ").replace(/[.?!]+$/, "").trim(); $("q").dispatchEvent(new Event("input", {bubbles:true})); };
+    rec.onresult = e => { // the phone offers several guesses at what was said: keep the one that best matches the directory
+      const last = e.results[e.results.length - 1], alts = [...last].map(a => tidy(a.transcript)).filter(Boolean);
+      let best = alts[0] || "", bestScore = -1;
+      for(const a of alts) for(const cand of [a, a.split(" ").filter(w => { const r = search(w); return r && r.hits.size; }).join(" ")]){
+        const r = cand && search(cand), top = r && r.hits.size ? Math.max(...r.hits.values()) : 0;
+        if(top > bestScore){ bestScore = top; best = cand; } }
+      $("q").value = best; $("q").dispatchEvent(new Event("input", {bubbles:true}));
+      if(bestScore <= 0) toast(`Heard "${alts[0] || ""}" but nothing matches. Try just the town or the first word of the name.`); };
     rec.onerror = e => toast(e.error === "not-allowed" || e.error === "service-not-allowed" ? "Microphone access is blocked. Allow it in your browser settings." : e.error === "no-speech" ? "Did not hear anything. Try again." : "Voice search did not work. Try again.");
     rec.onend = () => { rec = null; mic.classList.remove("live"); };
     try{ rec.start(); }catch(e){ rec = null; mic.classList.remove("live"); } }); }
