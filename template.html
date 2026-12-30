@@ -93,6 +93,12 @@ li.row{border-top:3px solid var(--line)}
 .sec-addr > .k{color:var(--addr-edge);font-weight:600}
 li.row.gone .sec{background:transparent;border-left-color:var(--gone-line)}
 .name{font-weight:600;overflow-wrap:anywhere}
+.nameline{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+button.star{flex:none;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:1.15rem;line-height:1;padding:5px 8px;border-radius:8px}
+button.star.on{color:#b47a1c;border-color:#b47a1c;background:var(--addr-bg)}
+#mic{flex:none;font-size:1.05rem;padding:8px 11px;background:var(--surface)}
+#mic.live{background:#c0392b;border-color:#c0392b;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
 .tag{display:inline-block;font-size:.72rem;font-weight:500;padding:1px 7px;border-radius:99px;background:var(--tint);color:var(--accent);margin-left:6px;vertical-align:2px}
 .sub{font-size:.86rem;color:var(--muted)}
 .k{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
@@ -198,6 +204,7 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 <div class="toprow"><div class="tabs" role="group" aria-label="Show" id="tabs"></div><button type="button" class="ghost" id="whoBtn">Enter your initials</button></div>
 <div class="controls">
   <input type="search" id="q" placeholder="Search: try &quot;terry white atherton&quot;, &quot;mt garnet&quot;, &quot;4875&quot; or a phone number" aria-label="Search the directory" autocomplete="off" spellcheck="false">
+  <button type="button" id="mic" class="ghost" aria-label="Search by voice" title="Search by voice" hidden>🎤</button>
   <button type="button" id="moreBtn" aria-expanded="false" aria-controls="extra">Filters</button>
   <div class="extra" id="extra">
   <select id="area" aria-label="Area"></select>
@@ -243,7 +250,9 @@ const DATA = /*DATA*/[];
 const AREAS = ["Cairns City and North","Cairns South","Tablelands and Gulf","Douglas","Cassowary Coast","Cape York and Torres Strait"];
 const KINDS = {"Community Pharmacy":"#0b6b5d","Hospital Pharmacy":"#7a9a01","Primary Health Care Centre":"#2457a6","Community Health Centre":"#8a4fa8","Aboriginal Community Controlled Health Service":"#c2185b","Hospital or Multi-Purpose Health Service":"#d9631e","Other Health Service":"#6b7280"};
 const isPharmacy = p => /pharmacy/i.test(p.kind);
-const TABS = [["all","All",()=>true],["pharmacies","Pharmacies",isPharmacy],["centres","PHCC and Health Facilities",p=>!isPharmacy(p)]];
+let favs = new Set(); try{ favs = new Set(JSON.parse(localStorage.getItem("favs") || "[]")); }catch(e){}
+const isFav = p => favs.has(p.id);
+const TABS = [["all","All",()=>true],["favs","★ Favourites",isFav],["pharmacies","Pharmacies",isPharmacy],["centres","PHCC and Health Facilities",p=>!isPharmacy(p)]];
 let tab = "all";
 const dot = k => `<span class="dot" style="background:${KINDS[k]}"></span>`;
 const $ = id => document.getElementById(id);
@@ -253,7 +262,8 @@ const mapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeU
 const streetLine = p => p.addr || [p.street, `${p.suburb} QLD ${p.postcode}`].filter(Boolean).join(", ");
 
 $("area").innerHTML = '<option value="">All Areas</option>' + AREAS.filter(a => DATA.some(p => p.area === a)).map(a => `<option>${a}</option>`).join("");
-$("tabs").innerHTML = TABS.map(([id,label,f]) => `<button type="button" data-tab="${id}" aria-pressed="${id===tab}">${label}<span>${DATA.filter(f).length}</span></button>`).join("");
+const drawTabs = () => $("tabs").innerHTML = TABS.map(([id,label,f]) => `<button type="button" data-tab="${id}" aria-pressed="${id===tab}">${label}<span>${DATA.filter(f).length}</span></button>`).join("");
+drawTabs();
 $("legend").innerHTML = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k)).map(k => `<span>${dot(k)}${k}</span>`).join("");
 $("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> Pharmacies</span><span><b>${DATA.filter(p=>!isPharmacy(p)).length}</b> PHCC and Health Facilities</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
 
@@ -376,13 +386,15 @@ function render(){
   $("main").classList.toggle("searching", !!found);
   $("count").textContent = found ? `${shown.length} ${shown.length===1?"match":"matches"} for "${q}", best first` : `Showing ${shown.length} of ${DATA.length}`;
   syncMap();
+  if(!shown.length && tab === "favs" && !favs.size){ $("out").innerHTML = `<ul class="list"><li class="empty">No favourites yet. Tap the ☆ star next to a name to keep it here. Favourites are saved on this device only.</li></ul>`; return; }
   if(!shown.length){ $("out").innerHTML = `<ul class="list"><li class="empty">${found ? `Nothing matches "${esc(q)}"${area||kind||oe||tab!=="all" ? " with the current tab and filters. Try the All tab, All Areas and All Types" : ". Try fewer words, or just the town or the first part of the name"}.` : "Nothing matches these filters. Pick All Areas and All Types, or switch to the All tab."}</li></ul>`; return; }
   let html = "";
-  for(const a of (found ? [null] : AREAS)){
-    const rows = a ? shown.filter(p => p.area === a) : shown; if(!rows.length) continue;
+  const pinFavs = !found && tab !== "favs";   // favourites get their own group at the top when just browsing
+  for(const a of (found ? [null] : (pinFavs ? ["★ Favourites"] : []).concat(AREAS))){
+    const rows = !a ? shown : a[0] === "★" ? shown.filter(isFav) : shown.filter(p => p.area === a && !(pinFavs && isFav(p))); if(!rows.length) continue;
     html += (a ? `<h2>${a} <span>${rows.length}</span></h2>` : "") + `<ul class="list">` + rows.map(p => { const i = DATA.indexOf(p); return `
       <li class="row${ticks[p.id+".gone"] && canReportGone(p) ? " gone" : ""}">
-        <div class="cell"><div><span class="name">${hl(p.name)}</span></div>
+        <div class="cell"><div class="nameline"><span class="name">${hl(p.name)}</span><button type="button" class="star${isFav(p)?" on":""}" data-fav="${p.id}" aria-pressed="${isFav(p)}" aria-label="${isFav(p)?"Remove from favourites":"Add to favourites"}" title="${isFav(p)?"Remove from favourites":"Add to favourites"}">${isFav(p)?"★":"☆"}</button></div>
           <div class="kind">${dot(p.kind)}${esc(p.kind)}</div>
           <div class="sub">${hl(p.suburb)} ${hl(p.postcode)}${p.phone?` · <a href="tel:${esc(telOf(p.phone))}">${hl(p.phone)}</a>`:""}${found?` · ${esc(p.area)}`:""}</div>
           <div class="details">${p.hours?`<span><b>Hours</b> ${esc(p.hours)}</span>`:""}</div>
@@ -421,6 +433,8 @@ $("out").addEventListener("submit", async e => { const f = e.target.closest("for
   const ok = await postEdit({id:f.dataset.id, action:"addEmail", email:f.email.value, label:f.label.value}, "Email added");
   if(ok) render(); else b.disabled = false; });
 $("out").addEventListener("click", async e => { const gb = e.target.closest("[data-gone]"); if(gb){ setGone(gb); return; }
+  const fb = e.target.closest("[data-fav]"); if(fb){ const id = fb.dataset.fav, on = !favs.has(id); on ? favs.add(id) : favs.delete(id);
+    try{ localStorage.setItem("favs", JSON.stringify([...favs])); }catch(e){} drawTabs(); render(); toast(on ? "Added to favourites" : "Removed from favourites"); return; }
   const eb = e.target.closest("[data-edit]"); if(eb){ editing = eb.dataset.edit || null; render(); if(editing){ const f = document.querySelector("form.addmail input"); if(f) f.focus(); } return; }
   const rb = e.target.closest("[data-rmemail]"); if(rb){ rb.disabled = true; await postEdit({id:rb.dataset.id, action:"removeEmail", key:rb.dataset.rmemail}, "Email removed"); render(); return; }
   const mb = e.target.closest("[data-move]"); if(mb){ const it = mb.closest(".mailitem"), sibs = [...it.parentNode.querySelectorAll(".mailitem")]; mb.disabled = true;
@@ -444,6 +458,15 @@ $("labels").innerHTML = LABELS.map(l => `<option value="${l}">`).join("");
 initMap();
 fillKinds();
 render();
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SR){ const mic = $("mic"); mic.hidden = false; let rec = null;
+  mic.addEventListener("click", () => { if(rec){ rec.stop(); return; }
+    rec = new SR(); rec.lang = "en-AU"; rec.interimResults = true; rec.maxAlternatives = 1;
+    mic.classList.add("live"); toast("Listening… say a pharmacy or town");
+    rec.onresult = e => { $("q").value = [...e.results].map(r => r[0].transcript).join(" ").replace(/[.?!]+$/, "").trim(); $("q").dispatchEvent(new Event("input", {bubbles:true})); };
+    rec.onerror = e => toast(e.error === "not-allowed" || e.error === "service-not-allowed" ? "Microphone access is blocked. Allow it in your browser settings." : e.error === "no-speech" ? "Did not hear anything. Try again." : "Voice search did not work. Try again.");
+    rec.onend = () => { rec = null; mic.classList.remove("live"); };
+    try{ rec.start(); }catch(e){ rec = null; mic.classList.remove("live"); } }); }
 showWho();
 $("whoBtn").addEventListener("click", askWho);
 if(!who) askWho();
