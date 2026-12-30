@@ -36,6 +36,7 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
 header{padding:36px 0 20px}
 h1{font:700 clamp(1.7rem,4vw,2.5rem)/1.1 var(--display);margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
 .lede{max-width:65ch;color:var(--muted);margin:0}
+html{-webkit-text-size-adjust:100%}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:.92rem;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .bar{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
@@ -93,7 +94,42 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
-@media (max-width:760px){li.row{grid-template-columns:1fr}}
+#moreBtn{display:none;background:var(--surface);color:var(--ink);border-color:var(--line);white-space:nowrap}
+#moreBtn[aria-expanded="true"],#moreBtn.active{border-color:var(--accent);color:var(--accent)}
+.extra{display:contents}
+.sub a[href^="tel:"]{color:inherit}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:4px 0}
+@media (min-width:761px){details.more summary{display:none}}
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  header{padding:20px 0 12px}
+  h1{font-size:1.55rem}
+  .lede{font-size:.95rem}
+  .stats{gap:4px 16px;font-size:.86rem;margin-top:12px}
+  .bar{padding:8px 0}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 8px;padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;white-space:nowrap}
+  .controls{gap:8px}
+  input[type=search]{flex:1 1 0;min-width:0;font-size:16px}
+  #moreBtn{display:inline-flex;align-items:center}
+  .extra{display:none;flex:1 0 100%;flex-wrap:wrap;gap:8px;align-items:center}
+  .extra.open{display:flex}
+  .extra select{flex:1 1 140px;max-width:none;font-size:16px}
+  .extra button{flex:1 1 140px}
+  label.chk{flex:1 0 100%;padding:4px 0}
+  label.chk input{width:20px;height:20px}
+  #map{height:260px}
+  li.row{grid-template-columns:1fr;padding:14px;gap:12px}
+  .name{font-size:1.05rem}
+  button.ghost{padding:9px 13px;font-size:.86rem}
+  label.conf{padding:6px 0;font-size:.88rem}
+  label.conf input{width:20px;height:20px}
+  .email{font-size:.92rem}
+  h2{margin:20px 0 8px}
+  footer{padding:24px 0 40px}
+  #toast{bottom:calc(16px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);text-align:center}
+}
 </style>
 </head>
 <body>
@@ -108,17 +144,20 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px;max-width:70ch}
 <div class="tabs" role="group" aria-label="Show" id="tabs"></div>
 <div class="controls">
   <input type="search" id="q" placeholder="Search: try &quot;terry white atherton&quot;, &quot;mt garnet&quot;, &quot;4875&quot; or a phone number" aria-label="Search the directory" autocomplete="off" spellcheck="false">
+  <button type="button" id="moreBtn" aria-expanded="false" aria-controls="extra">Filters</button>
+  <div class="extra" id="extra">
   <select id="area" aria-label="Area"></select>
   <select id="kind" aria-label="Type"></select>
   <label class="chk"><input type="checkbox" id="onlyEmail"> Has email</label>
   <button id="copyEmails" type="button">Copy shown emails</button>
   <button id="copyCsv" type="button">Copy shown as CSV</button>
+  </div>
 </div></div></div>
 <div class="wrap" id="main">
  <div id="mapwrap">
   <div id="map" role="region" aria-label="Map of pharmacies and health centres"></div>
   <div class="legend" id="legend"></div>
-  <p class="mapnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
+  <p class="mapnote" id="pinnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
   <p class="mapnote">Search tips: words can be in any order and partly typed; small typos and short forms such as "st", "mt", "TWC", "CW", "TI" and "PHCC" work. Press <kbd>/</kbd> to jump to the search box.</p>
   <p class="mapnote">"YM confirmed" marks a pharmacy email or address that YM has confirmed.</p>
   <p class="mapnote" id="confnote">Tick "Confirmed by phone" once you have rung and checked an email or postal address. Ticks are shared: everyone who opens this page sees them.</p>
@@ -173,17 +212,27 @@ async function setTick(box){
 let shown = [], map = null; const pins = new Map();
 function initMap(){
   if(!window.L){ $("map").innerHTML = '<p class="empty">The map could not load. The list below still works.</p>'; return; }
-  map = L.map("map", {scrollWheelZoom:false});
+  map = L.map("map", {scrollWheelZoom:false, dragging: !L.Browser.mobile});
+  if(L.Browser.mobile) $("pinnote").textContent += " On a phone, use two fingers to move or zoom the map.";
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
   DATA.forEach((p,i) => { if(!p.lat) return;
     const m = L.circleMarker([p.lat,p.lng], {radius:7, color:"#fff", weight:2, fillColor: KINDS[p.kind] || "#0b6b5d", fillOpacity:1});
-    m.bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.kind)}<br>${esc(streetLine(p))}${p.phone?`<br>${esc(p.phone)}`:""}${p.email?`<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}<br><a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a>`);
+    m.bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.kind)}<br>${esc(streetLine(p))}${p.phone?`<br>${esc(p.phone)}`:""}${p.email?`<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}<br><a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Open in Google Maps</a>`, {maxWidth: Math.min(300, window.innerWidth - 70)});
     m.bindTooltip(p.name); pins.set(i,m); });
 }
 function syncMap(){ if(!map) return; const pts=[];
   pins.forEach((m,i) => { const on = shown.includes(DATA[i]); on ? m.addTo(map) : m.remove(); if(on) pts.push(m.getLatLng()); });
   if(pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.08), {maxZoom:15}); }
 const search = makeSearch(DATA);
+const narrow = window.matchMedia("(max-width:760px)");
+const telOf = s => String(s).replace(/\D/g,"").slice(0,10);
+if(narrow.matches) $("q").placeholder = "Search name, town, phone or email";
+narrow.addEventListener("change", () => render());
+let openedAt = 0;
+$("moreBtn").addEventListener("click", () => { const open = $("extra").classList.toggle("open"); $("moreBtn").setAttribute("aria-expanded", open); openedAt = window.scrollY; });
+window.addEventListener("scroll", () => { // on a phone, fold the filters away once the reader scrolls on, so the sticky bar stays small
+  if(narrow.matches && $("extra").classList.contains("open") && Math.abs(window.scrollY - openedAt) > 160 && !$("extra").contains(document.activeElement)){
+    $("extra").classList.remove("open"); $("moreBtn").setAttribute("aria-expanded", "false"); } }, {passive:true});
 let hlRe = null;
 const hl = s => { s = String(s ?? ""); if(!hlRe) return esc(s); return s.split(hlRe).map((part,i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join(""); };
 function fillKinds(){ const inTab = TABS.find(t => t[0]===tab)[2], cur = $("kind").value;
@@ -196,6 +245,8 @@ function render(){
   hlRe = found && found.tokens.length ? new RegExp("(" + found.tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a,b) => b.length-a.length).join("|") + ")", "ig") : null;
   shown = DATA.filter((p,i) => inTab(p) && (!area || p.area === area) && (!kind || p.kind === kind) && (!oe || p.email) && (!found || found.hits.has(i)));
   if(found) shown.sort((a,b) => found.hits.get(DATA.indexOf(b)) - found.hits.get(DATA.indexOf(a)) || a.name.localeCompare(b.name));
+  const nf = (area?1:0) + (kind?1:0) + (oe?1:0);
+  $("moreBtn").textContent = nf ? `Filters (${nf})` : "Filters"; $("moreBtn").classList.toggle("active", nf > 0);
   $("main").classList.toggle("searching", !!found);
   $("count").textContent = found ? `${shown.length} ${shown.length===1?"match":"matches"} for "${q}", best first` : `Showing ${shown.length} of ${DATA.length}`;
   syncMap();
@@ -207,8 +258,9 @@ function render(){
       <li class="row">
         <div class="cell"><div><span class="name">${hl(p.name)}</span></div>
           <div class="kind">${dot(p.kind)}${esc(p.kind)}</div>
-          <div class="sub">${hl(p.suburb)} ${hl(p.postcode)}${p.phone?` · ${hl(p.phone)}`:""}${found?` · ${esc(p.area)}`:""}</div>
-          <div class="details">${p.hours?`<span><b>Hours</b> ${esc(p.hours)}</span>`:""}${(p.details||[]).map(([k,v])=>`<span><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</div>
+          <div class="sub">${hl(p.suburb)} ${hl(p.postcode)}${p.phone?` · <a href="tel:${esc(telOf(p.phone))}">${hl(p.phone)}</a>`:""}${found?` · ${esc(p.area)}`:""}</div>
+          <div class="details">${p.hours?`<span><b>Hours</b> ${esc(p.hours)}</span>`:""}</div>
+          ${p.details?`<details class="more"${narrow.matches?"":" open"}><summary>More details</summary><div class="details">${p.details.map(([k,v])=>`<span><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</div></details>`:""}
           ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}</div>
         <div class="cell"><div><span class="k">Email</span>${p.email
           ? `<div class="line"><a class="email" href="mailto:${esc(p.email)}">${hl(p.email)}</a><button class="ghost" data-copy="e${i}" type="button">Copy</button></div>${confBox(p,"email")}`
