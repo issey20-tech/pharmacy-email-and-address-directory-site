@@ -855,45 +855,6 @@
   "source": "Supplied list (Pharmacy Directory sheet)"
  },
  {
-  "name": "Cairns Express Pharmacy",
-  "area": "Cairns City and North",
-  "street": "60 McLeod Street",
-  "suburb": "Cairns City",
-  "postcode": "4870",
-  "phone": "07 4031 4326",
-  "email": "expresspharmacy@qrxgroup.com.au",
-  "website": null,
-  "source": "https://www.healthdirect.gov.au/australian-health-services/23023840/cairns-express-pharmacy/services/cairns-4870-60-mcleod-street",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/23023840/cairns-express-pharmacy/services/cairns-4870-60-mcleod-street",
-  "kind": "Community Pharmacy"
- },
- {
-  "name": "Alive Pharmacy Abbott Street",
-  "area": "Cairns City and North",
-  "street": "119 Abbott Street",
-  "suburb": "Cairns City",
-  "postcode": "4870",
-  "phone": "07 4041 0228",
-  "email": "cairnsabbott@alivepharmacy.com.au",
-  "website": "https://www.alivepharmacy.com.au",
-  "source": "https://www.yellowpages.com.au/qld/cairns/alive-pharmacy-14962014-listing.html",
-  "email_source": "https://www.whereis.com/qld/cairns-4870/yellowId-14962014",
-  "kind": "Community Pharmacy"
- },
- {
-  "name": "Botanical Chemist Cairns",
-  "area": "Cairns City and North",
-  "street": "The Pier, 1 Pier Point Road",
-  "suburb": "Cairns City",
-  "postcode": "4870",
-  "phone": "07 4059 0077",
-  "email": null,
-  "website": "https://www.botanicalchemist.com.au",
-  "source": "https://www.yelp.com/biz/botanical-chemist-cairns-cairns",
-  "email_source": null,
-  "kind": "Community Pharmacy"
- },
- {
   "name": "Wildleaf Dispensary Cairns",
   "area": "Cairns City and North",
   "street": "Shop 5, 321 Sheridan Street (cnr Smith Street)",
