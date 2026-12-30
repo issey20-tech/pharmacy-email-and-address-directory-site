@@ -14,11 +14,6 @@
   "lng": 145.77209,
   "precision": "address"
  },
- "TerryWhite Chemmart McLeod St": {
-  "lat": -16.92533,
-  "lng": 145.77347,
-  "precision": "address"
- },
  "Cairns Express Pharmacy": {
   "lat": -16.9191,
   "lng": 145.76816,
@@ -54,11 +49,6 @@
   "lng": 145.75932,
   "precision": "address"
  },
- "TerryWhite Chemmart North Cairns": {
-  "lat": -16.91049,
-  "lng": 145.76259,
-  "precision": "address"
- },
  "Cairns Medical Centre Pharmacy": {
   "lat": -16.92429,
   "lng": 145.76546,
@@ -74,24 +64,9 @@
   "lng": 145.75351,
   "precision": "address"
  },
- "Optimal Pharmacy Plus Raintrees": {
-  "lat": -16.92547,
-  "lng": 145.74006,
-  "precision": "address"
- },
- "WholeLife Pharmacy & Healthfoods Pease St": {
-  "lat": -16.91452,
-  "lng": 145.74175,
-  "precision": "address"
- },
  "Stratford Village Pharmacy": {
   "lat": -16.87538,
   "lng": 145.73367,
-  "precision": "address"
- },
- "WholeLife Pharmacy & Healthfoods Redlynch": {
-  "lat": -16.89098,
-  "lng": 145.69968,
   "precision": "address"
  },
  "Priceline Pharmacy Smithfield": {
@@ -107,11 +82,6 @@
  "Alive Pharmacy Warehouse Smithfield Doctors": {
   "lat": -16.83326,
   "lng": 145.69547,
-  "precision": "street"
- },
- "TerryWhite Chemmart Marlin Coast Smithfield": {
-  "lat": -16.82001,
-  "lng": 145.69421,
   "precision": "street"
  },
  "Yorkeys Knob Pharmacy": {
@@ -144,29 +114,9 @@
   "lng": 145.63533,
   "precision": "address"
  },
- "Infinity Pharmacy Earlville Upper": {
-  "lat": -16.94345,
-  "lng": 145.73985,
-  "precision": "address"
- },
  "Infinity Pharmacy Earlville Lower": {
   "lat": -16.94345,
   "lng": 145.73985,
-  "precision": "address"
- },
- "WholeLife Pharmacy & Healthfoods Barr St": {
-  "lat": -16.94542,
-  "lng": 145.73742,
-  "precision": "address"
- },
- "TerryWhite Chemmart Woree": {
-  "lat": -16.95584,
-  "lng": 145.74748,
-  "precision": "address"
- },
- "Alive Pharmacy Warehouse Mt Sheridan": {
-  "lat": -16.98857,
-  "lng": 145.74042,
   "precision": "address"
  },
  "Mount Sheridan Pharmacy": {
@@ -179,34 +129,14 @@
   "lng": 145.74228,
   "precision": "street"
  },
- "TerryWhite Chemmart Edmonton": {
-  "lat": -17.01536,
-  "lng": 145.72215,
-  "precision": "address"
- },
  "Alive Pharmacy Warehouse Edmonton": {
   "lat": -17.01928,
   "lng": 145.74365,
   "precision": "address"
  },
- "Discount Drug Store Gordonvale": {
-  "lat": -17.08496,
-  "lng": 145.77062,
-  "precision": "address"
- },
  "Gordonvale Community Pharmacy": {
   "lat": -17.09181,
   "lng": 145.79005,
-  "precision": "address"
- },
- "Babinda Pharmacy": {
-  "lat": -17.34487,
-  "lng": 145.91416,
-  "precision": "address"
- },
- "Yarrabah Pharmacy": {
-  "lat": -16.93161,
-  "lng": 145.87766,
   "precision": "address"
  },
  "Cairns Hospital Pharmacy": {
@@ -247,21 +177,6 @@
  "Amaroo Medical Pharmacy": {
   "lat": -16.99634,
   "lng": 145.44053,
-  "precision": "address"
- },
- "TerryWhite Chemmart Atherton": {
-  "lat": -17.26523,
-  "lng": 145.47619,
-  "precision": "address"
- },
- "Tablelands Discount Drug Store": {
-  "lat": -17.26254,
-  "lng": 145.47829,
-  "precision": "address"
- },
- "Atherton WholeLife Pharmacy & Healthfoods": {
-  "lat": -17.2675,
-  "lng": 145.47383,
   "precision": "address"
  },
  "Yungaburra Pharmacy": {
@@ -324,11 +239,6 @@
   "lng": 146.02537,
   "precision": "address"
  },
- "Rothnies Pharmacy": {
-  "lat": -17.52415,
-  "lng": 146.03102,
-  "precision": "address"
- },
  "Innisfail Soul Pattinson Chemist": {
   "lat": -17.52396,
   "lng": 146.0243,
@@ -359,24 +269,9 @@
   "lng": 145.92506,
   "precision": "address"
  },
- "Chillagoe Primary Health Centre": {
-  "lat": -17.14984,
-  "lng": 144.52746,
-  "precision": "address"
- },
- "Cow Bay Primary Health Centre": {
-  "lat": -16.20284,
-  "lng": 145.40642,
-  "precision": "address"
- },
  "Croydon Primary Health Centre": {
   "lat": -18.20705,
   "lng": 142.24114,
-  "precision": "address"
- },
- "Dimbulah Primary Health Centre": {
-  "lat": -17.14738,
-  "lng": 145.10699,
   "precision": "address"
  },
  "Forsayth Primary Health Centre": {
@@ -389,34 +284,164 @@
   "lng": 143.54934,
   "precision": "suburb"
  },
- "Malanda Primary Health Centre": {
-  "lat": -17.35343,
-  "lng": 145.59363,
+ "Calanna TerryWhite Chemmart Atherton": {
+  "lat": -17.26523,
+  "lng": 145.47619,
+  "precision": "address"
+ },
+ "Tablelands Discount Drug Store / Atherton Drug Store": {
+  "lat": -17.26254,
+  "lng": 145.47829,
+  "precision": "address"
+ },
+ "WholeLife Pharmacy and Healthfoods Atherton": {
+  "lat": -17.2675,
+  "lng": 145.47383,
+  "precision": "address"
+ },
+ "Babinda Health Centre Pharmacy": {
+  "lat": -17.34487,
+  "lng": 145.91416,
+  "precision": "address"
+ },
+ "Calanna TerryWhite Chemmart McLeod Street": {
+  "lat": -16.92533,
+  "lng": 145.77347,
+  "precision": "address"
+ },
+ "Calanna TerryWhite Chemmart North Cairns": {
+  "lat": -16.91049,
+  "lng": 145.76259,
+  "precision": "address"
+ },
+ "Priceline Pharmacy Earlville Upper": {
+  "lat": -16.94345,
+  "lng": 145.73985,
+  "precision": "address"
+ },
+ "WholeLife Pharmacy and Healthfoods Barr St": {
+  "lat": -16.94542,
+  "lng": 145.73742,
+  "precision": "address"
+ },
+ "Calanna TerryWhite Chemmart Edmonton": {
+  "lat": -17.01536,
+  "lng": 145.72215,
+  "precision": "address"
+ },
+ "Gordonvale Discount Drug Store": {
+  "lat": -17.08496,
+  "lng": 145.77062,
+  "precision": "address"
+ },
+ "Rothnies Pharmacy Innisfail": {
+  "lat": -17.52415,
+  "lng": 146.03102,
+  "precision": "address"
+ },
+ "WholeLife Pharmacy and Healthfoods Pease St": {
+  "lat": -16.91452,
+  "lng": 145.74175,
+  "precision": "address"
+ },
+ "Optimal Pharmacy+ Raintrees": {
+  "lat": -16.92547,
+  "lng": 145.74006,
+  "precision": "address"
+ },
+ "Alive Pharmacy Warehouse Mount Sheridan": {
+  "lat": -16.98857,
+  "lng": 145.74042,
+  "precision": "address"
+ },
+ "Redlynch WholeLife Pharmacy & Healthfoods": {
+  "lat": -16.89098,
+  "lng": 145.69968,
+  "precision": "address"
+ },
+ "Calanna TerryWhite Chemmart Marlin Coast": {
+  "lat": -16.82001,
+  "lng": 145.69421,
   "precision": "street"
  },
- "Millaa Millaa Primary Health Centre": {
-  "lat": -17.51279,
-  "lng": 145.61079,
+ "Calanna TerryWhite Chemmart Woree": {
+  "lat": -16.95584,
+  "lng": 145.74748,
   "precision": "address"
  },
- "Mount Garnet Primary Health Centre": {
-  "lat": -17.67855,
-  "lng": 145.11359,
+ "Alive Pharmacy Yarrabah": {
+  "lat": -16.93161,
+  "lng": 145.87766,
+  "precision": "address"
+ },
+ "Bamaga Pharmacy": {
+  "lat": -10.88941,
+  "lng": 142.38786,
   "precision": "street"
  },
- "Ravenshoe Primary Health Centre": {
-  "lat": -17.60736,
-  "lng": 145.48225,
+ "Cardwell Pharmacy": {
+  "lat": -18.26569,
+  "lng": 146.02774,
+  "precision": "street"
+ },
+ "Vitality Pharmacy Warehouse Cooktown": {
+  "lat": -15.46929,
+  "lng": 145.24921,
   "precision": "address"
  },
- "Cairns North Community Health": {
-  "lat": -16.90182,
-  "lng": 145.75612,
+ "Thursday Island Pharmacy": {
+  "lat": -10.58354,
+  "lng": 142.21849,
   "precision": "address"
+ },
+ "Northpharm Weipa Pharmacy": {
+  "lat": -12.6391,
+  "lng": 141.86354,
+  "precision": "street"
+ },
+ "Babinda Multi-Purpose Health Service": {
+  "lat": -17.34413,
+  "lng": 145.91534,
+  "precision": "street"
+ },
+ "Cairns Hospital": {
+  "lat": -16.90419,
+  "lng": 145.75775,
+  "precision": "suburb"
  },
  "Edmonton Community Health Centre": {
   "lat": -17.00372,
   "lng": 145.7337,
+  "precision": "address"
+ },
+ "Cairns North Community Health Centre": {
+  "lat": -16.90182,
+  "lng": 145.75612,
+  "precision": "address"
+ },
+ "Cairns South Health Facility": {
+  "lat": -17.01789,
+  "lng": 145.72466,
+  "precision": "street"
+ },
+ "Mookai Rosie Bi-Bayan": {
+  "lat": -17.01487,
+  "lng": 145.74283,
+  "precision": "address"
+ },
+ "Wuchopperen Health Service - Edmonton": {
+  "lat": -17.01941,
+  "lng": 145.74382,
+  "precision": "address"
+ },
+ "Gordonvale Hospital": {
+  "lat": -17.09181,
+  "lng": 145.79005,
+  "precision": "street"
+ },
+ "Wuchopperen Health Service - Manoora (main)": {
+  "lat": -16.92353,
+  "lng": 145.73544,
   "precision": "address"
  },
  "Smithfield Community Health Centre": {
@@ -424,19 +449,314 @@
   "lng": 145.69535,
   "precision": "address"
  },
- "Jumbun Community Health Centre": {
-  "lat": -18.12732,
-  "lng": 145.7991,
+ "Gurriny Yealamucka Health Service": {
+  "lat": -16.93161,
+  "lng": 145.87766,
   "precision": "address"
+ },
+ "Yarrabah Emergency Service": {
+  "lat": -16.93161,
+  "lng": 145.87766,
+  "precision": "address"
+ },
+ "Boigu Island Primary Health Care Centre": {
+  "lat": -9.25944,
+  "lng": 142.21277,
+  "precision": "suburb"
+ },
+ "Dauan Island Primary Health Care Centre": {
+  "lat": -9.42333,
+  "lng": 142.53944,
+  "precision": "suburb"
+ },
+ "Saibai Island Primary Health Care Centre": {
+  "lat": -9.39694,
+  "lng": 142.69888,
+  "precision": "suburb"
+ },
+ "Iama (Yam) Island Primary Health Care Centre": {
+  "lat": -9.90111,
+  "lng": 142.77417,
+  "precision": "suburb"
+ },
+ "Masig (Yorke) Island Primary Health Care Centre": {
+  "lat": -9.75156,
+  "lng": 143.4149,
+  "precision": "address"
+ },
+ "Poruma Island Primary Health Care Centre": {
+  "lat": -10.05028,
+  "lng": 143.06944,
+  "precision": "suburb"
+ },
+ "Warraber Island Primary Health Care Centre": {
+  "lat": -10.20807,
+  "lng": 142.8246,
+  "precision": "suburb"
+ },
+ "Erub (Darnley) Island Primary Health Care Centre": {
+  "lat": -9.585,
+  "lng": 143.76999,
+  "precision": "suburb"
+ },
+ "Mer (Murray) Island Primary Health Care Centre": {
+  "lat": -9.91722,
+  "lng": 144.05167,
+  "precision": "suburb"
+ },
+ "Ugar (Stephen) Island Primary Health Care Centre": {
+  "lat": -9.50765,
+  "lng": 143.54557,
+  "precision": "suburb"
+ },
+ "Atherton Hospital": {
+  "lat": -17.26519,
+  "lng": 145.48325,
+  "precision": "street"
+ },
+ "Wuchopperen Midin Atherton (satellite)": {
+  "lat": -17.26649,
+  "lng": 145.4745,
+  "precision": "street"
+ },
+ "Chillagoe Primary Health Centre": {
+  "lat": -17.14984,
+  "lng": 144.52746,
+  "precision": "address"
+ },
+ "Dimbulah Primary Health Centre": {
+  "lat": -17.14753,
+  "lng": 145.11316,
+  "precision": "street"
+ },
+ "Herberton Hospital": {
+  "lat": -17.38978,
+  "lng": 145.38694,
+  "precision": "suburb"
+ },
+ "Malanda Primary Health Centre": {
+  "lat": -17.35322,
+  "lng": 145.59197,
+  "precision": "suburb"
+ },
+ "Mareeba Hospital": {
+  "lat": -16.98774,
+  "lng": 145.42494,
+  "precision": "address"
+ },
+ "Mulungu Aboriginal Corporation Primary Health Care Service": {
+  "lat": -16.98774,
+  "lng": 145.42218,
+  "precision": "address"
+ },
+ "Lotus Glen Offender Health Service": {
+  "lat": -17.11204,
+  "lng": 145.36273,
+  "precision": "suburb"
+ },
+ "Millaa Millaa Primary Health Centre": {
+  "lat": -17.51166,
+  "lng": 145.61367,
+  "precision": "street"
+ },
+ "Mount Garnet Primary Health Centre": {
+  "lat": -17.67855,
+  "lng": 145.11359,
+  "precision": "street"
+ },
+ "Mamu Health Service - Ravenshoe": {
+  "lat": -17.60597,
+  "lng": 145.48231,
+  "precision": "address"
+ },
+ "Ravenshoe Primary Health Centre": {
+  "lat": -17.60667,
+  "lng": 145.48235,
+  "precision": "suburb"
+ },
+ "Innisfail Hospital": {
+  "lat": -17.52025,
+  "lng": 146.0297,
+  "precision": "address"
+ },
+ "Mamu Health Service - Innisfail (main)": {
+  "lat": -17.52255,
+  "lng": 146.02775,
+  "precision": "address"
+ },
+ "Jumbun Community Health Centre": {
+  "lat": -18.12671,
+  "lng": 145.79952,
+  "precision": "suburb"
  },
  "Mission Beach Community Health Centre": {
-  "lat": -17.895,
-  "lng": 146.09456,
+  "lat": -17.88222,
+  "lng": 146.09129,
+  "precision": "street"
+ },
+ "Tully Hospital": {
+  "lat": -17.9278,
+  "lng": 145.92489,
   "precision": "address"
  },
- "Cairns South Health Facility": {
-  "lat": -17.01789,
-  "lng": 145.72466,
+ "Cow Bay Primary Health Centre": {
+  "lat": -16.20284,
+  "lng": 145.40642,
   "precision": "address"
+ },
+ "Mossman Multi-Purpose Health Service": {
+  "lat": -16.46386,
+  "lng": 145.36942,
+  "precision": "address"
+ },
+ "Apunipima Mossman Gorge Primary Care Centre": {
+  "lat": -16.47583,
+  "lng": 145.34084,
+  "precision": "address"
+ },
+ "Wujal Wujal Primary Health Centre": {
+  "lat": -15.94462,
+  "lng": 145.31676,
+  "precision": "address"
+ },
+ "Apunipima Coen Health Centre": {
+  "lat": -13.94332,
+  "lng": 143.20239,
+  "precision": "address"
+ },
+ "Coen Primary Health Care Centre / Community Health Clinic": {
+  "lat": -13.94485,
+  "lng": 143.20099,
+  "precision": "address"
+ },
+ "Cooktown Multi-Purpose Health Service": {
+  "lat": -15.47772,
+  "lng": 145.25039,
+  "precision": "address"
+ },
+ "Hope Vale Primary Health Care Centre": {
+  "lat": -15.29318,
+  "lng": 145.10047,
+  "precision": "street"
+ },
+ "Hope Vale Wellbeing Centre (Apunipima)": {
+  "lat": -15.2952,
+  "lng": 145.10562,
+  "precision": "street"
+ },
+ "Laura Primary Health Care Centre": {
+  "lat": -15.55933,
+  "lng": 144.44658,
+  "precision": "address"
+ },
+ "Lockhart River Hospital / PHCC": {
+  "lat": -12.78735,
+  "lng": 143.30591,
+  "precision": "suburb"
+ },
+ "Apunipima Aurukun Primary Health Care Centre": {
+  "lat": -13.35504,
+  "lng": 141.72835,
+  "precision": "address"
+ },
+ "Aurukun Primary Health Care Centre": {
+  "lat": -13.35504,
+  "lng": 141.72835,
+  "precision": "address"
+ },
+ "Kowanyama Primary Health Care Centre": {
+  "lat": -15.47599,
+  "lng": 141.74662,
+  "precision": "street"
+ },
+ "Apunipima Mapoon Outreach": {
+  "lat": -12.01906,
+  "lng": 141.90251,
+  "precision": "suburb"
+ },
+ "Mapoon Primary Health Care Centre": {
+  "lat": -12.01906,
+  "lng": 141.90251,
+  "precision": "suburb"
+ },
+ "Weipa Primary Health Care Centre": {
+  "lat": -12.64472,
+  "lng": 141.86013,
+  "precision": "address"
+ },
+ "Pormpuraaw Primary Health Care Centre": {
+  "lat": -14.90033,
+  "lng": 141.6218,
+  "precision": "address"
+ },
+ "Weipa Hospital": {
+  "lat": -12.63294,
+  "lng": 141.87696,
+  "precision": "suburb"
+ },
+ "Bamaga Hospital": {
+  "lat": -10.91494,
+  "lng": 142.37748,
+  "precision": "address"
+ },
+ "Bamaga Primary Health Care Centre": {
+  "lat": -10.88941,
+  "lng": 142.38786,
+  "precision": "address"
+ },
+ "Injinoo Primary Health Care Centre": {
+  "lat": -10.89659,
+  "lng": 142.33877,
+  "precision": "suburb"
+ },
+ "Seisia Primary Health Care Centre": {
+  "lat": -10.84645,
+  "lng": 142.36764,
+  "precision": "suburb"
+ },
+ "Hammond Island Primary Health Care Centre": {
+  "lat": -10.55496,
+  "lng": 142.21772,
+  "precision": "suburb"
+ },
+ "Horn Island Primary Health Care Clinic": {
+  "lat": -10.59526,
+  "lng": 142.24902,
+  "precision": "address"
+ },
+ "Thursday Island Hospital": {
+  "lat": -10.58789,
+  "lng": 142.21116,
+  "precision": "address"
+ },
+ "Thursday Island Primary Health Care Centre": {
+  "lat": -10.58357,
+  "lng": 142.21968,
+  "precision": "address"
+ },
+ "Torres Health Indigenous Corporation": {
+  "lat": -10.58479,
+  "lng": 142.21466,
+  "precision": "street"
+ },
+ "Badu Island Primary Health Care Centre": {
+  "lat": -10.1631,
+  "lng": 142.16643,
+  "precision": "address"
+ },
+ "Mabuiag Island Primary Health Care Centre": {
+  "lat": -9.95778,
+  "lng": 142.17445,
+  "precision": "suburb"
+ },
+ "Kubin Primary Health Care Centre": {
+  "lat": -10.23528,
+  "lng": 142.21718,
+  "precision": "address"
+ },
+ "St Pauls Primary Health Care Centre": {
+  "lat": -10.20672,
+  "lng": 142.28081,
+  "precision": "street"
  }
 }

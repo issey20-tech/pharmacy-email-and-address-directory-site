@@ -1,37 +1,2610 @@
 [
  {
+  "name": "Babinda Multi-Purpose Health Service",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cairns South",
+  "street": "Munro St",
+  "suburb": "Babinda",
+  "postcode": "4861",
+  "locality": "Babinda",
+  "phone": "07 4067 2200",
+  "email": null,
+  "hours": "24/7 (ED); community services Mon-Fri",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "MPHS (small hospital + community)"
+   ],
+   [
+    "Services",
+    "ED, inpatient, visiting clinicians, HACC"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by appointment"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Cairns Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cairns City and North",
+  "street": "165 The Esplanade",
+  "suburb": "Cairns North",
+  "postcode": "4870",
+  "locality": "Cairns North",
+  "phone": "07 4226 0000",
+  "email": null,
+  "hours": "24h ED",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - tertiary referral"
+   ],
+   [
+    "Services",
+    "Full-service tertiary (24h ED, ICU, surgical, maternity, oncology, mental health)"
+   ],
+   [
+    "After hours",
+    "Not publicly listed"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by appointment"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Edmonton Community Health Centre",
+  "kind": "Community Health Centre",
+  "area": "Cairns South",
+  "street": "10-12 Robert Rd",
+  "suburb": "Bentley Park",
+  "postcode": "4869",
+  "locality": "Bentley Park",
+  "phone": "07 4226 4900",
+  "email": "admin-cyandf-edmo@health.qld.gov.au",
+  "hours": "Mon-Fri 8:00am-4:30pm",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Community health centre"
+   ],
+   [
+    "Services",
+    "Community dental, child health, allied health"
+   ],
+   [
+    "After hours",
+    "Closed - go to Cairns Hospital ED"
+   ],
+   [
+    "Access",
+    "Appointment-based"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/edmonton-community-health-centre",
+  "postal": "PO Box 483",
+  "postal_suburb": "Edmonton",
+  "postal_postcode": "4869",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/edmonton-community-health-centre"
+ },
+ {
+  "name": "Cairns North Community Health Centre",
+  "kind": "Community Health Centre",
+  "area": "Cairns City and North",
+  "street": "381 Sheridan St",
+  "suburb": "Cairns North",
+  "postcode": "4870",
+  "locality": "Cairns North",
+  "phone": "07 4226 4333",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-4:30pm",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Community health centre"
+   ],
+   [
+    "Services",
+    "Child and family health, parenting programs, immunisations, dental"
+   ],
+   [
+    "After hours",
+    "Closed - go to Cairns Hospital ED"
+   ],
+   [
+    "Access",
+    "Appointment-based; some walk-in services"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "postal": "PO Box 1055",
+  "postal_suburb": "Cairns North",
+  "postal_postcode": "4870",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-north-community-health"
+ },
+ {
+  "name": "Cairns South Health Facility",
+  "kind": "Community Health Centre",
+  "area": "Cairns South",
+  "street": "21/55 Walker Rd",
+  "suburb": "Edmonton",
+  "postcode": "4869",
+  "locality": "Edmonton",
+  "phone": "07 4226 3651",
+  "email": "chhhs-cairnssouth@health.qld.gov.au",
+  "hours": "Mon-Fri 7:00am-4:00pm",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Community health facility"
+   ],
+   [
+    "Services",
+    "Community health, vaccinations, renal dialysis (6 days/week), disaster response"
+   ],
+   [
+    "After hours",
+    "Closed - go to Cairns Hospital ED"
+   ],
+   [
+    "Access",
+    "Walk-in for vaccinations; appointment for clinics"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-south-health-facility",
+  "postal": "PO Box 483",
+  "postal_suburb": "Edmonton",
+  "postal_postcode": "4869",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-south-health-facility"
+ },
+ {
+  "name": "Mookai Rosie Bi-Bayan",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cairns South",
+  "street": "15-17 Valda Cl",
+  "suburb": "Edmonton",
+  "postcode": "4869",
+  "locality": "Edmonton",
+  "phone": "07 4081 7500",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm; Sat-Sun 10:00am-3:00pm",
+  "details": [
+   [
+    "Operator",
+    "Mookai Rosie Bi-Bayan (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal women's & children's hostel/medical service"
+   ],
+   [
+    "Services",
+    "Maternal & child health support, accommodation for women & families travelling for care"
+   ],
+   [
+    "After hours",
+    "Closed"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander women, children, families travelling from remote communities"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Wuchopperen Health Service - Edmonton",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cairns South",
+  "street": "7 Stokes St",
+  "suburb": "Edmonton",
+  "postcode": "4869",
+  "locality": "Edmonton",
+  "phone": "07 4040 3100",
+  "email": null,
+  "hours": "Mon, Tue, Thu, Fri 8:00am-5:00pm; Wed 8:00am-3:00pm",
+  "details": [
+   [
+    "Operator",
+    "Wuchopperen Health Service (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal Community Controlled Health Service"
+   ],
+   [
+    "Services",
+    "Satellite GP clinic, primary care"
+   ],
+   [
+    "After hours",
+    "Closed - go to main Manoora site or Cairns Hospital ED"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community + family members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Gordonvale Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cairns South",
+  "street": "Gordon St",
+  "suburb": "Gordonvale",
+  "postcode": "4865",
+  "locality": "Gordonvale",
+  "phone": "07 4226 7211",
+  "email": null,
+  "hours": "24/7 (inpatient)",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - palliative care"
+   ],
+   [
+    "Services",
+    "Inpatient palliative care"
+   ],
+   [
+    "After hours",
+    "Refers to Cairns Hospital"
+   ],
+   [
+    "Access",
+    "By admission/referral only (palliative care)"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Wuchopperen Health Service - Manoora (main)",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cairns City and North",
+  "street": "6 Moignard St",
+  "suburb": "Manoora",
+  "postcode": "4870",
+  "locality": "Manoora",
+  "phone": "07 4080 1000",
+  "email": null,
+  "hours": "Mon, Tue, Thu, Fri 8:30am-5:00pm; Wed 8:30am-1:00pm",
+  "details": [
+   [
+    "Operator",
+    "Wuchopperen Health Service (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal Community Controlled Health Service"
+   ],
+   [
+    "Services",
+    "GP-led primary care, women's health, men's health, child health, chronic disease, mental health, dental"
+   ],
+   [
+    "After hours",
+    "Closed - call 13HEALTH or Cairns Hospital ED"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community + family members. No referral or appointment required for new clients."
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Smithfield Community Health Centre",
+  "kind": "Community Health Centre",
+  "area": "Cairns City and North",
+  "street": "16 Danbulan St",
+  "suburb": "Smithfield",
+  "postcode": "4878",
+  "locality": "Smithfield",
+  "phone": "07 4226 4800",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-4:30pm",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Community health centre"
+   ],
+   [
+    "Services",
+    "Child and family health, dental, immunisations"
+   ],
+   [
+    "After hours",
+    "Closed - go to Cairns Hospital ED"
+   ],
+   [
+    "Access",
+    "Appointment-based; Wednesday baby weighing 8-11:30am walk-in"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "postal": "PO Box 1010",
+  "postal_suburb": "Smithfield",
+  "postal_postcode": "4878",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/smithfield-community-health-centre"
+ },
+ {
+  "name": "Gurriny Yealamucka Health Service",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cairns South",
+  "street": "1 Bukki Rd",
+  "suburb": "Yarrabah",
+  "postcode": "4871",
+  "locality": "Yarrabah",
+  "phone": "07 4226 4100",
+  "email": null,
+  "hours": "Mon-Thu 8:00am-4:30pm; Fri 8:00am-4:00pm",
+  "details": [
+   [
+    "Operator",
+    "Gurriny Yealamucka (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal Community Controlled Health Service"
+   ],
+   [
+    "Services",
+    "GP-led primary care, chronic disease, mental health, child health, telehealth"
+   ],
+   [
+    "After hours",
+    "Closed - Yarrabah Emergency Service co-located 24/7"
+   ],
+   [
+    "Access",
+    "Yarrabah community members and families. No referral/appointment required."
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Yarrabah Emergency Service",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cairns South",
+  "street": "1 Bukki Rd",
+  "suburb": "Yarrabah",
+  "postcode": "4871",
+  "locality": "Yarrabah",
+  "phone": "07 4226 4285",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Emergency facility (small hospital)"
+   ],
+   [
+    "Services",
+    "24h emergency care"
+   ],
+   [
+    "After hours",
+    "24h"
+   ],
+   [
+    "Access",
+    "Walk-in emergency"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Boigu Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "Chambers St",
+  "suburb": "Boigu Island",
+  "postcode": "4875",
+  "locality": "Boigu Island",
+  "phone": "07 4069 4124",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Dauan Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Dauan Island",
+  "postcode": "4875",
+  "locality": "Dauan Island",
+  "phone": "07 4069 4252 (Saibai)",
+  "email": null,
+  "hours": "Limited hours",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Saibai Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "Hospital Dr",
+  "suburb": "Saibai Island",
+  "postcode": "4875",
+  "locality": "Saibai Island",
+  "phone": "07 4069 4252",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Iama (Yam) Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Iama Island",
+  "postcode": "4875",
+  "locality": "Iama Island",
+  "phone": "07 4090 1100 (regional cluster)",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Masig (Yorke) Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "115 Aous Rd",
+  "suburb": "Masig Island",
+  "postcode": "4875",
+  "locality": "Masig Island (Yorke Island)",
+  "phone": "07 4069 4296",
+  "email": null,
+  "hours": "Mon-Fri 8:30am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Poruma Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Poruma Island",
+  "postcode": "4875",
+  "locality": "Poruma Island (Coconut Island)",
+  "phone": "07 4090 1100 (regional cluster)",
+  "email": null,
+  "hours": "Limited hours",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Warraber Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Warraber Island",
+  "postcode": "4875",
+  "locality": "Warraber Island (Sue Island)",
+  "phone": "07 4090 1100 (regional cluster)",
+  "email": null,
+  "hours": "Limited hours",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Erub (Darnley) Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "Lot 64 Main St",
+  "suburb": "Erub Island",
+  "postcode": "4875",
+  "locality": "Erub Island (Darnley Island)",
+  "phone": "07 4090 1500",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Mer (Murray) Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Mer Island",
+  "postcode": "4875",
+  "locality": "Mer Island (Murray Island)",
+  "phone": "07 4090 1500 (Erub cluster)",
+  "email": null,
+  "hours": "Mon-Fri (call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Ugar (Stephen) Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Ugar Island",
+  "postcode": "4875",
+  "locality": "Ugar Island (Stephen Island)",
+  "phone": "07 4090 1500 (Erub cluster)",
+  "email": null,
+  "hours": "Limited hours",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Atherton Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Tablelands and Gulf",
+  "street": "Louise St",
+  "suburb": "Atherton",
+  "postcode": "4883",
+  "locality": "Atherton",
+  "phone": "07 4091 0211",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - regional"
+   ],
+   [
+    "Services",
+    "24h ED, surgery, paediatrics, oral health, outreach to surrounding towns"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Wuchopperen Midin Atherton (satellite)",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Tablelands and Gulf",
+  "street": "Atherton (verify address with main Wuchopperen office)",
+  "suburb": "Atherton",
+  "postcode": "",
+  "locality": "Atherton",
+  "phone": "07 4080 1000 (Wuchopperen main)",
+  "email": null,
+  "hours": "Limited days - call ahead",
+  "details": [
+   [
+    "Operator",
+    "Wuchopperen Health Service (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal Community Controlled Health Service"
+   ],
+   [
+    "Services",
+    "GP, primary care, chronic disease"
+   ],
+   [
+    "After hours",
+    "Refers to Atherton Hospital"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "addr": "Atherton (verify address with main Wuchopperen office)"
+ },
+ {
   "name": "Chillagoe Primary Health Centre",
   "kind": "Primary Health Care Centre",
   "area": "Tablelands and Gulf",
-  "street": "21 Hospital Avenue",
+  "street": "21 Hospital Ave",
   "suburb": "Chillagoe",
   "postcode": "4871",
+  "locality": "Chillagoe",
   "phone": "07 4094 7500",
   "email": "chillagoe.don@health.qld.gov.au",
-  "hours": "Mon-Fri 9am-12pm & 2pm-4pm; Sat-Sun 10am-12pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/chillagoe-primary-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/chillagoe-primary-health-centre",
+  "hours": "Mon-Fri 9:00am-12pm & 2:00pm-4:00pm; Sat-Sun 10:00am-12pm",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led, limited emergency, visiting GP, x-ray"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
   "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/chillagoe-primary-health-centre",
   "postal": "PO Box 4",
   "postal_suburb": "Chillagoe",
-  "postal_postcode": "4871"
+  "postal_postcode": "4871",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/chillagoe-primary-health-centre"
+ },
+ {
+  "name": "Dimbulah Primary Health Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Tablelands and Gulf",
+  "street": "Raleigh St",
+  "suburb": "Dimbulah",
+  "postcode": "4872",
+  "locality": "Dimbulah",
+  "phone": "07 4093 5300",
+  "email": null,
+  "hours": "Mon-Fri (limited hours - call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Outpatient clinics, community health"
+   ],
+   [
+    "After hours",
+    "Refers to Mareeba Hospital"
+   ],
+   [
+    "Access",
+    "Appointment-based"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "postal": "PO Box 148",
+  "postal_suburb": "Dimbulah",
+  "postal_postcode": "4872",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/dimbulah-primary-health-centre"
+ },
+ {
+  "name": "Herberton Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Tablelands and Gulf",
+  "street": "57 Sword St",
+  "suburb": "Herberton",
+  "postcode": "4887",
+  "locality": "Herberton",
+  "phone": "07 4096 3211",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - small rural"
+   ],
+   [
+    "Services",
+    "24h ED, aged care, inpatient"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Malanda Primary Health Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Tablelands and Gulf",
+  "street": "James St",
+  "suburb": "Malanda",
+  "postcode": "4885",
+  "locality": "Malanda",
+  "phone": "07 4096 8211",
+  "email": null,
+  "hours": "Mon-Fri (limited hours - call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Outpatient clinics, community health"
+   ],
+   [
+    "After hours",
+    "Refers to Atherton Hospital"
+   ],
+   [
+    "Access",
+    "Appointment-based"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/malanda-primary-health-centre"
+ },
+ {
+  "name": "Mareeba Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Tablelands and Gulf",
+  "street": "21 Lloyd St",
+  "suburb": "Mareeba",
+  "postcode": "4880",
+  "locality": "Mareeba",
+  "phone": "07 4092 9333",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - regional"
+   ],
+   [
+    "Services",
+    "24h ED, inpatient, visiting specialists"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Mulungu Aboriginal Corporation Primary Health Care Service",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Tablelands and Gulf",
+  "street": "162-164 Walsh St",
+  "suburb": "Mareeba",
+  "postcode": "4880",
+  "locality": "Mareeba",
+  "phone": "07 4086 9200",
+  "email": null,
+  "hours": "Mon-Thu 8:00am-5:00pm; Fri 8:00am-12:00pm",
+  "details": [
+   [
+    "Operator",
+    "Mulungu Aboriginal Corporation (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal Community Controlled Health Service"
+   ],
+   [
+    "Services",
+    "GP-led primary care, women's health, men's health, child health, chronic disease, mental health"
+   ],
+   [
+    "After hours",
+    "Refers to Mareeba Hospital ED"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community + family members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Lotus Glen Offender Health Service",
+  "kind": "Other Health Service",
+  "area": "Tablelands and Gulf",
+  "street": "1 McLeod River Rd",
+  "suburb": "Lotus Glen",
+  "postcode": "4871",
+  "locality": "Mareeba (Lotus Glen)",
+  "phone": "07 4093 5300",
+  "email": null,
+  "hours": "By facility schedule",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Correctional health service"
+   ],
+   [
+    "Services",
+    "Health services for inmates of Lotus Glen Correctional Centre"
+   ],
+   [
+    "After hours",
+    "On-site (correctional facility)"
+   ],
+   [
+    "Access",
+    "RESTRICTED - inmates only"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Millaa Millaa Primary Health Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Tablelands and Gulf",
+  "street": "Main St",
+  "suburb": "Millaa Millaa",
+  "postcode": "4886",
+  "locality": "Millaa Millaa",
+  "phone": "07 4097 1010",
+  "email": null,
+  "hours": "Mon-Fri (limited hours - call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Outpatient clinics, community health, palliative"
+   ],
+   [
+    "After hours",
+    "Refers to Atherton Hospital"
+   ],
+   [
+    "Access",
+    "Appointment-based"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/millaa-millaa-primary-health-centre"
+ },
+ {
+  "name": "Mount Garnet Primary Health Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Tablelands and Gulf",
+  "street": "Galena St",
+  "suburb": "Mount Garnet",
+  "postcode": "4872",
+  "locality": "Mount Garnet",
+  "phone": "07 4097 4800",
+  "email": "mtgarnetprimaryhealth@health.qld.gov.au",
+  "hours": "Mon-Fri 8:30am-4:00pm",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Primary health nurse clinic + visiting GP, mental health, telehealth"
+   ],
+   [
+    "After hours",
+    "Refers to Atherton Hospital"
+   ],
+   [
+    "Access",
+    "Walk-in nurse clinic; GP by appointment"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mount-garnet-4872-qld/mount-garnet-primary-health-centre/nurse-led-clinic/aa9413e7-c428-b3a2-d6e7-793dfc691adc",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mount-garnet-primary-health-centre"
+ },
+ {
+  "name": "Mamu Health Service - Ravenshoe",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Tablelands and Gulf",
+  "street": "41 Grigg St",
+  "suburb": "Ravenshoe",
+  "postcode": "4888",
+  "locality": "Ravenshoe",
+  "phone": "07 4043 5200",
+  "email": null,
+  "hours": "Mon-Thu 8:30am-5:00pm; Fri 8:30am-3:00pm",
+  "details": [
+   [
+    "Operator",
+    "Mamu Health Service (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal Community Controlled Health Service"
+   ],
+   [
+    "Services",
+    "GP, primary care, women's health"
+   ],
+   [
+    "After hours",
+    "Refers to Atherton Hospital"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Ravenshoe Primary Health Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Tablelands and Gulf",
+  "street": "Park St",
+  "suburb": "Ravenshoe",
+  "postcode": "4888",
+  "locality": "Ravenshoe",
+  "phone": "07 4097 6444",
+  "email": "ravenshoe-phc@health.qld.gov.au",
+  "hours": "Mon-Fri (limited hours - call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Outpatient clinics, community health"
+   ],
+   [
+    "After hours",
+    "Refers to Atherton Hospital"
+   ],
+   [
+    "Access",
+    "Appointment-based"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/ravenshoe-primary-health-centre",
+  "postal": "PO Box 61",
+  "postal_suburb": "Ravenshoe",
+  "postal_postcode": "4888",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/ravenshoe-primary-health-centre"
+ },
+ {
+  "name": "Innisfail Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cassowary Coast",
+  "street": "87 Rankin St",
+  "suburb": "Innisfail",
+  "postcode": "4860",
+  "locality": "Innisfail",
+  "phone": "07 4016 1411",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - regional"
+   ],
+   [
+    "Services",
+    "24h ED, visiting specialists, clinics"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Mamu Health Service - Innisfail (main)",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cassowary Coast",
+  "street": "10 Ernest St",
+  "suburb": "Innisfail",
+  "postcode": "4860",
+  "locality": "Innisfail",
+  "phone": "1800 765 966 / (07) 4061 5000",
+  "email": null,
+  "hours": "Mon-Thu 8:30am-5:00pm; Fri 8:30am-3:00pm",
+  "details": [
+   [
+    "Operator",
+    "Mamu Health Service (ACCHO)"
+   ],
+   [
+    "Service type",
+    "Aboriginal Community Controlled Health Service"
+   ],
+   [
+    "Services",
+    "GP, primary care, women's health, child health, chronic disease, mental health, mums and bubs"
+   ],
+   [
+    "After hours",
+    "Refers to Innisfail Hospital ED"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community (per recent reports - confirm with service)"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Jumbun Community Health Centre",
+  "kind": "Community Health Centre",
+  "area": "Cassowary Coast",
+  "street": "",
+  "suburb": "Jumbun via Tully",
+  "postcode": "4854",
+  "locality": "Jumbun",
+  "phone": "07 4068 4144 (Tully Hospital)",
+  "email": "cach@health.qld.gov.au",
+  "hours": "Limited days - call Tully Hospital",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Community health centre (remote)"
+   ],
+   [
+    "Services",
+    "Primary health for Jumbun Aboriginal Community"
+   ],
+   [
+    "After hours",
+    "Refers to Tully Hospital"
+   ],
+   [
+    "Access",
+    "Walk-in"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/jumbun-community-health-centre",
+  "postal": "C/- Cassowary Area Community Health, PO Box 2463",
+  "postal_suburb": "Innisfail",
+  "postal_postcode": "4860",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/jumbun-community-health-centre"
+ },
+ {
+  "name": "Mission Beach Community Health Centre",
+  "kind": "Community Health Centre",
+  "area": "Cassowary Coast",
+  "street": "Cassowary Dr",
+  "suburb": "Mission Beach",
+  "postcode": "4852",
+  "locality": "Mission Beach",
+  "phone": "07 4068 0303",
+  "email": "cach@health.qld.gov.au",
+  "hours": "Mon-Fri (limited hours - call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Community health centre"
+   ],
+   [
+    "Services",
+    "Community health, allied health, immunisations"
+   ],
+   [
+    "After hours",
+    "Refers to Tully or Innisfail Hospital"
+   ],
+   [
+    "Access",
+    "Appointment-based"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mission-beach-community-health-centre",
+  "postal": "PO Box 514",
+  "postal_suburb": "Mission Beach",
+  "postal_postcode": "4852",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mission-beach-community-health-centre"
+ },
+ {
+  "name": "Tully Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cassowary Coast",
+  "street": "17 Bryant St",
+  "suburb": "Tully",
+  "postcode": "4854",
+  "locality": "Tully",
+  "phone": "07 4068 4144",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - small regional"
+   ],
+   [
+    "Services",
+    "24h ED, inpatient, dental"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
  },
  {
   "name": "Cow Bay Primary Health Centre",
   "kind": "Primary Health Care Centre",
   "area": "Douglas",
-  "street": "69 Tea Tree Road",
+  "street": "69 Tea Tree Rd",
   "suburb": "Diwan",
   "postcode": "4873",
-  "phone": "07 4098 9900",
+  "locality": "Diwan (Cow Bay)",
+  "phone": "07 4098 9296",
   "email": null,
-  "hours": "Mon-Fri 8:30am-4pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cow-bay-primary-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cow-bay-primary-health-centre",
-  "email_source": null,
+  "hours": "Mon-Fri 8:30am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Child health, immunisations, adult health checks, mental health, weekly GP clinic, pathology"
+   ],
+   [
+    "After hours",
+    "Refers to Mossman MPHS"
+   ],
+   [
+    "Access",
+    "Appointment-based; weekly GP clinic"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
   "postal": "PMB 3",
   "postal_suburb": "Cape Tribulation",
-  "postal_postcode": "4873"
+  "postal_postcode": "4873",
+  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cow-bay-primary-health-centre"
+ },
+ {
+  "name": "Mossman Multi-Purpose Health Service",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Douglas",
+  "street": "9 Hospital St",
+  "suburb": "Mossman",
+  "postcode": "4873",
+  "locality": "Mossman",
+  "phone": "07 4084 1200",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Cairns & Hinterland HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "MPHS (hospital + community)"
+   ],
+   [
+    "Services",
+    "24h ED, inpatient, dental, allied health"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Apunipima Mossman Gorge Primary Care Centre",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Douglas",
+  "street": "4 Kankarr St",
+  "suburb": "Mossman Gorge",
+  "postcode": "4873",
+  "locality": "Mossman Gorge",
+  "phone": "07 4037 7380",
+  "email": null,
+  "hours": "Mon-Fri 8:30am-4:30pm (Tue closes 4:00pm)",
+  "details": [
+   [
+    "Operator",
+    "Apunipima Cape York Health Council (ACCHO)"
+   ],
+   [
+    "Service type",
+    "ACCHO Primary Care Centre"
+   ],
+   [
+    "Services",
+    "GP-led primary care, child health, women's health, chronic disease"
+   ],
+   [
+    "After hours",
+    "Refers to Mossman MPHS"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community + family members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Wujal Wujal Primary Health Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "100 Douglas St",
+  "suburb": "Wujal Wujal",
+  "postcode": "4895",
+  "locality": "Wujal Wujal",
+  "phone": "07 4083 9000",
+  "email": null,
+  "hours": "Mon-Fri (call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS, child health"
+   ],
+   [
+    "After hours",
+    "On-call from nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Apunipima Coen Health Centre",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "38 Regent St",
+  "suburb": "Coen",
+  "postcode": "4892",
+  "locality": "Coen",
+  "phone": "07 4037 7310",
+  "email": null,
+  "hours": "Mon-Fri 8:30am-4:30pm",
+  "details": [
+   [
+    "Operator",
+    "Apunipima Cape York Health Council (ACCHO)"
+   ],
+   [
+    "Service type",
+    "ACCHO Primary Health Centre"
+   ],
+   [
+    "Services",
+    "GP-led primary care, women's health, child health, chronic disease"
+   ],
+   [
+    "After hours",
+    "Refers to Coen PHCC"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community + family members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Coen Primary Health Care Centre / Community Health Clinic",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "2 Armbrust St",
+  "suburb": "Coen",
+  "postcode": "4892",
+  "locality": "Coen",
+  "phone": "07 4083 5900",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Cooktown Multi-Purpose Health Service",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "48 Hope St",
+  "suburb": "Cooktown",
+  "postcode": "4895",
+  "locality": "Cooktown",
+  "phone": "07 4043 0100",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "MPHS (hospital + community)"
+   ],
+   [
+    "Services",
+    "24h ED, inpatient, dental, allied health, RFDS hub"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Hope Vale Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "Aerodrome Rd",
+  "suburb": "Hope Vale",
+  "postcode": "4895",
+  "locality": "Hope Vale",
+  "phone": "07 4083 8100",
+  "email": null,
+  "hours": "24/7 (emergency); dispensing/clinic Mon-Fri",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre (24h)"
+   ],
+   [
+    "Services",
+    "24h emergency, primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "24h emergency"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Hope Vale Wellbeing Centre (Apunipima)",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "Thuppi St",
+  "suburb": "Hope Vale",
+  "postcode": "4895",
+  "locality": "Hope Vale",
+  "phone": "07 4037 7600",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-4:00pm",
+  "details": [
+   [
+    "Operator",
+    "Apunipima Cape York Health Council (ACCHO)"
+   ],
+   [
+    "Service type",
+    "ACCHO Wellbeing Centre"
+   ],
+   [
+    "Services",
+    "Mental health, social and emotional wellbeing, substance support"
+   ],
+   [
+    "After hours",
+    "Refers to Hope Vale PHCC"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Laura Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "1 Gladwell Ct",
+  "suburb": "Laura",
+  "postcode": "4871",
+  "locality": "Laura",
+  "phone": "07 4060 3320",
+  "email": null,
+  "hours": "Mon-Fri (call ahead)",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, visiting GP, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Lockhart River Hospital / PHCC",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "2 Paytam St",
+  "suburb": "Lockhart River",
+  "postcode": "4892",
+  "locality": "Lockhart River",
+  "phone": "07 4060 7155",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm; on-call after hours",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Primary care, emergency, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Apunipima Aurukun Primary Health Care Centre",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "810 Kang Kang Rd",
+  "suburb": "Aurukun",
+  "postcode": "4892",
+  "locality": "Aurukun",
+  "phone": "07 4037 7300",
+  "email": null,
+  "hours": "Mon-Thu 8:30am-4:30pm; Fri 8:30am-12:00pm",
+  "details": [
+   [
+    "Operator",
+    "Apunipima Cape York Health Council (ACCHO)"
+   ],
+   [
+    "Service type",
+    "ACCHO Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "GP-led primary care, women's health, child health, chronic disease, mental health"
+   ],
+   [
+    "After hours",
+    "Refers to Aurukun PHCC (TCHHS)"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community + family members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Aurukun Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "810 Kang Kang Rd",
+  "suburb": "Aurukun",
+  "postcode": "4892",
+  "locality": "Aurukun",
+  "phone": "07 4060 6700",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre (24h)"
+   ],
+   [
+    "Services",
+    "24h emergency, primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "24h emergency"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Kowanyama Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "Carrington St",
+  "suburb": "Kowanyama",
+  "postcode": "4892",
+  "locality": "Kowanyama",
+  "phone": "07 4083 7600",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre (24h)"
+   ],
+   [
+    "Services",
+    "24h emergency, primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "24h emergency"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Apunipima Kowanyama, Pormpuraaw outreach",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "Visiting via local PHCCs",
+  "suburb": "Kowanyama / Pormpuraaw",
+  "postcode": "",
+  "locality": "Kowanyama / Pormpuraaw",
+  "phone": "07 4037 7100 (Apunipima HQ)",
+  "email": null,
+  "hours": "Visiting service - call HQ for schedule",
+  "details": [
+   [
+    "Operator",
+    "Apunipima Cape York Health Council (ACCHO)"
+   ],
+   [
+    "Service type",
+    "ACCHO Outreach"
+   ],
+   [
+    "Services",
+    "GP outreach, women's health, child health"
+   ],
+   [
+    "After hours",
+    "Refers to local PHCC"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)",
+  "addr": "Visiting via local PHCCs"
+ },
+ {
+  "name": "Apunipima Mapoon Outreach",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Mapoon",
+  "postcode": "4874",
+  "locality": "Mapoon",
+  "phone": "07 4037 7370",
+  "email": null,
+  "hours": "Visiting service - call to check schedule",
+  "details": [
+   [
+    "Operator",
+    "Apunipima Cape York Health Council (ACCHO)"
+   ],
+   [
+    "Service type",
+    "ACCHO Outreach"
+   ],
+   [
+    "Services",
+    "GP outreach, women's health"
+   ],
+   [
+    "After hours",
+    "Refers to Mapoon PHCC"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Mapoon Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Mapoon",
+  "postcode": "4874",
+  "locality": "Mapoon",
+  "phone": "07 4082 9400",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-4:30pm; on-call after hours",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Weipa Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "7 Euodia Ct",
+  "suburb": "Nanum",
+  "postcode": "4874",
+  "locality": "Nanum (Weipa)",
+  "phone": "07 4014 6937",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-2:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Community health, child health, chronic disease, allied health"
+   ],
+   [
+    "After hours",
+    "Refers to Weipa Hospital ED"
+   ],
+   [
+    "Access",
+    "Appointment-based"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Pormpuraaw Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "8 Korka St",
+  "suburb": "Pormpuraaw",
+  "postcode": "4871",
+  "locality": "Pormpuraaw",
+  "phone": "07 4060 4270",
+  "email": null,
+  "hours": "Mon-Fri 6:30am-2:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Primary care, RFDS, emergency"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Weipa Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "407 John Evans Dr",
+  "suburb": "Trunding",
+  "postcode": "4874",
+  "locality": "Trunding (Weipa)",
+  "phone": "07 4082 3900",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - integrated health service"
+   ],
+   [
+    "Services",
+    "24h ED, inpatient, surgery, maternity, allied health"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Bamaga Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "82 Sagaukaz St",
+  "suburb": "Bamaga",
+  "postcode": "4876",
+  "locality": "Bamaga",
+  "phone": "07 4069 3166",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - small regional"
+   ],
+   [
+    "Services",
+    "24h ED, inpatient, maternity, dental"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Bamaga Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "175 Adidi St",
+  "suburb": "Bamaga",
+  "postcode": "4876",
+  "locality": "Bamaga",
+  "phone": "07 4069 3200",
+  "email": null,
+  "hours": "Mon-Thu 8:00am-4:30pm; Fri 10:00am-4:30pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Primary care, child health, women's health, chronic disease, visiting specialists"
+   ],
+   [
+    "After hours",
+    "Refers to Bamaga Hospital ED"
+   ],
+   [
+    "Access",
+    "Walk-in / appointment"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Injinoo Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Injinoo",
+  "postcode": "4876",
+  "locality": "Injinoo",
+  "phone": "07 4069 3200 (Bamaga)",
+  "email": null,
+  "hours": "Limited hours - call Bamaga PHCC",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "Refers to Bamaga Hospital ED"
+   ],
+   [
+    "Access",
+    "Walk-in"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Seisia Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Seisia",
+  "postcode": "4876",
+  "locality": "Seisia",
+  "phone": "07 4069 3200 (Bamaga)",
+  "email": null,
+  "hours": "Limited hours - call Bamaga PHCC",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "Refers to Bamaga Hospital ED"
+   ],
+   [
+    "Access",
+    "Walk-in"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Hammond Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "",
+  "suburb": "Hammond Island",
+  "postcode": "4875",
+  "locality": "Hammond Island (Kirriri)",
+  "phone": "07 4069 0400 (TI PHCC)",
+  "email": null,
+  "hours": "Limited hours - call TI PHCC",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "Refers to TI Hospital ED"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Horn Island Primary Health Care Clinic",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "29 Nawie St",
+  "suburb": "Horn Island",
+  "postcode": "4875",
+  "locality": "Horn Island (Ngurupai)",
+  "phone": "07 4030 6200",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS, emergency stabilisation"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Thursday Island Hospital",
+  "kind": "Hospital or Multi-Purpose Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "163 Douglas St",
+  "suburb": "Thursday Island",
+  "postcode": "4875",
+  "locality": "Thursday Island",
+  "phone": "07 4069 0200",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Hospital - regional"
+   ],
+   [
+    "Services",
+    "24h ED, inpatient, maternity, surgery, dialysis, mental health"
+   ],
+   [
+    "After hours",
+    "24h ED"
+   ],
+   [
+    "Access",
+    "ED walk-in; clinics by referral"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Thursday Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "74 Douglas St",
+  "suburb": "Thursday Island",
+  "postcode": "4875",
+  "locality": "Thursday Island",
+  "phone": "07 4069 0400",
+  "email": null,
+  "hours": "Mon-Fri 8:30am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Primary care, child health, women's health, chronic disease"
+   ],
+   [
+    "After hours",
+    "Refers to TI Hospital ED"
+   ],
+   [
+    "Access",
+    "Walk-in / appointment"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Torres Health Indigenous Corporation",
+  "kind": "Aboriginal Community Controlled Health Service",
+  "area": "Cape York and Torres Strait",
+  "street": "61/63 Douglas St",
+  "suburb": "Thursday Island",
+  "postcode": "4875",
+  "locality": "Thursday Island",
+  "phone": "07 4090 3380",
+  "email": null,
+  "hours": "Mon-Fri 9:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres Health (community-controlled)"
+   ],
+   [
+    "Service type",
+    "Community-controlled primary health service"
+   ],
+   [
+    "Services",
+    "GP-led primary care, women's health, men's health, child health"
+   ],
+   [
+    "After hours",
+    "Refers to TI Hospital ED"
+   ],
+   [
+    "Access",
+    "Aboriginal & Torres Strait Islander community + family members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Badu Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "181 Tamwoy St",
+  "suburb": "Badu Island",
+  "postcode": "4875",
+  "locality": "Badu Island",
+  "phone": "07 4069 4127",
+  "email": null,
+  "hours": "Mon-Fri 8:00am-5:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Mabuiag Island Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "Lot 2 Map St",
+  "suburb": "Mabuiag Island",
+  "postcode": "4875",
+  "locality": "Mabuiag Island",
+  "phone": "07 4090 1200",
+  "email": null,
+  "hours": "24/7",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre (24h)"
+   ],
+   [
+    "Services",
+    "24h emergency, primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "24h emergency"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "Kubin Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "1 Ikilgau Yabu",
+  "suburb": "Moa Island",
+  "postcode": "4875",
+  "locality": "Moa Island (Kubin)",
+  "phone": "07 4090 1100",
+  "email": null,
+  "hours": "Mon-Fri 9:00am-12pm & 1:00pm-4:00pm",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care, RFDS"
+   ],
+   [
+    "After hours",
+    "On-call from local nurse"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
+ },
+ {
+  "name": "St Pauls Primary Health Care Centre",
+  "kind": "Primary Health Care Centre",
+  "area": "Cape York and Torres Strait",
+  "street": "St Pauls",
+  "suburb": "Moa Island",
+  "postcode": "4875",
+  "locality": "Moa Island (St Pauls)",
+  "phone": "07 4090 1100 (Kubin)",
+  "email": null,
+  "hours": "Limited hours",
+  "details": [
+   [
+    "Operator",
+    "Torres & Cape HHS (Qld Health)"
+   ],
+   [
+    "Service type",
+    "Primary Health Care Centre"
+   ],
+   [
+    "Services",
+    "Nurse-led primary care"
+   ],
+   [
+    "After hours",
+    "Refers to Kubin / TI Hospital"
+   ],
+   [
+    "Access",
+    "Walk-in for community members"
+   ]
+  ],
+  "source": "Supplied list (PHCC sheet)"
  },
  {
   "name": "Croydon Primary Health Centre",
@@ -49,23 +2622,6 @@
   "postal": "PO Box 10",
   "postal_suburb": "Croydon",
   "postal_postcode": "4871"
- },
- {
-  "name": "Dimbulah Primary Health Centre",
-  "kind": "Primary Health Care Centre",
-  "area": "Tablelands and Gulf",
-  "street": "1-5 Stephens Street",
-  "suburb": "Dimbulah",
-  "postcode": "4872",
-  "phone": "07 4094 5000",
-  "email": null,
-  "hours": "Mon, Wed, Fri 8am-11:30am & 1:30pm-3pm; Tue, Thu 8am-3pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/dimbulah-primary-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/dimbulah-primary-health-centre",
-  "email_source": null,
-  "postal": "PO Box 148",
-  "postal_suburb": "Dimbulah",
-  "postal_postcode": "4872"
  },
  {
   "name": "Forsayth Primary Health Centre",
@@ -97,166 +2653,5 @@
   "postal": "PO Box 33",
   "postal_suburb": "Georgetown",
   "postal_postcode": "4871"
- },
- {
-  "name": "Malanda Primary Health Centre",
-  "kind": "Primary Health Care Centre",
-  "area": "Tablelands and Gulf",
-  "street": "3/15 Catherine Street",
-  "suburb": "Malanda",
-  "postcode": "4885",
-  "phone": "07 4096 5339",
-  "email": null,
-  "hours": "Mon-Fri 8am-4:30pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/malanda-primary-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/malanda-primary-health-centre",
-  "email_source": null
- },
- {
-  "name": "Millaa Millaa Primary Health Centre",
-  "kind": "Primary Health Care Centre",
-  "area": "Tablelands and Gulf",
-  "street": "45 Palm Avenue",
-  "suburb": "Millaa Millaa",
-  "postcode": "4886",
-  "phone": "07 4097 2223",
-  "email": null,
-  "hours": "Mon-Fri 8am-4:30pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/millaa-millaa-primary-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/millaa-millaa-primary-health-centre",
-  "email_source": null
- },
- {
-  "name": "Mount Garnet Primary Health Centre",
-  "kind": "Primary Health Care Centre",
-  "area": "Tablelands and Gulf",
-  "street": "Galena Street",
-  "suburb": "Mount Garnet",
-  "postcode": "4872",
-  "phone": "07 4097 4800",
-  "email": "mtgarnetprimaryhealth@health.qld.gov.au",
-  "hours": "Mon-Fri 8:30am-4pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mount-garnet-primary-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mount-garnet-primary-health-centre",
-  "email_source": "https://www.healthdirect.gov.au/australian-health-services/healthcare-service/mount-garnet-4872-qld/mount-garnet-primary-health-centre/nurse-led-clinic/aa9413e7-c428-b3a2-d6e7-793dfc691adc"
- },
- {
-  "name": "Ravenshoe Primary Health Centre",
-  "kind": "Primary Health Care Centre",
-  "area": "Tablelands and Gulf",
-  "street": "27 Kuradilla Street",
-  "suburb": "Ravenshoe",
-  "postcode": "4888",
-  "phone": "07 4097 6223",
-  "email": "ravenshoe-phc@health.qld.gov.au",
-  "hours": "Mon-Fri 8:30am-4pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/ravenshoe-primary-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/ravenshoe-primary-health-centre",
-  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/ravenshoe-primary-health-centre",
-  "postal": "PO Box 61",
-  "postal_suburb": "Ravenshoe",
-  "postal_postcode": "4888"
- },
- {
-  "name": "Cairns North Community Health",
-  "kind": "Community Health Centre",
-  "area": "Cairns City and North",
-  "street": "381 Sheridan Street",
-  "suburb": "Cairns North",
-  "postcode": "4870",
-  "phone": "07 4226 4333",
-  "email": null,
-  "hours": "8am-4:30pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-north-community-health",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-north-community-health",
-  "email_source": null,
-  "postal": "PO Box 1055",
-  "postal_suburb": "Cairns North",
-  "postal_postcode": "4870"
- },
- {
-  "name": "Edmonton Community Health Centre",
-  "kind": "Community Health Centre",
-  "area": "Cairns South",
-  "street": "10-12 Robert Road",
-  "suburb": "Bentley Park",
-  "postcode": "4869",
-  "phone": "07 4226 4900",
-  "email": "admin-cyandf-edmo@health.qld.gov.au",
-  "hours": "Mon-Fri 8am-4:30pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/edmonton-community-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/edmonton-community-health-centre",
-  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/edmonton-community-health-centre",
-  "postal": "PO Box 483",
-  "postal_suburb": "Edmonton",
-  "postal_postcode": "4869"
- },
- {
-  "name": "Smithfield Community Health Centre",
-  "kind": "Community Health Centre",
-  "area": "Cairns City and North",
-  "street": "16 Danbulan Street",
-  "suburb": "Smithfield",
-  "postcode": "4878",
-  "phone": "07 4226 4800",
-  "email": null,
-  "hours": "Mon-Fri 8am-4:30pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/smithfield-community-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/smithfield-community-health-centre",
-  "email_source": null,
-  "postal": "PO Box 1010",
-  "postal_suburb": "Smithfield",
-  "postal_postcode": "4878"
- },
- {
-  "name": "Jumbun Community Health Centre",
-  "kind": "Community Health Centre",
-  "area": "Cassowary Coast",
-  "street": "183 Murray Falls Road",
-  "suburb": "Murray Upper",
-  "postcode": "4854",
-  "phone": "07 4066 1409",
-  "email": "cach@health.qld.gov.au",
-  "hours": "Wed 10am-2pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/jumbun-community-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/jumbun-community-health-centre",
-  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/jumbun-community-health-centre",
-  "postal": "C/- Cassowary Area Community Health, PO Box 2463",
-  "postal_suburb": "Innisfail",
-  "postal_postcode": "4860"
- },
- {
-  "name": "Mission Beach Community Health Centre",
-  "kind": "Community Health Centre",
-  "area": "Cassowary Coast",
-  "street": "26 Wongaling Beach Road",
-  "suburb": "Wongaling Beach",
-  "postcode": "4852",
-  "phone": "07 4068 9722",
-  "email": "cach@health.qld.gov.au",
-  "hours": "Mon-Thu 7:30am-4pm; Fri by appointment only",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mission-beach-community-health-centre",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mission-beach-community-health-centre",
-  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/mission-beach-community-health-centre",
-  "postal": "PO Box 514",
-  "postal_suburb": "Mission Beach",
-  "postal_postcode": "4852"
- },
- {
-  "name": "Cairns South Health Facility",
-  "kind": "Community Health Centre",
-  "area": "Cairns South",
-  "street": "21-55 Walker Road",
-  "suburb": "Edmonton",
-  "postcode": "4869",
-  "phone": "07 4226 3651",
-  "email": "chhhs-cairnssouth@health.qld.gov.au",
-  "hours": "Mon-Fri 7am-4pm",
-  "website": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-south-health-facility",
-  "source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-south-health-facility",
-  "email_source": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-south-health-facility",
-  "postal": "PO Box 483",
-  "postal_suburb": "Edmonton",
-  "postal_postcode": "4869"
  }
 ]

@@ -9,14 +9,14 @@ data = json.loads((root / "data" / "pharmacies.json").read_text())
 centres = root / "data" / "health_centres.json"
 if centres.exists():
     data += json.loads(centres.read_text())
-order = ["Cairns City and North", "Cairns South", "Tablelands and Gulf", "Douglas", "Cassowary Coast"]
+order = ["Cairns City and North", "Cairns South", "Tablelands and Gulf", "Douglas", "Cassowary Coast", "Cape York and Torres Strait"]
 data.sort(key=lambda p: (order.index(p["area"]), p["suburb"], p["name"]))
-keep = ["name", "kind", "area", "street", "suburb", "postcode", "postal", "postal_suburb", "postal_postcode", "phone", "email", "hours", "website"]
+keep = ["name", "kind", "area", "street", "suburb", "postcode", "postal", "postal_suburb", "postal_postcode", "phone", "email", "hours", "website", "ym", "ym_email", "details", "addr", "locality"]
 coords = json.loads((root / "data" / "coords.json").read_text())
 seen = {}
 rows = []
 for p in data:
-    r = {k: p.get(k) for k in keep if p.get(k)}
+    r = {k: p.get(k) for k in keep if p.get(k) or (k == "ym_email" and p.get(k) is False)}
     r["id"] = re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-")
     c = coords.get(p["name"])
     if c:
