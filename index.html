@@ -83,6 +83,8 @@ h2{font:700 1.15rem var(--display);margin:26px 0 8px;display:flex;gap:10px;align
 h2{scroll-margin-top:150px}
 details.help{margin-top:8px}
 details.help summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--accent);padding:6px 0}
+#mapToggle{display:none}
+@media (max-width:760px){ #mapToggle{display:block;width:100%;margin-top:12px;padding:11px;font-size:.95rem;background:var(--surface)} #mapwrap.closed > :is(#map,.legend,#pinnote){display:none} }
 .towns{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .towns button{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:6px 11px;font-size:.86rem;font-weight:500;white-space:nowrap;flex:none}
 .towns button span{margin-left:6px;color:var(--muted);font-weight:400}
@@ -105,9 +107,6 @@ li.row.gone .sec{background:transparent;border-left-color:var(--gone-line)}
 .nameline{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 button.star{flex:none;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:1.15rem;line-height:1;padding:5px 8px;border-radius:8px}
 button.star.on{color:#b47a1c;border-color:#b47a1c;background:var(--addr-bg)}
-#mic{flex:none;font-size:1.05rem;padding:8px 11px;background:var(--surface)}
-#mic.live{background:#c0392b;border-color:#c0392b;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.55}}
 .tag{display:inline-block;font-size:.72rem;font-weight:500;padding:1px 7px;border-radius:99px;background:var(--tint);color:var(--accent);margin-left:6px;vertical-align:2px}
 .sub{font-size:.86rem;color:var(--muted)}
 .k{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
@@ -213,18 +212,19 @@ details.more summary{cursor:pointer;color:var(--accent);font-weight:500;padding:
 <div class="toprow"><div class="tabs" role="group" aria-label="Show" id="tabs"></div><button type="button" class="ghost" id="whoBtn">Enter your initials</button></div>
 <div class="controls">
   <input type="search" id="q" placeholder="Search: try &quot;terry white atherton&quot;, &quot;mt garnet&quot;, &quot;4875&quot; or a phone number" aria-label="Search the directory" autocomplete="off" spellcheck="false">
-  <button type="button" id="mic" class="ghost" aria-label="Search by voice" title="Search by voice" hidden>🎤</button>
   <button type="button" id="moreBtn" aria-expanded="false" aria-controls="extra">Filters</button>
   <div class="extra" id="extra">
   <select id="area" aria-label="Area"></select>
   <select id="kind" aria-label="Type"></select>
   <label class="chk"><input type="checkbox" id="onlyEmail"> Has email</label>
+  <label class="chk"><input type="checkbox" id="onlyTodo"> Not yet confirmed</label>
   <button id="copyEmails" type="button">Copy shown emails</button>
   <button id="copyCsv" type="button">Copy shown as CSV</button>
   </div>
 </div></div></div>
 <div class="wrap" id="main">
- <div id="mapwrap">
+ <div id="mapwrap" class="closed">
+  <button type="button" class="ghost" id="mapToggle" aria-expanded="false" aria-controls="map">Show map</button>
   <div id="map" role="region" aria-label="Map of pharmacies and health centres"></div>
   <div class="legend" id="legend"></div>
   <p class="mapnote" id="pinnote">Pins are placed from the street address; a few sit on the shopping centre or street, not the exact door. Select a pin for details.</p>
@@ -294,6 +294,7 @@ function mailItems(p){ // primary ("p") plus added emails, in the shared saved o
 }
 const topEmail = p => (mailItems(p)[0] || {}).email || "";
 const confOf = (p, x) => x.t === "p" ? (ymOn(p,"email") ? "Yes" : tickText(ticks[p.id+".email"])) : tickText(ticks[p.id+".x"+x.t]);
+const needsCall = p => mailItems(p).some(x => !confOf(p, x)) || !(ymOn(p,"postal") || ticks[p.id+".postal"]);   // something still to confirm by phone
 function emailCell(p, i){
   const ed = editing === p.id, items = mailItems(p), many = items.length > 1;
   let h = items.length ? "" : `<span class="none">No email published</span>`;
@@ -386,22 +387,22 @@ function fillKinds(){ const inTab = TABS.find(t => t[0]===tab)[2], cur = $("kind
   const ks = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k && inTab(p)));
   $("kind").innerHTML = '<option value="">All Types</option>' + ks.map(k => `<option${k===cur?" selected":""}>${k}</option>`).join(""); }
 function render(){
-  const q = $("q").value.trim(), area = $("area").value, kind = $("kind").value, oe = $("onlyEmail").checked;
+  const q = $("q").value.trim(), area = $("area").value, kind = $("kind").value, oe = $("onlyEmail").checked, todo = $("onlyTodo").checked;
   const inTab = TABS.find(t => t[0]===tab)[2];
   const found = search(q);
   hlRe = found && found.tokens.length ? new RegExp("(" + found.tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a,b) => b.length-a.length).join("|") + ")", "ig") : null;
-  shown = DATA.filter((p,i) => inTab(p) && (!area || p.area === area) && (!kind || p.kind === kind) && (!oe || p.email) && (!found || found.hits.has(i)));
+  shown = DATA.filter((p,i) => inTab(p) && (!area || p.area === area) && (!kind || p.kind === kind) && (!oe || p.email) && (!todo || needsCall(p)) && (!found || found.hits.has(i)));
   const pool = shown, poolTowns = [...new Set(pool.map(p => p.town))];   // data is already in town order
   if(townSel && !poolTowns.includes(townSel)) townSel = "";
   if(townSel && !found) shown = pool.filter(p => p.town === townSel);
   if(found) shown.sort((a,b) => found.hits.get(DATA.indexOf(b)) - found.hits.get(DATA.indexOf(a)) || a.name.localeCompare(b.name));
-  const nf = (area?1:0) + (kind?1:0) + (oe?1:0);
+  const nf = (area?1:0) + (kind?1:0) + (oe?1:0) + (todo?1:0);
   $("moreBtn").textContent = nf ? `Filters (${nf})` : "Filters"; $("moreBtn").classList.toggle("active", nf > 0);
   $("main").classList.toggle("searching", !!found);
   $("count").textContent = found ? `${shown.length} ${shown.length===1?"match":"matches"} for "${q}", best first` : `Showing ${shown.length} of ${DATA.length}`;
   syncMap();
   if(!shown.length && tab === "favs" && !favs.size){ $("out").innerHTML = `<ul class="list"><li class="empty">No favourites yet. Tap the ☆ star next to a name to keep it here. Favourites are saved on this device only.</li></ul>`; return; }
-  if(!shown.length){ $("out").innerHTML = `<ul class="list"><li class="empty">${found ? `Nothing matches "${esc(q)}"${area||kind||oe||tab!=="all" ? " with the current tab and filters. Try the All tab, All Areas and All Types" : ". Try fewer words, or just the town or the first part of the name"}.` : "Nothing matches these filters. Pick All Areas and All Types, or switch to the All tab."}</li></ul>`; return; }
+  if(!shown.length){ $("out").innerHTML = `<ul class="list"><li class="empty">${found ? `Nothing matches "${esc(q)}"${area||kind||oe||todo||tab!=="all" ? " with the current tab and filters. Try the All tab, All Areas and All Types" : ". Try fewer words, or just the town or the first part of the name"}.` : "Nothing matches these filters. Pick All Areas and All Types, or switch to the All tab."}</li></ul>`; return; }
   let html = "";
   const pinFavs = !found && tab !== "favs" && !townSel;   // favourites get their own group at the top when just browsing
   const rest = shown.filter(p => !(pinFavs && isFav(p))), TOWNS = [...new Set(rest.map(p => p.town))];   // data is already in town order
@@ -458,7 +459,7 @@ $("out").addEventListener("click", async e => { const gb = e.target.closest("[da
   const mb = e.target.closest("[data-move]"); if(mb){ const it = mb.closest(".mailitem"), sibs = [...it.parentNode.querySelectorAll(".mailitem")]; mb.disabled = true;
     moveMail(it.dataset.id, it.dataset.t, sibs.indexOf(it) + Number(mb.dataset.move)); return; }
   const cb = e.target.closest("[data-copytext]"); if(cb){ copy(cb.dataset.copytext, "Email copied"); return; } const pb = e.target.closest("[data-pin]");
-  if(pb && map){ const m = pins.get(+pb.dataset.pin); $("map").scrollIntoView({behavior:"smooth",block:"center"}); map.setView(m.getLatLng(),16); m.openPopup(); return; }
+  if(pb && map){ setMap(true); const m = pins.get(+pb.dataset.pin); $("map").scrollIntoView({behavior:"smooth",block:"center"}); map.setView(m.getLatLng(),16); m.openPopup(); return; }
   const b = e.target.closest("[data-copy]"); if(!b) return;
   const p = DATA[+b.dataset.copy.slice(1)];
   b.dataset.copy[0]==="e" ? copy(p.email,"Email copied") : copy(postalBlock(p),"Postal address copied"); });
@@ -466,7 +467,7 @@ $("copyEmails").addEventListener("click", () => { const l=[...new Set(shown.map(
 $("copyCsv").addEventListener("click", () => { const rows=[["Name","Type","Area","Email","Phone","Street","Suburb","State","Postcode","Postal address","Postal suburb","Postal postcode","Website","Hours","Email confirmed","Postal address confirmed","Reported as not existing","Other emails"]]
   .concat(shown.map(p=>[p.name,p.kind,p.area,topEmail(p),p.phone,p.street,p.suburb,"QLD",p.postcode,p.postal||p.street,p.postal_suburb||p.suburb,p.postal_postcode||p.postcode,p.website,p.hours,mailItems(p)[0]?confOf(p,mailItems(p)[0]):"",ymOn(p,"postal")?"Yes":tickText(ticks[p.id+".postal"]),canReportGone(p)?tickText(ticks[p.id+".gone"]):"",mailItems(p).slice(1).map(x=>`${x.label}: ${x.email}${confOf(p,x)?` (confirmed ${confOf(p,x)})`:""}`).join("; ")]));
   copy(rows.map(r=>r.map(csvCell).join(",")).join("\n"), `${shown.length} rows copied as CSV`); });
-for(const id of ["q","area","kind","onlyEmail"]) $(id).addEventListener("input", render);
+for(const id of ["q","area","kind","onlyEmail","onlyTodo"]) $(id).addEventListener("input", render);
 document.addEventListener("keydown", e => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   if(e.key === "/" && !typing){ e.preventDefault(); $("q").focus(); $("q").select(); }
   else if(e.key === "Escape" && document.activeElement === $("q") && $("q").value){ $("q").value = ""; render(); } });
@@ -476,23 +477,9 @@ $("labels").innerHTML = LABELS.map(l => `<option value="${l}">`).join("");
 initMap();
 fillKinds();
 render();
-const tidy = s => String(s||"").toLowerCase().replace(/[.,?!]/g," ").replace(/\b(search for|search|find me|find|show me|show|look up|please|the|in|at|on|for|near)\b/g," ").replace(/\s+/g," ").trim();
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if(SR){ const mic = $("mic"); mic.hidden = false; let rec = null;
-  mic.addEventListener("click", () => { if(rec){ rec.stop(); return; }
-    rec = new SR(); rec.lang = "en-AU"; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 5;
-    mic.classList.add("live"); toast("Listening… say a pharmacy or town");
-    rec.onresult = e => { // the phone offers several guesses at what was said: keep the one that best matches the directory
-      const last = e.results[e.results.length - 1], alts = [...last].map(a => tidy(a.transcript)).filter(Boolean);
-      let best = alts[0] || "", bestScore = -1;
-      for(const a of alts) for(const cand of [a, a.split(" ").filter(w => { const r = search(w); return r && r.hits.size; }).join(" ")]){
-        const r = cand && search(cand), top = r && r.hits.size ? Math.max(...r.hits.values()) : 0;
-        if(top > bestScore){ bestScore = top; best = cand; } }
-      $("q").value = best; $("q").dispatchEvent(new Event("input", {bubbles:true}));
-      if(bestScore <= 0) toast(`Heard "${alts[0] || ""}" but nothing matches. Try just the town or the first word of the name.`); };
-    rec.onerror = e => toast(e.error === "not-allowed" || e.error === "service-not-allowed" ? "Microphone access is blocked. Allow it in your browser settings." : e.error === "no-speech" ? "Did not hear anything. Try again." : "Voice search did not work. Try again.");
-    rec.onend = () => { rec = null; mic.classList.remove("live"); };
-    try{ rec.start(); }catch(e){ rec = null; mic.classList.remove("live"); } }); }
+function setMap(open){ const w = $("mapwrap"); if(w.classList.contains("closed") !== open) return; w.classList.toggle("closed", !open);
+  $("mapToggle").textContent = open ? "Hide map" : "Show map"; $("mapToggle").setAttribute("aria-expanded", open); if(open && map) map.invalidateSize(); }
+$("mapToggle").addEventListener("click", () => setMap($("mapwrap").classList.contains("closed")));
 showWho();
 $("whoBtn").addEventListener("click", askWho);
 if(!who) askWho();
