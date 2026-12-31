@@ -301,7 +301,12 @@ li.row.gone .mailitem + .mailitem{border-top-color:var(--gone-line)}
 ul.homes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 ul.homes li{display:flex;flex-direction:column;gap:1px}
 ul.homes .name{font-size:1.02rem}
-.racfcard{cursor:default}
+.lookflat .namerow{display:flex;align-items:center;gap:8px}
+.lookflat .namerow .name{flex:1 1 auto;min-width:0}
+.lookflat .namerow button{flex:none;padding:5px 10px;font-size:.82rem;min-height:0}
+.lookflat .via{color:var(--accent);font-weight:600}
+.lookflat .xtra{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.list:not(.lookflat) > .racfcard{cursor:default}
 .racfcard address{white-space:pre-line}
 .racfnote{margin:14px 0 0;color:var(--muted);font-size:.92rem}
 .racfwarn{font-size:.86rem;color:var(--warn);background:var(--warn-bg);padding:8px 10px;border-radius:10px}
@@ -386,8 +391,8 @@ const COMM = /*COMM*/[];   // remote communities, grouped under the pharmacy tha
 const nItems = d => d.reduce((n, g) => n + g.items.length, 0), plural = (n, one, many) => n === 1 ? one : many;
 // Look-up tabs: find a nursing home or a community, and see the pharmacy that supplies it.
 const LOOK = {
-  racf: { data: RACF, one: "nursing home", many: "nursing homes", head: "Nursing", by: "Supplied by", mail: "Email for nursing home matters",
-    intro: "Find the nursing home, then use the pharmacy shown with it: that pharmacy supplies its residents' medicines.", hint: 'such as "regis" or "bupa"' },
+  racf: { flat: true, data: RACF, one: "nursing home", many: "nursing homes", head: "Nursing", by: "Supplied by", mail: "Email for nursing home matters",
+    intro: "Nursing homes A to Z. Tap one to see the pharmacy that supplies its residents' medicines.", hint: 'such as "regis" or "bupa"' },
   comm: { data: COMM, one: "community", many: "communities", head: "Remote", by: "Serviced by", mail: "Email",
     intro: "Find the patient's community, then use the pharmacy shown with it: that pharmacy services the community (as of 18 December 2026).", hint: 'such as "saibai" or "aurukun"' } };
 const AREAS = ["Cairns City and North","Cairns South","Tablelands and Gulf","Douglas","Cassowary Coast","Cape York and Torres Strait"];
@@ -548,6 +553,24 @@ function renderLook(kind, q){
   $("count").textContent = q ? `${n} ${plural(n, L.one, L.many)} found for "${q}"` : `${nItems(L.data)} ${L.many}, ${L.by.toLowerCase()} ${L.data.length} pharmacies`;
   if(!m.length){ $("out").innerHTML = `<ul class="list"><li class="empty">No ${L.one} or pharmacy here matches "${esc(q)}". Try part of the name, ${L.hint}.</li></ul>`; return; }
   let html = `<p class="racfnote">${L.intro}</p>`;
+  if(L.flat){ // one short line per item, A to Z; tap to open
+    const rows = m.flatMap(x => x.items.map(h => ({h, g:x.g}))).sort((a, b) => a.h.name.localeCompare(b.h.name)); autoOpen = rows.length <= 2;
+    $("out").innerHTML = html + `<ul class="list lookflat">` + rows.map(({h, g}) => { const id = "nh-" + norm(h.name).replace(/[^a-z0-9]+/g, "-"), open = autoOpen || openIds.has(id), others = g.items.filter(o => o !== h), addr = [g.pharmacy].concat(g.postal).join("\n");
+      return `<li class="row racfcard${open ? " open" : ""}" data-card="${id}">
+        <div class="cell"><div class="namerow"><span class="name">${hl(h.name)}</span>${autoOpen ? "" : `<button class="ghost" data-open type="button">${open ? "Close ▴" : "Details ▾"}</button>`}</div>
+          <span class="sub via">→ ${hl(g.pharmacy)}</span>
+          <div class="xtra"><span class="sub">Nursing home phone: ${telLinks(h.phones)}</span>
+            ${others.length ? `<span class="sub">Same pharmacy also supplies: ${others.map(o => esc(o.name)).join(", ")}</span>` : ""}</div></div>
+        <div class="cell"><div class="sec sec-mail"><span class="k">${L.by}</span>
+            <span class="name">${hl(g.pharmacy)}</span>
+            <span class="sub">${telLinks([g.phone].concat(g.phone2 ? [g.phone2] : []))}${g.fax ? ` · Fax ${esc(g.fax)}` : ""}</span>
+            ${g.note ? `<span class="racfwarn">${esc(g.note)}</span>` : ""}
+            ${g.pid ? `<div class="line"><button class="ghost" data-goto="${g.pid}" type="button">Open this pharmacy in the directory</button></div>` : ""}</div>
+          <div class="sec sec-mail"><span class="k">${L.mail}</span>
+            ${g.emails.map(e => `<a class="email" href="mailto:${esc(e)}">${hl(e)}</a><div class="line"><button class="ghost" data-copytext="${esc(e)}" type="button">Copy email</button></div>`).join("")}</div></div>
+        <div class="cell"><div class="sec sec-addr"><span class="k">Postal address</span><address>${esc(addr)}</address>
+            <div class="line"><button class="ghost" data-copytext="${esc(addr)}" data-msg="Postal address copied" type="button">Copy postal address</button></div></div></div>
+      </li>`; }).join("") + "</ul>"; return; }
   if(!q) html += `<div class="towns jump">${L.data.flatMap(g => g.items).map(h => h.name.replace(/ \(.*/, "")).sort((a, b) => a.localeCompare(b)).map(nm => `<button type="button" data-goto="" data-tab="${kind}" data-q="${esc(nm)}">${esc(nm)}</button>`).join("")}</div>`;
   for(const region of [...new Set(m.map(x => x.g.region))]){ const rows = m.filter(x => x.g.region === region), rn = rows.reduce((a, x) => a + x.items.length, 0);
     html += `<h2>${esc(region)} <span>${rn} ${plural(rn, L.one, L.many)}</span></h2><ul class="list">` + rows.map(({g, items, all}) => `
