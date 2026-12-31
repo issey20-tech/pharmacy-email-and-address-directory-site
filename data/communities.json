@@ -1,0 +1,11 @@
+[
+ {"region": "Cape York", "pharmacy": "Vitality Pharmacy Cooktown", "match": "Vitality Pharmacy Warehouse Cooktown", "phone": "07 4069 5434", "emails": ["cooktown@vitalitypharmacy.com.au"], "street": "100 Charlotte Street, Cooktown", "postal": ["PO Box 191", "COOKTOWN QLD 4895"],
+  "items": [{"name": "Aurukun"}, {"name": "Coen"}, {"name": "Cooktown"}, {"name": "Hopevale", "alias": "Hope Vale"}, {"name": "Kowanyama"}, {"name": "Laura"}, {"name": "Lockhart", "alias": "Lockhart River"}, {"name": "Pormpuraaw"}, {"name": "Wujal Wujal"}]},
+ {"region": "Cape York", "pharmacy": "Northpharm Weipa Pharmacy", "match": "Northpharm Weipa Pharmacy", "phone": "07 4069 7412", "emails": ["Weipa@northpharm.com.au", "Weipa.s100@northpharm.com.au"], "street": "Heritage Shopping Centre, Commercial Ave, Weipa", "postal": ["PO Box 563", "WEIPA QLD 4874"],
+  "items": [{"name": "Weipa"},
+   {"name": "Mapoon", "note": "Queensland Health patients: this pharmacy. Apunipima patients: predominantly packed by Stratford Village Pharmacy."},
+   {"name": "Napranum", "note": "Queensland Health patients: this pharmacy. Apunipima patients: predominantly packed by Stratford Village Pharmacy."}]},
+ {"region": "Torres Strait and Northern Peninsula Area", "pharmacy": "Thursday Island Pharmacy", "match": "Thursday Island Pharmacy", "phone": "07 4069 1411", "emails": ["manager@tipharmacy.com.au"], "street": "96 Douglas Street, Thursday Island", "postal": ["PO Box 150", "THURSDAY ISLAND QLD 4875"],
+  "items": [{"name": "Badu Island"}, {"name": "Boigu Island"}, {"name": "Coconut Island", "alias": "Poruma"}, {"name": "Dauan Island"}, {"name": "Horn Island"}, {"name": "Kubin Village (located at Moa Island)"}, {"name": "Mabuiag Island"}, {"name": "Murray Island", "alias": "Mer"}, {"name": "Saibai Island"}, {"name": "Stephen Island", "alias": "Ugar"}, {"name": "St Pauls Village (located at Moa Island)", "alias": "St Paul"}, {"name": "Thursday Island", "alias": "TI Waiben"}, {"name": "Warraber Island", "alias": "Sue Island"}, {"name": "Yam Island", "alias": "Iama"}, {"name": "Yorke Island", "alias": "Masig"},
+   {"name": "Bamaga", "tag": "NPA"}, {"name": "Injinoo", "tag": "NPA"}, {"name": "New Mapoon", "tag": "NPA"}, {"name": "Umagico / Ngaachi Kuungka", "tag": "NPA"}, {"name": "Seisia / Gairdora", "tag": "NPA"}]}
+]

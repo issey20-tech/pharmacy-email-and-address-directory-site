@@ -25,13 +25,13 @@
     return prev[b.length];
   }
   const SYN = { chemist: "pharmacy", pharmacy: "chemist" };   // close enough to match, but ranked below the exact word
-  const WEIGHTS = [["name", 10], ["town", 7], ["kind", 3], ["address", 3], ["email", 4], ["phone", 4], ["other", 1]];
+  const WEIGHTS = [["name", 10], ["town", 7], ["kind", 3], ["address", 3], ["email", 4], ["phone", 4], ["homes", 6], ["other", 1]];
 
   function makeSearch(data) {
     const index = data.map(p => {
       const f = { name: p.name, town: [p.suburb, p.town, p.locality, p.postal_suburb, p.area].join(" "), kind: p.kind,
         address: [p.street, p.postcode, p.postal, p.postal_postcode, p.addr].join(" "), email: [p.email].concat((p.extra || []).map(e => e.email + " " + e.label)).join(" "),
-        phone: p.phone, other: [p.hours].concat((p.details || []).map(d => d[1])).join(" ") };
+        phone: p.phone, homes: (p.homes || []).concat(p.serves || []).join(" "), other: [p.hours].concat((p.details || []).map(d => d[1])).join(" ") };
       const fields = WEIGHTS.map(([k, w]) => ({ w, words: words(f[k]), joined: words(f[k]).join("") }));
       return { fields, digits: String(p.phone || "").replace(/\D/g, ""), email: [p.email].concat((p.extra || []).map(e => e.email)).join(" ").toLowerCase() };
     });

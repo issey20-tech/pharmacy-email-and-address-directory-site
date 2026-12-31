@@ -45,8 +45,29 @@ for p in data:
         n = seen[(c["lat"], c["lng"])] = seen.get((c["lat"], c["lng"]), -1) + 1
         r["lat"], r["lng"] = c["lat"] + 0.00025 * n, c["lng"] + 0.00025 * n  # fan out pins that share a spot
     rows.append(r)
+# Look-up tabs: nursing homes (RACFs) and remote communities, each grouped under the pharmacy that supplies them.
+# Every group is linked to its directory entry so the two can point at each other.
+by_name = {r["name"]: r for r in rows}
+def lookup(file, key):
+    groups = json.loads((root / "data" / file).read_text())
+    for g in groups:
+        if "homes" in g: g["items"] = g.pop("homes")
+        if "email" in g: g["emails"] = [g.pop("email")]
+        m = by_name.get(g.pop("match", None))
+        if m:
+            g["pid"] = m["id"]
+            m[key] = [h["name"] for h in g["items"]]
+            m[key + "_q"] = g["emails"][0]
+        else:
+            print("no directory match for", g["pharmacy"])
+    return groups
+racf = lookup("nursing_homes.json", "homes")
+comm = lookup("communities.json", "serves")
 html = (root / "template.html").read_text()
 html = html.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False).replace("</", "<\\/"))
+html = html.replace("/*RACF*/[]", json.dumps(racf, ensure_ascii=False).replace("</", "<\\/"))
+html = html.replace("/*COMM*/[]", json.dumps(comm, ensure_ascii=False).replace("</", "<\\/"))
 html = html.replace("__DATE__", datetime.date.today().strftime("%B %Y"))
 (root / "index.html").write_text(html)
+print(sum(len(g["items"]) for g in racf), "nursing homes,", len(racf), "supplying pharmacies;", sum(len(g["items"]) for g in comm), "communities,", len(comm), "pharmacies")
 print(len(rows), "entries,", sum(1 for r in rows if r.get("email")), "with email")

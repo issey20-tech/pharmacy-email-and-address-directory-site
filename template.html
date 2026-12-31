@@ -297,6 +297,24 @@ li.row.gone .mailitem + .mailitem{border-top-color:var(--gone-line)}
   li.row.open > .cell:nth-child(2) > .sec:first-child{border-radius:14px 14px 0 0}
   li.row.open > .cell:nth-child(2) > .sec:last-child{border-radius:0 0 14px 14px}
   li.row.open > .cell:nth-child(3) > .sec{border-radius:14px} }
+/* nursing homes tab */
+ul.homes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.homes li{display:flex;flex-direction:column;gap:1px}
+ul.homes .name{font-size:1.02rem}
+.racfcard{cursor:default}
+.racfcard address{white-space:pre-line}
+.racfnote{margin:14px 0 0;color:var(--muted);font-size:.92rem}
+.racfwarn{font-size:.86rem;color:var(--warn);background:var(--warn-bg);padding:8px 10px;border-radius:10px}
+.racfhit{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--tint);font-size:.92rem;line-height:1.5}
+.racfhit button{margin-left:4px}
+.racfhit + .racfhit{margin-top:8px}
+ul.homes.many{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+ul.homes.many .name{font-size:.95rem}
+.towns.jump{flex-wrap:wrap;overflow:visible;margin-top:12px}
+.towns.jump button{font-size:.82rem;padding:5px 10px;min-height:0}
+button.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer;min-height:0}
+#main.racf #mapwrap > :is(#map,.legend,#pinnote,#mapToggle){display:none}
+.bar:has(~ #main.racf) #extra{display:none}
 </style>
 </head>
 <body>
@@ -363,12 +381,21 @@ li.row.gone .mailitem + .mailitem{border-top-color:var(--gone-line)}
 <script src="search.js"></script>
 <script>
 const DATA = /*DATA*/[];
+const RACF = /*RACF*/[];
+const COMM = /*COMM*/[];   // remote communities, grouped under the pharmacy that services them   // nursing homes, grouped under the pharmacy that supplies them
+const nItems = d => d.reduce((n, g) => n + g.items.length, 0), plural = (n, one, many) => n === 1 ? one : many;
+// Look-up tabs: find a nursing home or a community, and see the pharmacy that supplies it.
+const LOOK = {
+  racf: { data: RACF, one: "nursing home", many: "nursing homes", head: "Nursing", by: "Supplied by", mail: "Email for nursing home matters",
+    intro: "Find the nursing home, then use the pharmacy shown with it: that pharmacy supplies its residents' medicines.", hint: 'such as "regis" or "bupa"' },
+  comm: { data: COMM, one: "community", many: "communities", head: "Remote", by: "Serviced by", mail: "Email",
+    intro: "Find the patient's community, then use the pharmacy shown with it: that pharmacy services the community (as of 18 December 2026).", hint: 'such as "saibai" or "aurukun"' } };
 const AREAS = ["Cairns City and North","Cairns South","Tablelands and Gulf","Douglas","Cassowary Coast","Cape York and Torres Strait"];
 const KINDS = {"Community Pharmacy":"#0b6b5d","Hospital Pharmacy":"#7a9a01","Primary Health Care Centre":"#2457a6","Community Health Centre":"#8a4fa8","Aboriginal Community Controlled Health Service":"#c2185b","Hospital or Multi-Purpose Health Service":"#d9631e","Other Health Service":"#6b7280"};
 const isPharmacy = p => /pharmacy/i.test(p.kind);
 let favs = new Set(); try{ favs = new Set(JSON.parse(localStorage.getItem("favs") || "[]")); }catch(e){}
 const isFav = p => favs.has(p.id);
-const TABS = [["all","All",()=>true],["favs","★ Favourites",isFav],["pharmacies","Pharmacies",isPharmacy],["centres","PHCC and Health Facilities",p=>!isPharmacy(p)]];
+const TABS = [["all","All",()=>true],["favs","★ Favourites",isFav],["pharmacies","Pharmacies",isPharmacy],["racf","Nursing Homes",()=>false],["comm","Communities",()=>false],["centres","PHCC and Health Facilities",p=>!isPharmacy(p)]];
 let tab = "all", townSel = "", autoOpen = false; const openIds = new Set();
 const isOpen = p => autoOpen || openIds.has(p.id) || editing === p.id;
 const dot = k => `<span class="dot" style="background:${KINDS[k]}"></span>`;
@@ -379,7 +406,7 @@ const mapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeU
 const streetLine = p => p.addr || [p.street, `${p.suburb} QLD ${p.postcode}`].filter(Boolean).join(", ");
 
 $("area").innerHTML = '<option value="">All Areas</option>' + AREAS.filter(a => DATA.some(p => p.area === a)).map(a => `<option>${a}</option>`).join("");
-const drawTabs = () => $("tabs").innerHTML = TABS.map(([id,label,f]) => `<button type="button" data-tab="${id}" aria-pressed="${id===tab}">${label}<span>${DATA.filter(f).length}</span></button>`).join("");
+const drawTabs = () => $("tabs").innerHTML = TABS.map(([id,label,f]) => `<button type="button" data-tab="${id}" aria-pressed="${id===tab}">${label}<span>${LOOK[id] ? nItems(LOOK[id].data) : DATA.filter(f).length}</span></button>`).join("");
 drawTabs();
 $("legend").innerHTML = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k)).map(k => `<span>${dot(k)}${k}</span>`).join("");
 $("stats").innerHTML = `<span><b>${DATA.filter(isPharmacy).length}</b> Pharmacies</span><span><b>${DATA.filter(p=>!isPharmacy(p)).length}</b> PHCC and Health Facilities</span><span><b>${DATA.filter(p=>p.email).length}</b> with a published email</span><span><b>${DATA.filter(p=>p.postal).length}</b> with a PO Box</span><span><b>${new Set(DATA.map(p=>p.suburb)).size}</b> suburbs and towns</span>`;
@@ -505,8 +532,46 @@ const hl = s => { s = String(s ?? ""); if(!hlRe) return esc(s); return s.split(h
 function fillKinds(){ const inTab = TABS.find(t => t[0]===tab)[2], cur = $("kind").value;
   const ks = Object.keys(KINDS).filter(k => DATA.some(p => p.kind===k && inTab(p)));
   $("kind").innerHTML = '<option value="">All Types</option>' + ks.map(k => `<option${k===cur?" selected":""}>${k}</option>`).join(""); }
+const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9@. ]+/g, " ");
+const telLinks = a => a.map(n => `<a href="tel:${esc(telOf(n))}">${esc(n)}</a>`).join(" · ");
+// Which items match a typed query: all of a pharmacy's items if the pharmacy itself matches, otherwise only the items that match.
+function lookMatches(kind, q){ const D = LOOK[kind].data, toks = norm(q).split(" ").filter(Boolean); if(!toks.length) return D.map(g => ({g, items:g.items, all:true}));
+  const has = text => toks.every(w => norm(text).includes(w)), out = [];
+  for(const g of D){ const hs = g.items.filter(h => has([h.name, h.alias, h.tag, (h.phones || []).join(" ")].join(" ")));
+    if(hs.length) out.push({g, items:hs, all:hs.length === g.items.length});
+    else if(has([g.pharmacy, g.emails.join(" "), g.postal.join(" "), g.street, g.region].join(" "))) out.push({g, items:g.items, all:true, viaPharmacy:true}); }
+  return out; }
+function renderLook(kind, q){
+  const L = LOOK[kind], m = lookMatches(kind, q), n = m.reduce((a, x) => a + x.items.length, 0);
+  hlRe = q ? new RegExp("(" + norm(q).split(" ").filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a,b) => b.length-a.length).join("|") + ")", "ig") : null;
+  shown = []; syncMap();
+  $("count").textContent = q ? `${n} ${plural(n, L.one, L.many)} found for "${q}"` : `${nItems(L.data)} ${L.many}, ${L.by.toLowerCase()} ${L.data.length} pharmacies`;
+  if(!m.length){ $("out").innerHTML = `<ul class="list"><li class="empty">No ${L.one} or pharmacy here matches "${esc(q)}". Try part of the name, ${L.hint}.</li></ul>`; return; }
+  let html = `<p class="racfnote">${L.intro}</p>`;
+  if(!q) html += `<div class="towns jump">${L.data.flatMap(g => g.items).map(h => h.name.replace(/ \(.*/, "")).sort((a, b) => a.localeCompare(b)).map(nm => `<button type="button" data-goto="" data-tab="${kind}" data-q="${esc(nm)}">${esc(nm)}</button>`).join("")}</div>`;
+  for(const region of [...new Set(m.map(x => x.g.region))]){ const rows = m.filter(x => x.g.region === region), rn = rows.reduce((a, x) => a + x.items.length, 0);
+    html += `<h2>${esc(region)} <span>${rn} ${plural(rn, L.one, L.many)}</span></h2><ul class="list">` + rows.map(({g, items, all}) => `
+      <li class="row open racfcard">
+        <div class="cell"><span class="k">${plural(g.items.length, L.one, L.many)}</span>
+          <ul class="homes${items.length > 6 ? " many" : ""}">${items.map(h => `<li><span class="name">${hl(h.name)}${h.tag ? ` <span class="tag">${esc(h.tag)}</span>` : ""}</span>${h.phones ? `<span class="sub">${telLinks(h.phones)}</span>` : ""}${h.note ? `<span class="racfwarn">${esc(h.note)}</span>` : ""}</li>`).join("")}</ul>
+          ${all ? "" : `<span class="sub">Showing ${items.length} of the ${g.items.length} ${L.many} for this pharmacy. <button class="link" data-goto="" data-tab="${kind}" data-q="${esc(g.emails[0])}" type="button">Show all</button></span>`}</div>
+        <div class="cell"><div class="sec sec-mail"><span class="k">${L.by}</span>
+            <span class="name">${hl(g.pharmacy)}</span>
+            <span class="sub">${telLinks([g.phone].concat(g.phone2 ? [g.phone2] : []))}${g.fax ? ` · Fax ${esc(g.fax)}` : ""}</span>
+            ${g.note ? `<span class="racfwarn">${esc(g.note)}</span>` : ""}
+            ${g.pid ? `<div class="line"><button class="ghost" data-goto="${g.pid}" type="button">Open this pharmacy in the directory</button></div>` : ""}</div>
+          <div class="sec sec-mail"><span class="k">${L.mail}</span>
+            ${g.emails.map(e => `<a class="email" href="mailto:${esc(e)}">${hl(e)}</a><div class="line"><button class="ghost" data-copytext="${esc(e)}" type="button">Copy email</button></div>`).join("")}</div></div>
+        <div class="cell"><div class="sec sec-addr"><span class="k">Postal address</span><address>${esc([g.pharmacy].concat(g.postal).join("\n"))}</address>
+            <div class="line"><button class="ghost" data-copytext="${esc([g.pharmacy].concat(g.postal).join("\n"))}" data-msg="Postal address copied" type="button">Copy postal address</button></div>
+            ${g.street ? `<span class="sub">Street: ${esc(g.street)}</span>` : ""}</div></div>
+      </li>`).join("") + "</ul>"; }
+  $("out").innerHTML = html;
+}
 function render(){
   const q = $("q").value.trim(), area = $("area").value, kind = $("kind").value, oe = $("onlyEmail").checked, todo = $("onlyTodo").checked;
+  $("main").classList.toggle("racf", !!LOOK[tab]);
+  if(LOOK[tab]){ renderLook(tab, q); return; }
   const inTab = TABS.find(t => t[0]===tab)[2];
   const found = search(q);
   hlRe = found && found.tokens.length ? new RegExp("(" + found.tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a,b) => b.length-a.length).join("|") + ")", "ig") : null;
@@ -523,6 +588,8 @@ function render(){
   if(!shown.length && tab === "favs" && !favs.size){ $("out").innerHTML = `<ul class="list"><li class="empty">No favourites yet. Tap the ☆ star next to a name to keep it here. Favourites are saved on this device only.</li></ul>`; return; }
   if(!shown.length){ $("out").innerHTML = `<ul class="list"><li class="empty">${found ? `Nothing matches "${esc(q)}"${area||kind||oe||todo||tab!=="all" ? " with the current tab and filters. Try the All tab, All Areas and All Types" : ". Try fewer words, or just the town or the first part of the name"}.` : "Nothing matches these filters. Pick All Areas and All Types, or switch to the All tab."}</li></ul>`; return; }
   let html = "";
+  if(found) for(const kind in LOOK){ const L = LOOK[kind], rm = lookMatches(kind, q).filter(x => !x.viaPharmacy), n = rm.reduce((a, x) => a + x.items.length, 0);
+    if(rm.length && n <= 8) html += `<div class="racfhit"><b>${n === 1 ? L.one[0].toUpperCase() + L.one.slice(1) : L.many[0].toUpperCase() + L.many.slice(1)}:</b> ${rm.map(x => `${x.items.map(h => esc(h.name)).join(", ")} → ${L.by.toLowerCase()} <b>${esc(x.g.pharmacy)}</b>`).join("; ")}. <button class="ghost" data-goto="" data-tab="${kind}" data-q="${esc(q)}" type="button">Show details</button></div>`; }
   autoOpen = shown.length <= 2;   // one or two results: show everything straight away
   const pinFavs = !found && tab !== "favs" && !townSel;   // favourites get their own group at the top when just browsing
   const rest = shown.filter(p => !(pinFavs && isFav(p))), TOWNS = [...new Set(rest.map(p => p.town))];   // data is already in town order
@@ -543,6 +610,8 @@ function render(){
                  <div class="quick">${topEmail(p) ? `<a class="email" href="mailto:${esc(topEmail(p))}" title="${esc(topEmail(p))}">${hl(topEmail(p))}</a><button class="ghost" data-copytext="${esc(topEmail(p))}" type="button">Copy</button>` : `<span class="none">No email published</span>`}<span class="gap"></span>${btn}</div>`; })()}
           <div class="xtra"><div class="details">${p.hours?`<span><b>Hours</b> ${esc(p.hours)}</span>`:""}</div>
           ${p.details?`<details class="more"${narrow.matches?"":" open"}><summary>More details</summary><div class="details">${p.details.map(([k,v])=>`<span><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</div></details>`:""}
+          ${p.homes?`<div class="details"><span><b>Supplies nursing ${p.homes.length === 1 ? "home" : "homes"}</b> ${p.homes.map(h => hl(h)).join(", ")}. <button class="ghost" data-goto="${p.id}" data-tab="racf" data-q="${esc(p.homes_q)}" type="button">Nursing home details</button></span></div>`:""}
+          ${p.serves?`<div class="details"><span><b>Services ${p.serves.length} remote ${p.serves.length === 1 ? "community" : "communities"}</b> ${p.serves.map(h => hl(h.replace(/ \(.*/, ""))).join(", ")}. <button class="ghost" data-goto="${p.id}" data-tab="comm" data-q="${esc(p.serves_q)}" type="button">Community details</button></span></div>`:""}
           ${p.website?`<div class="sub"><a href="${esc(p.website)}" target="_blank" rel="noopener">Website</a></div>`:""}
           ${goneBox(p)}</div></div>
         <div class="cell"><div class="emails sec sec-mail"><span class="k">Email</span>${emailCell(p, i)}</div>
@@ -578,6 +647,9 @@ $("out").addEventListener("submit", async e => { const f = e.target.closest("for
   if(ok) render(); else b.disabled = false; });
 $("out").addEventListener("click", async e => { const gb = e.target.closest("[data-gone]"); if(gb){ setGone(gb); return; }
   if(e.target.id === "showTodo"){ const on = !($("onlyTodo").checked && tab === "pharmacies"); $("onlyTodo").checked = on; if(on){ tab = "pharmacies"; drawTabs(); fillKinds(); } render(); return; }
+  const gt = e.target.closest("[data-goto]"); if(gt){ const p = DATA.find(x => x.id === gt.dataset.goto); tab = gt.dataset.tab || "all"; townSel = "";
+    if(LOOK[tab]){ $("q").value = gt.dataset.q || ""; } else { $("q").value = ""; openIds.add(p.id); townSel = p.town; }
+    drawTabs(); fillKinds(); render(); const card = document.querySelector(LOOK[tab] ? "#out h2" : `[data-card="${p.id}"]`); if(card) card.scrollIntoView({behavior:"smooth", block:"center"}); return; }
   const tb = e.target.closest("[data-town]"); if(tb){ townSel = tb.dataset.town; const x = document.querySelector(".towns").scrollLeft; render();
     const tw = document.querySelector(".towns"); if(tw){ tw.scrollLeft = x; } return; }
   const fb = e.target.closest("[data-fav]"); if(fb){ const id = fb.dataset.fav, on = !favs.has(id); on ? favs.add(id) : favs.delete(id);
@@ -586,7 +658,7 @@ $("out").addEventListener("click", async e => { const gb = e.target.closest("[da
   const rb = e.target.closest("[data-rmemail]"); if(rb){ rb.disabled = true; await postEdit({id:rb.dataset.id, action:"removeEmail", key:rb.dataset.rmemail}, "Email removed"); render(); return; }
   const mb = e.target.closest("[data-move]"); if(mb){ const it = mb.closest(".mailitem"), sibs = [...it.parentNode.querySelectorAll(".mailitem")]; mb.disabled = true;
     moveMail(it.dataset.id, it.dataset.t, sibs.indexOf(it) + Number(mb.dataset.move)); return; }
-  const cb = e.target.closest("[data-copytext]"); if(cb){ copy(cb.dataset.copytext, "Email copied"); return; } const pb = e.target.closest("[data-pin]");
+  const cb = e.target.closest("[data-copytext]"); if(cb){ copy(cb.dataset.copytext, cb.dataset.msg || "Email copied"); return; } const pb = e.target.closest("[data-pin]");
   if(pb && map){ setMap(true); const m = pins.get(+pb.dataset.pin); $("map").scrollIntoView({behavior:"smooth",block:"center"}); map.setView(m.getLatLng(),16); m.openPopup(); return; }
   const b = e.target.closest("[data-copy]");
   if(!b){ // tapping the top of a card (not a link, button or tick box) opens or closes it
